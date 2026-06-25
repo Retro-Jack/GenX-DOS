@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atari 400 Controls — GenX-DOS</title>
+  <link rel="stylesheet" href="../_shared/genx-controls.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div class="system">Atari · 8-bit (400)</div>
+      <h1>Atari 400 — Controls</h1>
+    </div>
+
+    <p class="intro">The Atari 400 (1979) — the cartridge-era 8-bit machine, booted here with OS-B. It shares the atari800 emulator core and input mapping with the 800XL bundle; only the boot OS differs.</p>
+
+    <h2>Joystick (Player 1, port 1)</h2>
+    <table>
+      <tr><th>Key</th><th>Action</th></tr>
+      <tr><td><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></td><td>Stick direction</td></tr>
+      <tr><td><kbd>L Ctrl</kbd></td><td>Fire button</td></tr>
+    </table>
+    <p>Some games look at port 2 (the right-hand port) — if a game ignores Player 1 input, swap to: <kbd>Numpad 8</kbd> <kbd>2</kbd> <kbd>4</kbd> <kbd>6</kbd> + <kbd>Numpad 5</kbd> for fire.</p>
+
+    <h2>Console keys</h2>
+    <table>
+      <tr><th>Key</th><th>Action</th></tr>
+      <tr><td><kbd>F1</kbd></td><td>atari800 menu (system + disk + config)</td></tr>
+      <tr><td><kbd>F2</kbd></td><td>OPTION console key</td></tr>
+      <tr><td><kbd>F3</kbd></td><td>SELECT console key</td></tr>
+      <tr><td><kbd>F4</kbd></td><td>START console key (begins most games)</td></tr>
+      <tr><td><kbd>F5</kbd></td><td>RESET (warm reset)</td></tr>
+      <tr><td><kbd>Shift</kbd> + <kbd>F5</kbd></td><td>Cold reset</td></tr>
+      <tr><td><kbd>F8</kbd></td><td>BREAK key (Ctrl+Break)</td></tr>
+      <tr><td><kbd>F9</kbd></td><td>Exit emulator (no-op in browser)</td></tr>
+    </table>
+
+    <h2>Keyboard</h2>
+    <p>The Atari 8-bit keyboard maps directly to your PC keyboard for most letter / number / symbol keys. Atari-specific keys:</p>
+    <table>
+      <tr><th>Key</th><th>Atari key</th></tr>
+      <tr><td><kbd>Tab</kbd></td><td>TAB</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>ESC</td></tr>
+      <tr><td><kbd>Backspace</kbd></td><td>DELETE / BACK S</td></tr>
+      <tr><td><kbd>Insert</kbd></td><td>INVERSE (Atari logo) — toggle inverse video</td></tr>
+      <tr><td><kbd>Home</kbd></td><td>CLEAR</td></tr>
+      <tr><td><kbd>L Alt</kbd> / <kbd>R Alt</kbd></td><td>OPTION / SELECT (alternate console mappings)</td></tr>
+    </table>
+
+    <h2>UI</h2>
+    <p>Press <kbd>F1</kbd> to open the atari800 SDL menu. From there you can swap disks (D1: through D8:), toggle BASIC, and change machine settings.</p>
+    <p class="note">Save and load state are on the <strong>save</strong> / <strong>load</strong> buttons in the bottom-left corner (a full machine snapshot — handy mid-game in titles with no save of their own). To restart, reload the page.</p>
+
+    <h2>Notes</h2>
+    <p>Some 1980s games auto-launch BASIC programs; if a disk drops you to the <code>READY</code> prompt, type <code>RUN "D:&lt;FILENAME&gt;"</code> to start the program. Filenames are visible via <code>DOS</code> at the BASIC prompt.</p>
+    <p>The 400 menu boots with OS-B (1979 ROM equivalent via AltirraOS-800). The 800XL menu boots with OS-XL (1983 ROM equivalent via AltirraOS-XL). Same keyboard for both.</p>
+
+    <p class="note">Mapping follows atari800 v5.2.0 (GPL-2.0+, atari800/atari800). Built to WASM via emscripten with AltirraOS baked in. The full key reference (including international keyboards) lives in the upstream <code>DOC/USAGE</code>.</p>
+
+    <div class="footer">
+      <a href="javascript:window.close()">close tab</a> ·
+      part of <a href="https://retro-jack.github.io/GenX-DOS/" target="_blank" rel="noopener">GenX-DOS</a>
+    </div>
+  </div>
+</body>
+</html>
