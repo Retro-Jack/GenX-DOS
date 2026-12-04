@@ -57,7 +57,10 @@ if [[ $NO_ROMS == 1 ]]; then
   git ls-files --others -z -- systems docs/games |
     while IFS= read -r -d '' f; do printf '/%s\n' "$f"; done |
     sed 's/[][*?\\]/\\&/g' >"$ROM_LIST"
-  ROM_RULES=(--exclude-from="$ROM_LIST")
+  # Append, don't replace: the /ROMS.txt exclude must survive --no-roms too.
+  # ROMS.txt is retired (roms/firmware.txt replaces it) and sits at the repo
+  # root, so it is not in the untracked systems/ docs/games list above.
+  ROM_RULES+=(--exclude-from="$ROM_LIST")
 fi
 
 # Everything NOT listed here ships. Excluded = dev tooling, build/meta, repo
@@ -100,5 +103,14 @@ rsync -a --delete --delete-excluded \
   --exclude='/tools' \
   --exclude='/dist' --exclude='/npm-pkg' --exclude='/_Portable' --exclude='node_modules' \
   ./ "$TARGET"/
+
+# With --no-roms, excluding the untracked ROMs/gamedocs leaves their parent
+# directories behind empty (e.g. docs/games/<system>/, systems/<sys>/roms/).
+# The release zip is a static distribution, so prune them: a directory that
+# must exist carries a .gitkeep and therefore is not empty. (Without --no-roms
+# the working copy keeps every dir, as the live site does.)
+if [[ $NO_ROMS == 1 ]]; then
+  find "$TARGET" -depth -type d -empty -delete
+fi
 
 echo "Portable site built in: $TARGET"

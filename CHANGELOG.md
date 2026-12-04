@@ -68,6 +68,15 @@
 
 ### Fixed
 
+- **The release zip no longer smuggles out `ROMS.txt` or hollow game folders.**
+  Building with `--no-roms` -- the mode that makes the release zip -- replaced
+  the exclude list wholesale, which dropped the standing `ROMS.txt` rule, so the
+  retired manifest rode along in the zip; and excluding the untracked gamedocs
+  left their `docs/games/<system>/` folders behind empty, the way removed ROMs
+  leave hollow `roms/` dirs. The `--no-roms` build now keeps the `ROMS.txt`
+  exclude and prunes directories left empty, so the zip carries exactly what the
+  repository does -- the permitted games' pages and nothing else.
+
 - **The wiki's changelog page has been serving 8 of its 29 releases.** Not a
   content problem: `sync-wiki.sh` rebuilds through whichever `python3` is first
   on PATH, which here is Miniforge's, and its markdown 3.10.2 silently swallows
