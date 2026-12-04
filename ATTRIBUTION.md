@@ -7,8 +7,9 @@ under which they are redistributed.
 The live site, genx-dos.fun, carries all of it. **This repository and the
 release zip carry no game ROMs, BIOS or firmware beyond what each
 emulator's own maintainer shipped with it.**
-Rows below for files that are absent here describe the site's copy;
-[ROMS.txt](ROMS.txt) lists them.
+The firmware a few machines need is served by the site and listed in
+[roms/firmware.txt](roms/firmware.txt), not here; the games served on the site
+are not listed anywhere in this repository.
 
 It is maintained alongside [CHANGELOG.md](CHANGELOG.md): whenever a new
 emulator, BIOS, ROM, bezel, font, or other asset is added or replaced, an
@@ -28,9 +29,10 @@ not delayed pending a formal process.
 
 This applies to everything on the site and in this repository, not only games:
 software titles, system ROMs and BIOS images, emulator code, artwork, fonts,
-sound, documentation, trade marks and names. Note that the games and the firmware we
-supplied are served by genx-dos.fun and are not in the repository at all — see
-[ROMS.txt](ROMS.txt).
+sound, documentation, trade marks and names. Note that the games and the firmware a
+few machines need are served by genx-dos.fun and are not in the repository at
+all; the firmware is listed in [roms/firmware.txt](roms/firmware.txt), the games
+nowhere.
 
 **What a request must contain.** Three things, so that nothing is pulled on an
 anonymous say-so:
@@ -266,42 +268,13 @@ for the same reason until the C128 was dropped on 03/09/2026.)
 
 ---
 
-## BIOS and system ROMs
-
-Bundled for emulator-only use. These remain the property of their
-copyright holders.
-
-| File | System | Copyright |
-| --- | --- | --- |
-| `systems/coleco/colecovision.rom` | ColecoVision | © 1982 Coleco Industries |
-| `systems/lynx/lynxboot.img` | Atari Lynx boot ROM (512 bytes) | © 1989 Atari Corp. (required by the handy core to start games) |
-| `systems/intv/exec.bin`, `grom.bin` | Intellivision EXEC + GROM | © 1979 Mattel Electronics |
-| `systems/odyssey2/o2rom.bin` | Magnavox Odyssey² (MD5 562d5ebf…) | © 1978 Magnavox/Philips. |
-| `systems/max/games/maxbasic.crt` | Commodore MAX Machine BASIC cartridge | © 1982 Commodore. The MAX had no BASIC in ROM — it arrived on a cartridge, which is what the menu's eleventh entry loads. Not in this repository; see [ROMS.txt](ROMS.txt) |
-| embedded in `systems/jsvecx/js/seamless.js` | GCE Vectrex boot ROM, 8 KB — base64 in the engine rather than a file, so a file-level audit will not find it | © 1982 Smith Engineering. Covered by the non-commercial permission described under **Game ROMs**; Mine Storm lives in this ROM, which is why it needs no cartridge |
-| `systems/psion5mx/roms/5mx.rom` | Psion Series 5mx system ROM (10 MB) | © 1999 Psion / Symbian. Not in this repository; see [ROMS.txt](ROMS.txt) |
-
-### Disk operating systems
-
-The TRS-80 Model III has BASIC in ROM, but a diskless machine stops at the
-boot ROM's `Diskette?` prompt, so the menu's **System disks** entry boots one
-of two period disk operating systems instead.
-
-| File | System | Copyright and permission |
-| --- | --- | --- |
-| `systems/trs80/disks/trsdos13.dmk` | TRSDOS 1.3, Model III (Jul 1, 1981) | © 1980 Tandy Corporation. Radio Shack's own DOS, shipped with disk-equipped Model IIIs. **No public distribution grant exists**, and it is included on the same footing as `systems/trs80/model3.rom`. |
-| `systems/trs80/disks/ld3-531.dsk` | LDOS 5.3.1, Model I/III (1991) | © 1991 MISOSYS, Inc. Commercial third-party DOS sold for the TRS-80 through the 1980s, many owners preferring it to TRSDOS. **Roy Soltoff grants free permission to everyone to download and use this software and documentation and to redistribute it to others, provided this notice is retained.** That notice is retained here, and this row is the retention. |
-
----
-
 ## Game ROMs
 
-The live site bundles several hundred 8-bit-era game ROMs across all platforms,
-plus the hundred arcade romsets of the ARCADE section (the repo and release zip
-keep only those an emulator's maintainer shipped with it — see
-[ROMS.txt](ROMS.txt)).
-These remain the copyright of their original publishers and are included
-for historical preservation, emulator integration, and educational use.
+The repository and the release package carry the emulators, not the games. The
+game ROMs served on the live site are not tracked here and are listed nowhere in
+this repository — see the CHANGELOG for the removal. The entries below are the
+exceptions that stay: content whose rights-holder has released it under
+permissive terms, and our own builds of released open source.
 
 Notable inclusions where the rights holder has explicitly released the
 software under permissive terms:
@@ -321,8 +294,8 @@ software under permissive terms:
   published, on a **non-commercial, non-profit** basis. GenX-DOS is
   non-commercial in fact, and the work this bundle sits in — the menu, the
   instruction pages and the site around them — is CC BY-NC 4.0 by licence, so
-  the bundle sits inside that permission rather than relying on the preservation basis
-  below. The permission covers the software; it is not a transfer of rights,
+  the bundle sits inside that permission rather than on any bare
+  preservation basis. The permission covers the software; it is not a transfer of rights,
   and **Removal upon request** at the top of this file applies as it does
   everywhere else.
 - **The Atari bundles no longer use AltirraOS or Altirra BASIC.** Avery
@@ -333,33 +306,20 @@ software under permissive terms:
   `-basic_rom`. Site policy is that firmware must be the manufacturer's
   own, not a reimplementation.
 
-For every other commercial title, redistribution on the live site is on a
-preservation / personal-use basis, and will be withdrawn the moment a rights
-holder asks — see **Removal upon request** at the top of this file.
+### Our own builds of released source
 
----
+Two of the games served on the live site are our own builds of open source, so
+their attribution and source offer stay here even though the built binaries are
+not in this repository:
 
-### IBM PC (`systems/dos/games/`)
-
-Ten DOS games, 1982–1990, and the operating system they ran on. Their standing differs entry by entry, and the differences matter more here than on most shelves:
-
-| Game | Year | Author / publisher | Standing |
-|---|---|---|---|
-| Paratrooper | 1982 | Greg Kuperberg / Orion Software | Commercial; long out of commerce |
-| Digger | 1983 | Windmill Software | Commercial; the original documentation grants no redistribution, and Windmill is long gone |
-| Beast | 1984 | Dan Baker, Alan Brown, Mark Hamilton, Derrick Shadel | **Free to copy and give away** — stated on the game's own title screen, with a $20 contribution requested |
-| Alley Cat | 1984 | Bill Williams / Synapse, published by IBM | Commercial; a port of the 1983 Atari 8-bit original |
-| Sopwith | 1984 | David L. Clark / BMB Compuscience; reverse-engineered source by Andrew Jenner | **GNU GPL v2** — the author released the source and latterly relicensed it under the GPL. The binary here is **our own build** of that source with twelve lines changed, so the plane can be flown from the cursor keys. The modified source, the change notices and the build recipe are at [`Retro-Jack/sopwith-genx`](https://github.com/Retro-Jack/sopwith-genx), forked from the GPL source kept by Simon Howard at [`fragglet/sdl-sopwith`](https://github.com/fragglet/sdl-sopwith), where Clark's own release is preserved |
-| Rogue | 1986 | Michael C. Toy, Kenneth C.R.C. Arnold; PC port by Jon Lane, design by Glenn Wichman | Binary identifies itself as the **public domain version**; the title screen still carries the 1983 A.I. Design copyright |
-| Round 42 | 1986 | Elven Software Company | **Shareware** — the program's own notice grants a limited licence to copy it on a non-commercial basis, provided no fee is charged and the notice is not removed |
-| Kingdom of Kroz | 1987 | Scott Miller / Apogee Software | **Freeware** since Apogee's release of March 2009; Apogee explicitly retained all rights |
-| The Adventures of Captain Comic | 1988 | Michael A. Denio | **Shareware**, complete |
-| Commander Keen: Marooned on Mars | 1990 | id Software / Apogee Software | **Shareware**, episode one — the freely distributable one |
-| MS-DOS 4.00 | 1988 | Microsoft Corporation, jointly developed with IBM | **MIT licence** — Microsoft released the MS-DOS 4.00 source in 2024 at [`microsoft/MS-DOS`](https://github.com/microsoft/MS-DOS). The disk here is **our own build** of that source: the boot sector, `IO.SYS`, `MSDOS.SYS`, `COMMAND.COM` and the thirty utilities on it were all compiled from it with the period tools the release includes. `CONFIG.SYS` is ours, and there is deliberately no `AUTOEXEC.BAT`, so it boots the way a 1988 floppy did. Building it needed two repairs to the published source, both described in the wiki |
-
-Where a game states its own terms on screen or in its own documentation, those terms are what is recorded above rather than a third party's summary of them.
-
-**None of these files are in this repository or in the release zip**, in keeping with the rule that the repo carries the emulators and not the games we added. `ROMS.txt` lists every filename and the folder it belongs in. Each game's `dosbox.conf` *is* here, because we wrote it. Sopwith and MS-DOS 4.00 are the two that could be — both are our own builds of released source, and we publish that source — but they are held out with the rest so the rule stays one rule rather than a rule with two exceptions.
+- **Sopwith** (David L. Clark / BMB Compuscience, 1984) — **GNU GPL v2**. Our
+  build changes twelve lines so the plane flies from the cursor keys; the
+  modified source, change notices and build recipe are at
+  [`Retro-Jack/sopwith-genx`](https://github.com/Retro-Jack/sopwith-genx),
+  forked from [`fragglet/sdl-sopwith`](https://github.com/fragglet/sdl-sopwith).
+- **MS-DOS 4.00** (Microsoft / IBM, 1988) — **MIT licence**. Our build from the
+  2024 source release at [`microsoft/MS-DOS`](https://github.com/microsoft/MS-DOS);
+  the two repairs it needed are described in the wiki.
 
 ## Research and reference sources
 

@@ -16,7 +16,7 @@ The VF panel is drawn in **Segment16C** (Daniel Wikholm's sixteen-segment face; 
 
 ## The ROM
 
-As with every machine here, the NewBrain's firmware is **not in the repository** — the bundle reads it where the site provides one; see [ROMS.txt](ROMS.txt).
+As with every machine here, the NewBrain's firmware is **not in the repository** — the bundle reads it where the site provides one; see [roms/firmware.txt](roms/firmware.txt).
 
 ## Related
 

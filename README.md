@@ -9,7 +9,7 @@ A browser DOS prompt that boots emulators from numbered menus. Drop into a fake 
 
 Live at **[genx-dos.fun](https://genx-dos.fun/)**.
 
-**This repository carries the emulators, not the games we added.** The live site has everything; the repo and the release zip carry every emulator, along with whatever firmware or software its own maintainer shipped with it. The games, and the system firmware a few machines need before they will start, are yours to provide. **[ROMS.txt](ROMS.txt)** lists exactly what to supply and where each file goes, so a local copy can be completed. Sourcing is up to you, and for legal reasons we won't answer questions about it.
+**This repository carries the emulators, not the games we added.** The live site has everything; the repo and the release zip carry every emulator, along with whatever firmware or software its own maintainer shipped with it. The system firmware a few machines need before they will start is yours to provide: **[roms/firmware.txt](roms/firmware.txt)** lists it and where each file goes. The games are served only on the live site — they are not in this repository and are not listed here. Sourcing is up to you, and for legal reasons we won't answer questions about it.
 
 We bundle 20 emulator engines covering 35 sub-systems between them, from the Apple I to a hundred arcade cabinets.
 
@@ -35,7 +35,7 @@ GenX-DOS has no backend, but it **must be hosted over HTTP** — the commands ab
 
 ## Download
 
-Every release ships a **[zip of the whole site](https://github.com/Retro-Jack/GenX-DOS/releases/latest)**, less the games and firmware that didn't come with an emulator (see [ROMS.txt](ROMS.txt), which is inside it too) — no clone, no build. Unzip it and run it:
+Every release ships a **[zip of the whole site](https://github.com/Retro-Jack/GenX-DOS/releases/latest)**, less the games, and the firmware a few machines need, that didn't come with an emulator (the firmware is listed in [roms/firmware.txt](roms/firmware.txt), inside the zip) — no clone, no build. Unzip it and run it:
 
 - **Linux / macOS:** `./GenX-DOS.sh`
 - **Windows:** double-click `GenX-DOS.bat`
@@ -74,7 +74,7 @@ CHANGELOG.md              release notes
 ATTRIBUTION.md            canonical record of every bundled third-party asset
 LICENSE.TXT               the two licences the original work is under (third-party excluded)
 COPYING                   GPL-3.0 text, for the emulator-facing glue
-ROMS.txt                  the games and firmware this copy doesn't carry, and where each goes
+roms/firmware.txt         the system firmware a few machines need, and where each goes
 SECURITY.md               scope + private vulnerability reporting
 REMOVAL.md                removal upon request: what it covers, and how to ask
 CONTRIBUTING.md           local setup + PR ground rules; CODE_OF_CONDUCT.md alongside
@@ -85,7 +85,7 @@ prompt/                   the DOS terminal (HTML + JS, no build)
   index.html
   javascript/             terminal logic + virtual filesystem (fs.js)
   img/                    bitmap font sprite sheets + AMIBIOS logo
-systems/                  game counts below describe the live site; see ROMS.txt
+systems/                  game counts below describe the live site; the repo carries no games
   _shared/                shared CSS + helpers (NumLock warn, VICE RUN/STOP key remap, BBC COPY button, save-state, ...)
   _shared-ejs/            shared EmulatorJS framework + 3 VICE cores + gearcoleco + FCEUmm + Stella + gambatte + handy + genesis_plus_gx + prosystem + mame2003_plus
                           (14 bundles share one ~3 MB framework; saves ~25 MB vs per-bundle copies)

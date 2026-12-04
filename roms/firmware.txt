@@ -1,0 +1,89 @@
+GenX-DOS: system firmware
+=========================
+
+Some machines need their original system firmware (BIOS / OS / BASIC ROMs)
+before they will start. This repository and the release package do not carry
+it; the public site at https://genx-dos.fun does. A copy taken from GitHub
+runs its emulators, but the machines listed here stop at a blank screen or a
+missing-ROM message until you supply the files below.
+
+Place each file at the path shown, relative to the site root. Names must match
+exactly, including case. Where an emulator's own maintainer shipped firmware
+with it, nothing is needed from you and it is not listed here. The games that
+once sat alongside this firmware are no longer tracked or listed anywhere; the
+repository carries the emulators, not the content.
+
+Where you get these files is up to you. We won't answer questions about
+sourcing firmware, for legal reasons, so please don't ask.
+
+
+Acorn Electron
+  systems/electron/os.rom                        Electron OS ROM
+  systems/electron/basic.rom                     Electron BASIC ROM
+
+BBC Micro / BBC Master  (jsbeeb)
+  systems/bbcmicro/dist/roms/                    OS, BASIC, DFS and ADFS ROMs as
+  systems/bbcmaster/dist/roms/                   jsbeeb arranges them: os.rom,
+                                                 BASIC.ROM, and the b/ b1770/
+                                                 master/ compact/ tube/ sets
+
+Atari 400
+  systems/atari400/roms/atariosb.rom             Atari 400/800 OS (rev. B)
+  systems/atari400/roms/ataribas.rom             Atari BASIC (rev. C)
+
+Atari 800XL
+  systems/atari800/roms/atarixl.rom              Atari XL/XE OS (rev. 2)
+  systems/atari800/roms/ataribas.rom             Atari BASIC (rev. C)
+
+Tandy Color Computer  (XRoar)
+  systems/xroar/bas13.rom                        Color BASIC 1.3
+  systems/xroar/extbas11.rom                     Extended Color BASIC 1.1
+  systems/xroar/disk11.rom                        Disk BASIC 1.1
+  systems/xroar/coco3.rom                        CoCo 3 ROM (NTSC)
+  systems/xroar/coco3p.rom                       CoCo 3 ROM (PAL)
+  systems/xroar/dplus49b.rom                     Dragon DOSPLUS 4.9B
+  systems/xroar/d64_1.rom                        Dragon 64 ROM (bank 1)
+  systems/xroar/d64_2.rom                        Dragon 64 ROM (bank 2)
+  systems/xroar/mc10.rom                         TRS-80 MC-10 ROM
+
+TRS-80 Model III
+  systems/trs80/model3.rom                       Model III ROM
+  systems/trs80/disks/trsdos13.dmk               TRSDOS 1.3 system disk
+                                                 (c) 1980 Tandy Corporation
+  systems/trs80/disks/ld3-531.dsk                LDOS 5.3.1 system disk.
+                                                 (c) 1991 MISOSYS, Inc. Roy
+                                                 Soltoff grants free permission
+                                                 to everyone to download, use
+                                                 and redistribute this software
+                                                 and its documentation, provided
+                                                 this notice is retained.
+
+Grundy NewBrain  (newbrain-js)
+  systems/newbrain/roms/                         the NewBrain ROM set, as
+                                                 newbrain-js names it
+
+Sinclair ZX Spectrum  (JSSpeccy)
+  systems/jsspeccy/jsspeccy/roms/48.rom          48K ROM
+  systems/jsspeccy/jsspeccy/roms/128-0.rom       128K ROM 0
+  systems/jsspeccy/jsspeccy/roms/128-1.rom       128K ROM 1
+  systems/jsspeccy/jsspeccy/roms/pentagon-0.rom  Pentagon ROM
+  systems/jsspeccy/jsspeccy/roms/trdos.rom       TR-DOS ROM
+
+Sinclair ZX81  (JtyOne)
+  systems/jtyone/roms/zx81.rom                   ZX81 ROM
+
+Atari Lynx
+  systems/lynx/lynxboot.img                      Lynx boot ROM
+
+ColecoVision
+  systems/coleco/colecovision.rom                ColecoVision BIOS
+
+Mattel Intellivision
+  systems/intv/exec.bin                          Executive ROM
+  systems/intv/grom.bin                          Graphics ROM
+
+Magnavox Odyssey II
+  systems/odyssey2/o2rom.bin                     Odyssey II BIOS
+
+Psion Series 5mx
+  systems/psion5mx/roms/5mx.rom                  Series 5mx ROM (10 MB)

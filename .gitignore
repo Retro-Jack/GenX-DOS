@@ -178,3 +178,17 @@ GenX-DOS-v*.zip
 /systems/bbcmaster/dist/discs/*/
 /systems/xroar/*.rom
 /systems/jtyone/tapes/
+
+# --- Per-game docs kept on disk (served live) but out of the repo, 05/12/2026.
+#     Only the permitted games' docs stay tracked: Vectrex, Apple I, PETSCII.
+/docs/games/*
+!/docs/games/apple1/
+!/docs/games/jsvecx/
+!/docs/games/c64/
+!/docs/games/pet/
+/docs/games/c64/*
+!/docs/games/c64/petrobot.html
+/docs/games/pet/*
+!/docs/games/pet/petrobot.html
+# ROMS.txt listed the removed files by name; replaced by roms/firmware.txt.
+/ROMS.txt

@@ -24,9 +24,9 @@ fixes, and small improvements are very welcome.
 
 Open <http://127.0.0.1:8765/prompt/>. There is no build step — edit, refresh,
 done. A clone carries the emulators but not the games, or the firmware some
-machines need to start: **[ROMS.txt](ROMS.txt)** lists every missing file and
-where it goes, so the menus will be there but most entries won't load until you
-put those files in place. One gotcha: browsers cache `prompt/javascript/fs.js` aggressively, so
+machines need to start: **[roms/firmware.txt](roms/firmware.txt)** lists the
+firmware and where it goes. The games are not listed; the menus will be there
+but game entries won't load until you supply the files. One gotcha: browsers cache `prompt/javascript/fs.js` aggressively, so
 hard-refresh (Ctrl+Shift+R) after editing the virtual filesystem.
 
 ## Ground rules for pull requests

@@ -19,8 +19,8 @@ genx-dos/
 │                             reachable because directory listings are off)
 ├── build-portable.sh         builds the portable site (what the release zip + export contain);
 │                             --no-roms for the release zip, which leaves out the files below
-├── ROMS.txt                  the games and firmware the repo and zip don't carry, and where
-│                             each goes (ships in the release zip only)
+├── roms/firmware.txt         the system firmware a few machines need, and where it goes
+│                             (the games are served live but listed nowhere now)
 ├── check-doc-counts.sh       verifies the counts quoted in the docs and on the social card
 │                             still match the tree, and that no doc still names a renamed file
 ├── _paddiag.html             gamepad probe — reads the Gamepad API and prints what the
@@ -148,7 +148,7 @@ genx-dos/
 
 Every emulator-specific page can be told in one row. Where there's an integration story behind the layout, the engine article on the [[Emulators]] index goes into the detail.
 
-The **Game files** column describes the live site. The repository keeps only the ones an emulator's own maintainer shipped with it; the rest, and every BIOS that didn't come with its emulator, sit in the working tree untracked and are listed in `ROMS.txt`.
+The **Game files** column describes the live site. The repository keeps only the ones an emulator's own maintainer shipped with it (and the permitted Vectrex, Apple I and PETSCII games); the rest sit in the working tree untracked and are no longer listed anywhere in the repo. The firmware a few machines need is in `roms/firmware.txt`.
 
 | Emulator | Runtime | Wrapper | Game files |
 |----------|---------|---------|------------|

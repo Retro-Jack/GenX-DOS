@@ -31,7 +31,7 @@ em++ -O3 -flto -std=c++17 -sUSE_SDL=1 \
 2. the page `fetch`es `roms/5mx.rom`; where the bundle provides one (as the live site does, like every other grey ROM here) it is written to `/rom/5mx.bin` and `callMain([])` starts the machine;
 3. where it is absent — a repo clone with no ROM — the fetch 404s and a drop/pick gate appears, so a player with their own dump can still boot. The dump is read in the browser and never uploaded.
 
-The repository keeps no ROM; see [ROMS.txt](ROMS.txt).
+The repository keeps no ROM; the firmware is listed in [roms/firmware.txt](roms/firmware.txt).
 
 ## The screen is a touch screen
 

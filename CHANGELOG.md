@@ -23,6 +23,16 @@
   library, the Apple I tapes and Attack of the PETSCII Robots (all permitted),
   and the non-ROM stubs.
 
+- **The per-game docs and the ROMS.txt manifest, out of the repository too.**
+  Following the ROMs out: the `docs/games/` instruction pages and `ROMS.txt`
+  (which named every removed file) are no longer tracked or in the history. The
+  repository now carries no game content and no per-game docs -- only the
+  permitted games keep their pages (Vectrex, Apple I, PETSCII). The firmware a
+  few machines need is listed in the new `roms/firmware.txt`; the games are
+  served live but documented nowhere in the repo. Everything stays on disk, so
+  the live site is unchanged. ATTRIBUTION keeps only the permitted inclusions
+  and our own open-source builds (Sopwith, MS-DOS 4.00).
+
 - **The GitHub wiki.** The site's own wiki at `genx-dos.fun/docs/wiki/` is the
   only one now; the GitHub wiki was a second copy nobody read. Everything that
   linked to it links to the self-hosted wiki instead, and `sync-wiki.sh` no
