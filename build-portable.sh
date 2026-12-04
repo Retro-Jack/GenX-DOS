@@ -80,17 +80,6 @@ fi
 # — and in the release zip — for good. `tools/build-softkey-map.py` had been
 # doing exactly that since 18/08/2026. With this, the target is only ever the
 # set below, and adding an exclude actually removes what it names.
-# TEMPORARY: the NewBrain is held back from the PUBLISHED site while its
-# renderer is finished — it had no pixel-graphics support, so programs that use
-# it drew as garbage. Staging is not the published site, and is where the work
-# is looked at, so deploy.sh sets GENX_SHIP_NEWBRAIN=1 for that target only.
-# Drop this block entirely when the work lands and it ships everywhere.
-HELD_BACK=()
-if [[ -z ${GENX_SHIP_NEWBRAIN:-} ]]; then
-  HELD_BACK=(--exclude='/systems/newbrain'
-             --exclude='/systems/_shared/bezels/NewBrain.png')
-fi
-
 rsync -a --delete --delete-excluded \
   "${ROM_RULES[@]}" \
   --exclude='/.git' --exclude='/.github' --exclude='/.claude' \
@@ -103,7 +92,6 @@ rsync -a --delete --delete-excluded \
   --exclude='/CODE_OF_CONDUCT.md' --exclude='/AI-DISCLAIMER.md' \
   --exclude='/docs/wiki-src' \
   --exclude='/_paddiag.html' \
-  "${HELD_BACK[@]}" \
   --include='/GenX-DOS.sh' \
   --exclude='/*.sh' \
   --exclude='/.htaccess' \
@@ -112,12 +100,5 @@ rsync -a --delete --delete-excluded \
   --exclude='/tools' \
   --exclude='/dist' --exclude='/npm-pkg' --exclude='/_Portable' --exclude='node_modules' \
   ./ "$TARGET"/
-
-# The exclude above takes the NewBrain's FILES out. Its menu entries live in
-# prompt/javascript/fs.js, which ships either way, so without this the
-# published prompt offers a machine that is not there and a game pick 404s.
-if [[ -z ${GENX_SHIP_NEWBRAIN:-} ]]; then
-  python3 tools/hold-back-newbrain.py "$TARGET"
-fi
 
 echo "Portable site built in: $TARGET"

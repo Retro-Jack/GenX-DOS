@@ -67,9 +67,6 @@ tools/                    developer tooling — not part of the shipping site
                           the prompt's own CP437 font, with the counts measured from the tree
   beautify-glue.sh        re-formats our own emulator glue after a rebuild; leaves the
                           vendored engine files exactly as upstream shipped them
-  hold-back-newbrain.py   strips the NewBrain from a built site's prompt filesystem while
-                          the machine is held back — the rsync exclude removes its files,
-                          this removes the menu entries that would point at them
   bezel-test/             one BASIC test card per computer: white border, black
                           playfield, so the edge of an emulator's picture is
                           unambiguous when checking a bezel fits
