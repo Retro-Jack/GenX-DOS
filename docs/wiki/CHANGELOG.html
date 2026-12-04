@@ -40,10 +40,29 @@
 </ul>
 <h3 id="removed">Removed</h3>
 <ul>
-<li><strong>The NewBrain's TV switch, and everything behind it.</strong> The button under the
+<li>
+<p><strong>Every firmware and game ROM, out of the repository.</strong> An audit found the
+  tree was not ROM-free as intended: a stray Atari 2600 game, the TI-99 carts,
+  jsbeeb's bundled BBC/Atom ROMs and game discs, the CoCo/Electron/Spectrum/ZX81
+  firmware, the Electron and ZX81 and NewBrain and BBC game tapes -- all were
+  tracked. They are untracked and gitignored now, and purged from the whole git
+  history and every release. The files stay on disk, so the live site serves
+  them unchanged; the repo just no longer carries them. Kept: the Vectrex
+  library, the Apple I tapes and Attack of the PETSCII Robots (all permitted),
+  and the non-ROM stubs.</p>
+</li>
+<li>
+<p><strong>The GitHub wiki.</strong> The site's own wiki at <code>genx-dos.fun/docs/wiki/</code> is the
+  only one now; the GitHub wiki was a second copy nobody read. Everything that
+  linked to it links to the self-hosted wiki instead, and <code>sync-wiki.sh</code> no
+  longer pushes anywhere -- it just rebuilds the in-repo HTML.</p>
+</li>
+<li>
+<p><strong>The NewBrain's TV switch, and everything behind it.</strong> The button under the
   CUB, its two states, the region that placed it, and the <code>tvOn</code> flag it set.
   The screen draws unconditionally now, rather than through a gate that could
-  only ever be false while that switch was off.</li>
+  only ever be false while that switch was off.</p>
+</li>
 </ul>
 <p>Its attribution goes with it: the artwork came from Pngtree under a licence
   requiring credit, so with the asset deleted the obligation it carried is

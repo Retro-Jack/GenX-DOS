@@ -37,7 +37,7 @@
 <p>Live at <strong><a href="../../">genx-dos.fun</a></strong>.</p>
 <p><strong>This repository carries the emulators, not the games we added.</strong> The live site has everything; the repo and the release zip carry every emulator, along with whatever firmware or software its own maintainer shipped with it. The games, and the system firmware a few machines need before they will start, are yours to provide. <strong><a href="https://github.com/Retro-Jack/GenX-DOS/blob/master/ROMS.txt">ROMS.txt</a></strong> lists exactly what to supply and where each file goes, so a local copy can be completed. Sourcing is up to you, and for legal reasons we won't answer questions about it.</p>
 <p>We bundle 20 emulator engines covering 35 sub-systems between them, from the Apple I to a hundred arcade cabinets.</p>
-<p><strong>Scope:</strong> 8-bit <em>feel</em> — anything with the look and sound of an 8-bit machine (sprite-based, chiptune, low-res), including the 8-bit-feel handhelds (Game Boy/GBC, Game Gear, Lynx) even where they run into the late 90s. The cutoff is the <em>aesthetic</em>, not the calendar or strict CPU width; 16-bit home consoles/computers (Genesis, SNES, Amiga, ST) stay out. See the <a href="Roadmap.html">Roadmap</a> for what's shipped, planned, and rejected.</p>
+<p><strong>Scope:</strong> 8-bit <em>feel</em> — anything with the look and sound of an 8-bit machine (sprite-based, chiptune, low-res), including the 8-bit-feel handhelds (Game Boy/GBC, Game Gear, Lynx) even where they run into the late 90s. The cutoff is the <em>aesthetic</em>, not the calendar or strict CPU width; 16-bit home consoles/computers (Genesis, SNES, Amiga, ST) stay out. See the <a href="../../docs/wiki/Roadmap.html">Roadmap</a> for what's shipped, planned, and rejected.</p>
 <h2 id="quick-start">Quick start</h2>
 <pre><code class="language-sh">./GenX-DOS.sh
 </code></pre>
@@ -64,8 +64,8 @@ build-portable.sh         builds the shipping file set — the single source of 
                           through it, so an exclude added here takes effect everywhere
 deploy.sh                 pushes that built set to staging or live over rsync-on-SSH;
                           the target is a required argument, never a default
-sync-wiki.sh              rebuilds the in-repo HTML wiki and mirrors docs/wiki-src/pages
-                          to the published GitHub wiki, skipping _Sidebar.md
+sync-wiki.sh              rebuilds the in-repo HTML wiki (docs/wiki/) from
+                          docs/wiki-src/pages — the only wiki now
 tools/                    developer tooling — not part of the shipping site
   build-softkey-map.py    generates systems/_shared/softkeys.json from the gamedocs
   build-arcade-controls.py  reads the arcade core's own control data into arcade-controls.json
@@ -140,9 +140,9 @@ systems/                  game counts below describe the live site; see ROMS.txt
 </code></pre>
 <h2 id="where-the-readable-source-is">Where the readable source is</h2>
 <p>The hand-written GenX-DOS code lives in <code>prompt/javascript/</code>, <code>systems/_shared/</code>, <code>systems/_shared-ejs/</code>, each emulator's <code>play.html</code> wrapper, <code>systems/m100/src/</code> (the Model 100's headless VirtualT build units + recipe) — all formatted for reading.</p>
-<p>Everything else under <code>systems/&lt;name&gt;/</code> is upstream: emscripten WASM glue (<code>xroar.js</code>, <code>atari800.js</code>, <code>o2em.js</code>, <code>jzintv.js</code>), webpack production bundles (<code>apple1.js</code> — built from our apple1js fork — <code>apple2/dist/*.bundle.js</code>, <code>jsspeccy.js</code>), the stock WebMSX engine (<code>msx1/wmsx.js</code>, <code>msx2/wmsx.js</code>), or hand-written JS from the upstream project (ElkJS, js99er's <code>emu/</code>). For the readable source of those, follow the upstream link in <a href="ATTRIBUTION.html">ATTRIBUTION.md</a> or the per-engine integration story on the <a href="Emulators.html">wiki</a>.</p>
+<p>Everything else under <code>systems/&lt;name&gt;/</code> is upstream: emscripten WASM glue (<code>xroar.js</code>, <code>atari800.js</code>, <code>o2em.js</code>, <code>jzintv.js</code>), webpack production bundles (<code>apple1.js</code> — built from our apple1js fork — <code>apple2/dist/*.bundle.js</code>, <code>jsspeccy.js</code>), the stock WebMSX engine (<code>msx1/wmsx.js</code>, <code>msx2/wmsx.js</code>), or hand-written JS from the upstream project (ElkJS, js99er's <code>emu/</code>). For the readable source of those, follow the upstream link in <a href="ATTRIBUTION.html">ATTRIBUTION.md</a> or the per-engine integration story on the <a href="../../docs/wiki/Emulators.html">wiki</a>.</p>
 <h2 id="the-emulator-lineup">The emulator lineup</h2>
-<p>Each engine has its own story page on the wiki — the gotchas we hit, the workarounds we shipped, the dead ends we ruled out. The table below is the quick-reference; click through to <a href="Emulators.html">Emulators</a> for the index.</p>
+<p>Each engine has its own story page on the wiki — the gotchas we hit, the workarounds we shipped, the dead ends we ruled out. The table below is the quick-reference; click through to <a href="../../docs/wiki/Emulators.html">Emulators</a> for the index.</p>
 <table>
 <thead>
 <tr>
@@ -315,16 +315,16 @@ systems/                  game counts below describe the live site; see ROMS.txt
 <h2 id="save--load-state">Save / load state</h2>
 <p>Most bundles carry <strong>save</strong> / <strong>load</strong> controls in the bottom-left corner — each opens a drop-up menu of <strong>five save slots per game</strong>, an instant in-browser snapshot of the running machine kept in memory and persisted to <strong>IndexedDB</strong> (<code>gx-savestate</code>, keyed <code>platform:game:slot</code>) so the slots survive a reload. Because they're keyed per game, different games keep independent saves. The 13 EmulatorJS bundles use the libretro cores' own state API (<code>systems/_shared/genx-savestate.js</code>); the standalone engines that expose a reachable save-state — TI-99/4A, BBC Micro/Master (mid-game, even Elite), MSX, Tandy CoCo, Odyssey², Atari 400/800XL and Amstrad CPC — ride each emulator's native API through <code>systems/_shared/genx-savestate-std.js</code> + a small per-bundle <code>GenXStateAdapter</code>. Three needed a WASM rebuild to expose state the stock build hid: the <strong>Odyssey²</strong> (o2em — call libretro's dead-code-eliminated <code>retro_serialize</code>/<code>retro_unserialize</code>), the <strong>Atari 400/800XL</strong> (atari800 fork — <code>StateSav_*</code>, deferred through the frame loop to dodge an ASYNCIFY clash) and the <strong>Amstrad CPC</strong> (tiny8bit — export chips' <code>cpc_save_snapshot</code>/<code>cpc_load_snapshot</code>). The remaining engines (Apple, Electron, Spectrum, ZX81, Intellivision, PET) expose no reachable state API, so those bundles have no buttons. The TRS-80 Model III (sdltrs) ships a built-in save-state (<code>trs_state_save</code>/<code>trs_state_load</code>) that isn't wired to buttons yet — so no buttons there either, for now.</p>
 <h2 id="documentation">Documentation</h2>
-<p>See the <a href="index.html">wiki</a> for the long form. Each engine's integration story is its own page.</p>
+<p>See the <a href="../../docs/wiki/">wiki</a> for the long form. Each engine's integration story is its own page.</p>
 <p>Prefer a narrative read? <strong><a href="../../docs/article/">Booting a Museum in a Browser Tab</a></strong> is a magazine-style feature on the project — the concept, the static/no-build constraint, the emulator war stories, and the curation philosophy.</p>
 <ul>
-<li><strong><a href="Project-Overview.html">Project Overview</a></strong> — what the site does and how it's structured</li>
-<li><strong><a href="Virtual-Filesystem.html">Virtual Filesystem</a></strong> — the simulated <code>C:</code> drive and menu layout</li>
-<li><strong><a href="Commands.html">Commands</a></strong> — the DOS commands the prompt understands</li>
-<li><strong><a href="Font-System.html">Font System</a></strong> — how we draw the 12×12 CP437 glyphs</li>
-<li><strong><a href="Emulators.html">Emulators</a></strong> — index of every engine, each with its own page</li>
-<li><strong><a href="Customising-the-Filesystem.html">Customising the Filesystem</a></strong> — adding entries, batches, menus</li>
-<li><strong><a href="Your-Data.html">Your Data</a></strong> — exactly what GenX-DOS keeps in your browser's local storage, and when (nothing leaves your machine)</li>
+<li><strong><a href="../../docs/wiki/Project-Overview.html">Project Overview</a></strong> — what the site does and how it's structured</li>
+<li><strong><a href="../../docs/wiki/Virtual-Filesystem.html">Virtual Filesystem</a></strong> — the simulated <code>C:</code> drive and menu layout</li>
+<li><strong><a href="../../docs/wiki/Commands.html">Commands</a></strong> — the DOS commands the prompt understands</li>
+<li><strong><a href="../../docs/wiki/Font-System.html">Font System</a></strong> — how we draw the 12×12 CP437 glyphs</li>
+<li><strong><a href="../../docs/wiki/Emulators.html">Emulators</a></strong> — index of every engine, each with its own page</li>
+<li><strong><a href="../../docs/wiki/Customising-the-Filesystem.html">Customising the Filesystem</a></strong> — adding entries, batches, menus</li>
+<li><strong><a href="../../docs/wiki/Your-Data.html">Your Data</a></strong> — exactly what GenX-DOS keeps in your browser's local storage, and when (nothing leaves your machine)</li>
 </ul>
 <h2 id="removal-upon-request">Removal upon request</h2>
 <p><strong>If you hold rights in anything bundled here — or legally represent someone who does — and you raise an identified copyright or IP concern, it will be removed immediately.</strong> A request needs three things: who you are, your standing (rights holder, or who you represent and in what capacity), and what the material is with the basis of the concern. No notice format, registration certificate or legal citation is required — that is simply so nothing is pulled on an anonymous say-so. Email admin@genx-dos.fun — no account needed anywhere — or open an issue at <a href="https://github.com/Retro-Jack/GenX-DOS/issues">https://github.com/Retro-Jack/GenX-DOS/issues</a> if you'd rather it were public. Applies to everything here, not just games: titles, ROMs and BIOS images, emulator code, artwork, fonts, docs, names and marks. Full statement in <a href="ATTRIBUTION.html#removal-upon-request">ATTRIBUTION.md</a>.</p>
