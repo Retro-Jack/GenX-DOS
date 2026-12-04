@@ -51,7 +51,7 @@
 <li>the page <code>fetch</code>es <code>roms/5mx.rom</code>; where the bundle provides one (as the live site does, like every other grey ROM here) it is written to <code>/rom/5mx.bin</code> and <code>callMain([])</code> starts the machine;</li>
 <li>where it is absent — a repo clone with no ROM — the fetch 404s and a drop/pick gate appears, so a player with their own dump can still boot. The dump is read in the browser and never uploaded.</li>
 </ol>
-<p>The repository keeps no ROM; see <a href="https://github.com/Retro-Jack/GenX-DOS/blob/master/ROMS.txt">ROMS.txt</a>.</p>
+<p>The repository keeps no ROM; the firmware is listed in <a href="roms/firmware.txt.html">roms/firmware.txt</a>.</p>
 <h2 id="the-screen-is-a-touch-screen">The screen is a touch screen</h2>
 <p>WindEmu draws the 5mx's <strong>640×240 LCD</strong> inset in a <strong>695×280 digitiser</strong> surface, padding the margins black. The LCD already carries everything the user sees — the left icon rail and the System / Word / Sheet / … / Extras application bar along the bottom — so only the LCD content need fill the glass. The <code>#canvas</code> rule maps that content rectangle onto the bezel's screen hole and lets the black digitiser padding fall <strong>behind</strong> the frame, so no black border shows.</p>
 <p>Touch still lines up: WindEmu reads taps in digitiser space, and the canvas client rect it measures against is positioned so the visible LCD sits exactly over the hole. <strong>The mouse is the stylus</strong> — click to tap, drag to drag. There is no keyboard-less fallback for the menu because the machine is a touch device by design.</p>

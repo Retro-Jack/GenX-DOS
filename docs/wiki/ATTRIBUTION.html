@@ -34,8 +34,9 @@ under which they are redistributed.</p>
 <p>The live site, genx-dos.fun, carries all of it. <strong>This repository and the
 release zip carry no game ROMs, BIOS or firmware beyond what each
 emulator's own maintainer shipped with it.</strong>
-Rows below for files that are absent here describe the site's copy;
-<a href="https://github.com/Retro-Jack/GenX-DOS/blob/master/ROMS.txt">ROMS.txt</a> lists them.</p>
+The firmware a few machines need is served by the site and listed in
+<a href="roms/firmware.txt.html">roms/firmware.txt</a>, not here; the games served on the site
+are not listed anywhere in this repository.</p>
 <p>It is maintained alongside <a href="CHANGELOG.html">CHANGELOG.md</a>: whenever a new
 emulator, BIOS, ROM, bezel, font, or other asset is added or replaced, an
 entry is added here.</p>
@@ -49,9 +50,10 @@ the material in question will be removed immediately.</strong> Not debated, not 
 not delayed pending a formal process.</p>
 <p>This applies to everything on the site and in this repository, not only games:
 software titles, system ROMs and BIOS images, emulator code, artwork, fonts,
-sound, documentation, trade marks and names. Note that the games and the firmware we
-supplied are served by genx-dos.fun and are not in the repository at all — see
-<a href="https://github.com/Retro-Jack/GenX-DOS/blob/master/ROMS.txt">ROMS.txt</a>.</p>
+sound, documentation, trade marks and names. Note that the games and the firmware a
+few machines need are served by genx-dos.fun and are not in the repository at
+all; the firmware is listed in <a href="roms/firmware.txt.html">roms/firmware.txt</a>, the games
+nowhere.</p>
 <p><strong>What a request must contain.</strong> Three things, so that nothing is pulled on an
 anonymous say-so:</p>
 <ol>
@@ -528,88 +530,12 @@ for the same reason until the C128 was dropped on 03/09/2026.)</p>
   <code>BUILDING-WASM.md</code> and VirtualT's BSD licence are in <code>systems/m100/src/</code>.</li>
 </ul>
 <hr />
-<h2 id="bios-and-system-roms">BIOS and system ROMs</h2>
-<p>Bundled for emulator-only use. These remain the property of their
-copyright holders.</p>
-<table>
-<thead>
-<tr>
-<th>File</th>
-<th>System</th>
-<th>Copyright</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>systems/coleco/colecovision.rom</code></td>
-<td>ColecoVision</td>
-<td>© 1982 Coleco Industries</td>
-</tr>
-<tr>
-<td><code>systems/lynx/lynxboot.img</code></td>
-<td>Atari Lynx boot ROM (512 bytes)</td>
-<td>© 1989 Atari Corp. (required by the handy core to start games)</td>
-</tr>
-<tr>
-<td><code>systems/intv/exec.bin</code>, <code>grom.bin</code></td>
-<td>Intellivision EXEC + GROM</td>
-<td>© 1979 Mattel Electronics</td>
-</tr>
-<tr>
-<td><code>systems/odyssey2/o2rom.bin</code></td>
-<td>Magnavox Odyssey² (MD5 562d5ebf…)</td>
-<td>© 1978 Magnavox/Philips.</td>
-</tr>
-<tr>
-<td><code>systems/max/games/maxbasic.crt</code></td>
-<td>Commodore MAX Machine BASIC cartridge</td>
-<td>© 1982 Commodore. The MAX had no BASIC in ROM — it arrived on a cartridge, which is what the menu's eleventh entry loads. Not in this repository; see <a href="https://github.com/Retro-Jack/GenX-DOS/blob/master/ROMS.txt">ROMS.txt</a></td>
-</tr>
-<tr>
-<td>embedded in <code>systems/jsvecx/js/seamless.js</code></td>
-<td>GCE Vectrex boot ROM, 8 KB — base64 in the engine rather than a file, so a file-level audit will not find it</td>
-<td>© 1982 Smith Engineering. Covered by the non-commercial permission described under <strong>Game ROMs</strong>; Mine Storm lives in this ROM, which is why it needs no cartridge</td>
-</tr>
-<tr>
-<td><code>systems/psion5mx/roms/5mx.rom</code></td>
-<td>Psion Series 5mx system ROM (10 MB)</td>
-<td>© 1999 Psion / Symbian. Not in this repository; see <a href="https://github.com/Retro-Jack/GenX-DOS/blob/master/ROMS.txt">ROMS.txt</a></td>
-</tr>
-</tbody>
-</table>
-<h3 id="disk-operating-systems">Disk operating systems</h3>
-<p>The TRS-80 Model III has BASIC in ROM, but a diskless machine stops at the
-boot ROM's <code>Diskette?</code> prompt, so the menu's <strong>System disks</strong> entry boots one
-of two period disk operating systems instead.</p>
-<table>
-<thead>
-<tr>
-<th>File</th>
-<th>System</th>
-<th>Copyright and permission</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>systems/trs80/disks/trsdos13.dmk</code></td>
-<td>TRSDOS 1.3, Model III (Jul 1, 1981)</td>
-<td>© 1980 Tandy Corporation. Radio Shack's own DOS, shipped with disk-equipped Model IIIs. <strong>No public distribution grant exists</strong>, and it is included on the same footing as <code>systems/trs80/model3.rom</code>.</td>
-</tr>
-<tr>
-<td><code>systems/trs80/disks/ld3-531.dsk</code></td>
-<td>LDOS 5.3.1, Model I/III (1991)</td>
-<td>© 1991 MISOSYS, Inc. Commercial third-party DOS sold for the TRS-80 through the 1980s, many owners preferring it to TRSDOS. <strong>Roy Soltoff grants free permission to everyone to download and use this software and documentation and to redistribute it to others, provided this notice is retained.</strong> That notice is retained here, and this row is the retention.</td>
-</tr>
-</tbody>
-</table>
-<hr />
 <h2 id="game-roms">Game ROMs</h2>
-<p>The live site bundles several hundred 8-bit-era game ROMs across all platforms,
-plus the hundred arcade romsets of the ARCADE section (the repo and release zip
-keep only those an emulator's maintainer shipped with it — see
-<a href="https://github.com/Retro-Jack/GenX-DOS/blob/master/ROMS.txt">ROMS.txt</a>).
-These remain the copyright of their original publishers and are included
-for historical preservation, emulator integration, and educational use.</p>
+<p>The repository and the release package carry the emulators, not the games. The
+game ROMs served on the live site are not tracked here and are listed nowhere in
+this repository — see the CHANGELOG for the removal. The entries below are the
+exceptions that stay: content whose rights-holder has released it under
+permissive terms, and our own builds of released open source.</p>
 <p>Notable inclusions where the rights holder has explicitly released the
 software under permissive terms:</p>
 <ul>
@@ -628,8 +554,8 @@ software under permissive terms:</p>
   published, on a <strong>non-commercial, non-profit</strong> basis. GenX-DOS is
   non-commercial in fact, and the work this bundle sits in — the menu, the
   instruction pages and the site around them — is CC BY-NC 4.0 by licence, so
-  the bundle sits inside that permission rather than relying on the preservation basis
-  below. The permission covers the software; it is not a transfer of rights,
+  the bundle sits inside that permission rather than on any bare
+  preservation basis. The permission covers the software; it is not a transfer of rights,
   and <strong>Removal upon request</strong> at the top of this file applies as it does
   everywhere else.</li>
 <li><strong>The Atari bundles no longer use AltirraOS or Altirra BASIC.</strong> Avery
@@ -640,92 +566,20 @@ software under permissive terms:</p>
   <code>-basic_rom</code>. Site policy is that firmware must be the manufacturer's
   own, not a reimplementation.</li>
 </ul>
-<p>For every other commercial title, redistribution on the live site is on a
-preservation / personal-use basis, and will be withdrawn the moment a rights
-holder asks — see <strong>Removal upon request</strong> at the top of this file.</p>
-<hr />
-<h3 id="ibm-pc-systemsdosgames">IBM PC (<code>systems/dos/games/</code>)</h3>
-<p>Ten DOS games, 1982–1990, and the operating system they ran on. Their standing differs entry by entry, and the differences matter more here than on most shelves:</p>
-<table>
-<thead>
-<tr>
-<th>Game</th>
-<th>Year</th>
-<th>Author / publisher</th>
-<th>Standing</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Paratrooper</td>
-<td>1982</td>
-<td>Greg Kuperberg / Orion Software</td>
-<td>Commercial; long out of commerce</td>
-</tr>
-<tr>
-<td>Digger</td>
-<td>1983</td>
-<td>Windmill Software</td>
-<td>Commercial; the original documentation grants no redistribution, and Windmill is long gone</td>
-</tr>
-<tr>
-<td>Beast</td>
-<td>1984</td>
-<td>Dan Baker, Alan Brown, Mark Hamilton, Derrick Shadel</td>
-<td><strong>Free to copy and give away</strong> — stated on the game's own title screen, with a $20 contribution requested</td>
-</tr>
-<tr>
-<td>Alley Cat</td>
-<td>1984</td>
-<td>Bill Williams / Synapse, published by IBM</td>
-<td>Commercial; a port of the 1983 Atari 8-bit original</td>
-</tr>
-<tr>
-<td>Sopwith</td>
-<td>1984</td>
-<td>David L. Clark / BMB Compuscience; reverse-engineered source by Andrew Jenner</td>
-<td><strong>GNU GPL v2</strong> — the author released the source and latterly relicensed it under the GPL. The binary here is <strong>our own build</strong> of that source with twelve lines changed, so the plane can be flown from the cursor keys. The modified source, the change notices and the build recipe are at <a href="https://github.com/Retro-Jack/sopwith-genx"><code>Retro-Jack/sopwith-genx</code></a>, forked from the GPL source kept by Simon Howard at <a href="https://github.com/fragglet/sdl-sopwith"><code>fragglet/sdl-sopwith</code></a>, where Clark's own release is preserved</td>
-</tr>
-<tr>
-<td>Rogue</td>
-<td>1986</td>
-<td>Michael C. Toy, Kenneth C.R.C. Arnold; PC port by Jon Lane, design by Glenn Wichman</td>
-<td>Binary identifies itself as the <strong>public domain version</strong>; the title screen still carries the 1983 A.I. Design copyright</td>
-</tr>
-<tr>
-<td>Round 42</td>
-<td>1986</td>
-<td>Elven Software Company</td>
-<td><strong>Shareware</strong> — the program's own notice grants a limited licence to copy it on a non-commercial basis, provided no fee is charged and the notice is not removed</td>
-</tr>
-<tr>
-<td>Kingdom of Kroz</td>
-<td>1987</td>
-<td>Scott Miller / Apogee Software</td>
-<td><strong>Freeware</strong> since Apogee's release of March 2009; Apogee explicitly retained all rights</td>
-</tr>
-<tr>
-<td>The Adventures of Captain Comic</td>
-<td>1988</td>
-<td>Michael A. Denio</td>
-<td><strong>Shareware</strong>, complete</td>
-</tr>
-<tr>
-<td>Commander Keen: Marooned on Mars</td>
-<td>1990</td>
-<td>id Software / Apogee Software</td>
-<td><strong>Shareware</strong>, episode one — the freely distributable one</td>
-</tr>
-<tr>
-<td>MS-DOS 4.00</td>
-<td>1988</td>
-<td>Microsoft Corporation, jointly developed with IBM</td>
-<td><strong>MIT licence</strong> — Microsoft released the MS-DOS 4.00 source in 2024 at <a href="https://github.com/microsoft/MS-DOS"><code>microsoft/MS-DOS</code></a>. The disk here is <strong>our own build</strong> of that source: the boot sector, <code>IO.SYS</code>, <code>MSDOS.SYS</code>, <code>COMMAND.COM</code> and the thirty utilities on it were all compiled from it with the period tools the release includes. <code>CONFIG.SYS</code> is ours, and there is deliberately no <code>AUTOEXEC.BAT</code>, so it boots the way a 1988 floppy did. Building it needed two repairs to the published source, both described in the wiki</td>
-</tr>
-</tbody>
-</table>
-<p>Where a game states its own terms on screen or in its own documentation, those terms are what is recorded above rather than a third party's summary of them.</p>
-<p><strong>None of these files are in this repository or in the release zip</strong>, in keeping with the rule that the repo carries the emulators and not the games we added. <code>ROMS.txt</code> lists every filename and the folder it belongs in. Each game's <code>dosbox.conf</code> <em>is</em> here, because we wrote it. Sopwith and MS-DOS 4.00 are the two that could be — both are our own builds of released source, and we publish that source — but they are held out with the rest so the rule stays one rule rather than a rule with two exceptions.</p>
+<h3 id="our-own-builds-of-released-source">Our own builds of released source</h3>
+<p>Two of the games served on the live site are our own builds of open source, so
+their attribution and source offer stay here even though the built binaries are
+not in this repository:</p>
+<ul>
+<li><strong>Sopwith</strong> (David L. Clark / BMB Compuscience, 1984) — <strong>GNU GPL v2</strong>. Our
+  build changes twelve lines so the plane flies from the cursor keys; the
+  modified source, change notices and build recipe are at
+  <a href="https://github.com/Retro-Jack/sopwith-genx"><code>Retro-Jack/sopwith-genx</code></a>,
+  forked from <a href="https://github.com/fragglet/sdl-sopwith"><code>fragglet/sdl-sopwith</code></a>.</li>
+<li><strong>MS-DOS 4.00</strong> (Microsoft / IBM, 1988) — <strong>MIT licence</strong>. Our build from the
+  2024 source release at <a href="https://github.com/microsoft/MS-DOS"><code>microsoft/MS-DOS</code></a>;
+  the two repairs it needed are described in the wiki.</li>
+</ul>
 <h2 id="research-and-reference-sources">Research and reference sources</h2>
 <p>Reference works — not bundled code — consulted to get the per-game gamedocs
 right (control schemes and in-game behaviour). The project leans on them and is
