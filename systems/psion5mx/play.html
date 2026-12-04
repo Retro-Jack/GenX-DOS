@@ -1,0 +1,225 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0
+     Part of GenX-DOS. This page loads WindEmu, an MPL-2.0 Psion Series 5mx
+     emulator by Ash Wolf (Treeki), so the page is MPL-2.0 rather than the
+     repo's CC BY-NC. WindEmu: https://github.com/Treeki/WindEmu -->
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; child-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <script src="../_shared/genx-bezel-ready.js"></script>
+  <script src="../_shared/genx-audio-banner.js"></script>
+<meta charset="utf-8"><link rel="shortcut icon" href="../_shared/favicon.ico"><link rel="icon" type="image/gif" href="../_shared/animated_favicon1.gif">
+<title>Psion Series 5mx</title>
+<script defer src="../_shared/genx-controls-link.js"></script>
+<script defer src="../_shared/genx-repo-link.js"></script>
+<link rel="stylesheet" href="../_shared/styles/genx-frame.css">
+<link rel="stylesheet" href="../_shared/styles/genx-noscript.css">
+<link rel="stylesheet" href="../_shared/styles/genx-controls-link.css">
+<style>
+  html, body {
+    background: #000 url('../_shared/textures/walnut.jpg') repeat;
+    background-size: 700px;
+  }
+
+  /* Three-layer bezel order (back -> front):
+       1. .screen-bg   — black backdrop filling the screen hole
+       2. #canvas      — WindEmu's digitiser output
+       3. #romgate     — the "load a ROM" panel, shown only when none is found
+       4. img.bezel-img — Psion5mx.png, the whole device photographed, its
+                          keyed-transparent screen hole revealing the stack
+
+     Psion5mx.png is 1407x1126 and landscape — the open clamshell floats on a
+     transparent surround (so the bezel-wrap carries the picture's aspect and
+     the screen is positioned in percentages OF THAT BOX).
+
+     The screen hole is a clean RECTANGLE (measured from the alpha channel: top
+     edge 1046px wide, bottom 1044px — a 0.2% keystone, i.e. none worth
+     correcting). Hole bounding box = 1054x423 at +230+52 in the 1407x1126
+     picture, so as percentages: left 16.347, top 4.618, width 74.911,
+     height 37.567.
+
+     WHAT FILLS THE HOLE. WindEmu draws the Series 5mx LCD (640x240) inset in a
+     695x280 digitiser surface and pads the margins black. The LCD already
+     carries everything the player sees — the left icon rail and the
+     System/Word/Sheet/.../Extras application bar along its bottom edge — so
+     only the LCD content need fill the glass. The #canvas rule below maps that
+     content rectangle onto the hole and lets the black digitiser padding fall
+     behind the bezel, so no black border shows. Touch still lines up: WindEmu
+     reads taps in digitiser space, and the canvas client rect it measures
+     against is positioned so the visible LCD sits exactly over the hole. */
+  .bezel-wrap {
+    position: relative;
+    width: min(100vw, calc((100dvh - 40px) * 1407 / 1126));
+    aspect-ratio: 1407 / 1126;
+  }
+  .screen-bg {
+    position: absolute;
+    left: 16.347%;
+    top: 4.618%;
+    width: 74.911%;
+    height: 37.567%;
+    background: #000;
+    z-index: 1;
+  }
+  /* The canvas fills exactly the measured hole. No border or padding: WindEmu
+     reads mouse coordinates straight off the canvas client rect, so any offset
+     would shift every stylus tap. */
+  #canvas {
+    /* Oversized and offset so WindEmu's LCD content — the 638x238 non-black
+       region, inset in the 695x280 digitiser at ~(46,6) — maps onto the hole.
+       The digitiser's black margins (left 46, top 6, right 11, bottom 36, the
+       last the unused silkscreen band) then spill OUTSIDE the hole and hide
+       behind the bezel frame, so no black border shows. Bounds measured live
+       off the canvas, not assumed. The content is 2.68:1 and the hole 2.49:1,
+       so it is scaled ~7.6% taller to fill the glass — resize-to-fit, by
+       design, no letterbox. */
+    position: absolute;
+    left: 11.564%;
+    top: 3.888%;
+    width: 80.718%;
+    height: 42.875%;
+    border: 0;
+    background: #000;
+    z-index: 2;
+    image-rendering: pixelated;   /* both axes upscale 640->~1100 / 280->~490 */
+    outline: none;
+  }
+  .bezel-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;          /* wrap aspect == picture aspect, so 1:1 */
+    pointer-events: none;         /* taps fall through the frame to the screen */
+    z-index: 4;
+  }
+  /* ROM gate — only shown when roms/5mx.rom is absent (e.g. a fresh repo
+     clone; the ROM is never committed to the git tree — see ROMS.txt). Sits
+     in the hole, under the bezel frame so the frame crops it to the screen
+     shape. */
+  #romgate {
+    position: absolute;
+    left: 16.347%;
+    top: 4.618%;
+    width: 74.911%;
+    height: 37.567%;
+    z-index: 3;
+    display: none;
+    box-sizing: border-box;
+    background: #11140f;
+    color: #cfd8c4;
+    font: 15px/1.5 ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6% 8%;
+    cursor: pointer;
+  }
+  #romgate.show { display: flex; }
+  #romgate.hot { background: #1b2416; }
+  #romgate h2 { margin: 0 0 .4em; font-size: 1.25em; font-weight: 600; letter-spacing: .02em; }
+  #romgate b { color: #9ad0ff; }
+  #romgate .hint { color: #8d9684; font-size: .85em; margin-top: .9em; max-width: 34em; }
+  #romgate .err { color: #e6a; font-size: .85em; min-height: 1.2em; margin-top: .6em; padding: 0; }
+  input[type=file] { display: none; }
+</style>
+</head>
+<body>
+  <noscript><div class="gx-noscript">
+    <div class="gx-noscript-title">JavaScript Required</div>
+    <div>This site is a client-side DOS terminal and emulator suite.</div>
+    <div>It needs JavaScript to run.</div>
+    <div class="gx-noscript-hint">Enable JavaScript and reload.</div>
+  </div></noscript>
+
+  <div class="bezel-wrap">
+    <div class="screen-bg"></div>
+    <canvas id="canvas" width="695" height="280" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+    <div id="romgate">
+      <h2>Series&nbsp;5mx ROM required</h2>
+      <div>Drop a <b>Series&nbsp;5mx ROM</b> here, or <b>click to choose</b>.</div>
+      <div class="hint">A 10&nbsp;MB ROM dump (e.g. <code>5mx.rom</code>). It stays in your browser &mdash; nothing is uploaded. The ROM is not part of the source tree; see <code>ROMS.txt</code>.</div>
+      <div class="err" id="romerr"></div>
+    </div>
+    <input type="file" id="romfile" accept=".rom,.bin">
+    <img class="bezel-img" src="../_shared/bezels/Psion5mx.png" alt="Psion Series 5mx">
+  </div>
+
+  <script>
+  /* WindEmu boot glue.
+     The build is INVOKE_RUN=0 + FORCE_FILESYSTEM, exporting FS + callMain, so
+     the runtime initialises but waits: we hand it the ROM, write it to the
+     path main.cpp opens (rom/5mx.bin in the virtual FS), then callMain starts
+     SDL and the 64 Hz main loop.
+
+     ROM sourcing follows the GenX-DOS convention: fetch roms/5mx.rom from the
+     bundle (served on the site, never committed to the repo). Where it is
+     absent — a repo clone with no ROM — that 404s and we fall back to an
+     in-browser picker so a player with their own dump can still boot. */
+  (function () {
+    var canvas  = document.getElementById('canvas');
+    var gate    = document.getElementById('romgate');
+    var errEl   = document.getElementById('romerr');
+    var fileIn  = document.getElementById('romfile');
+    var runtimeReady = false, romBytes = null, booted = false;
+
+    window.Module = {
+      canvas: canvas,
+      print:    function (t) { console.log(t); },
+      printErr: function (t) { console.error(t); },
+      onRuntimeInitialized: function () { runtimeReady = true; boot(); }
+    };
+
+    function boot() {
+      if (booted || !runtimeReady || !romBytes) return;
+      booted = true;
+      try { Module.FS.mkdir('/rom'); } catch (e) {}
+      Module.FS.writeFile('/rom/5mx.bin', romBytes);
+      gate.classList.remove('show');
+      Module.callMain([]);
+      // SDL takes keyboard focus off the canvas; give it back.
+      setTimeout(function () { try { canvas.focus(); } catch (e) {} }, 0);
+    }
+
+    function useRom(bytes) {
+      romBytes = bytes;
+      if (runtimeReady) boot(); else gate.classList.remove('show');
+    }
+
+    function readFile(file) {
+      if (!file) return;
+      errEl.textContent = '';
+      file.arrayBuffer().then(function (buf) {
+        var b = new Uint8Array(buf);
+        if (b.length < 1024) { errEl.textContent = 'That file is too small to be a ROM.'; return; }
+        useRom(b);
+      });
+    }
+
+    // Picker + drag-and-drop on the gate.
+    gate.addEventListener('click', function () { fileIn.click(); });
+    fileIn.addEventListener('change', function (e) { readFile(e.target.files[0]); });
+    gate.addEventListener('dragover',  function (e) { e.preventDefault(); gate.classList.add('hot'); });
+    gate.addEventListener('dragleave', function ()  { gate.classList.remove('hot'); });
+    gate.addEventListener('drop', function (e) {
+      e.preventDefault(); gate.classList.remove('hot');
+      readFile(e.dataTransfer.files && e.dataTransfer.files[0]);
+    });
+
+    // Try the bundle's ROM first; show the gate only if it isn't there.
+    // no-cache (revalidate each boot) rather than force-cache: the ROM can
+    // appear under this URL after an earlier ROM-less deploy 404'd, and
+    // force-cache would keep replaying that stale 404.
+    fetch('roms/5mx.rom', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(function (buf) { useRom(new Uint8Array(buf)); })
+      .catch(function () { gate.classList.add('show'); });
+  })();
+  </script>
+  <script src="psion5mx.js"></script>
+
+  <!-- Engine: WindEmu (MPL-2.0, Ash Wolf / Treeki). Bezel: Psion Series 5mx,
+       photo reference smittytone. See ATTRIBUTION.md. -->
+</body>
+</html>

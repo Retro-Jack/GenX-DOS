@@ -3827,15 +3827,15 @@ var fs = [
                       },
                       {
                         name: '0.bat',
-                        data: '@echo off\\ncd ..\\ncd ..\\nmenu\\n',
+                        data: '@echo off\ncd ..\ncd ..\nmenu\n',
                       },
-                      { name: '1.bat', data: 'alpine\\n' },
-                      { name: '2.bat', data: 'breakout\\n' },
-                      { name: '3.bat', data: 'landar\\n' },
-                      { name: '4.bat', data: 'mastmind\\n' },
-                      { name: '5.bat', data: 'snake\\n' },
-                      { name: '6.bat', data: 'tycoon\\n' },
-                      { name: '11.bat', data: 'newbrain\\n' },
+                      { name: '1.bat', data: 'alpine\n' },
+                      { name: '2.bat', data: 'breakout\n' },
+                      { name: '3.bat', data: 'landar\n' },
+                      { name: '4.bat', data: 'mastmind\n' },
+                      { name: '5.bat', data: 'snake\n' },
+                      { name: '6.bat', data: 'tycoon\n' },
+                      { name: '11.bat', data: 'newbrain\n' },
                       {
                         name: 'alpine.exe',
                         link: '../systems/newbrain/play.html?game=alpine',
@@ -3870,7 +3870,7 @@ var fs = [
                 files: [
                   {
                     name: 'menu.bat',
-                    data: '@echo off\\ncd games\\nmenu\\necho.\\n',
+                    data: '@echo off\ncd games\nmenu\necho.\n',
                   },
                 ],
               },
@@ -3878,11 +3878,16 @@ var fs = [
             files: [
               {
                 name: 'menu.bat',
-                data: '@echo off\ncls\necho                 ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»\necho                 º             PORTABLE  COMPUTERS             º\necho                 ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho                 º                                             º\necho                 º   1.  Tandy Model 100                (1983) º\necho                 º                                             º\necho                 º   2.  Grundy NewBrain                (1982) º\necho                 º                                             º\necho                 º                                             º\necho                 º   0.  Back                                  º\necho                 º                                             º\necho                 ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho                 º        Type a number and press ENTER        º\necho                 ÈÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¼\necho.\n',
+                data: '@echo off\ncls\necho                 ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»\necho                 º             PORTABLE  COMPUTERS             º\necho                 ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho                 º                                             º\necho                 º   1.  Tandy Model 100                (1983) º\necho                 º                                             º\necho                 º   2.  Grundy NewBrain                (1982) º\necho                 º                                             º\necho                 º   3.  Psion Series 5mx               (1999) º\necho                 º                                             º\necho                 º   0.  Back                                  º\necho                 º                                             º\necho                 ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho                 º        Type a number and press ENTER        º\necho                 ÈÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¼\necho.\n',
               },
               { name: '1.bat', data: 'cd m100\ncd games\nmenu\n' },
               { name: '2.bat', data: 'cd newbrain\ncd games\nmenu\n' },
+              { name: '3.bat', data: 'psion5mx\n' },
               { name: '0.bat', data: 'cd ..\nmenu\n' },
+              {
+                name: 'psion5mx.exe',
+                link: '../systems/psion5mx/play.html',
+              },
             ],
           },
 
