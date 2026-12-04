@@ -82,12 +82,21 @@
   <code>/usr/bin/python3</code>, so any tool that assumes <code>python3</code> means the system one
   is a candidate for the same class of fault.</p>
 <ul>
-<li><strong>The NewBrain's menu launchers stored literal <code>\n</code> escapes.</strong> Its <code>menu.bat</code>
+<li>
+<p><strong>The NewBrain's menu launchers stored literal <code>\n</code> escapes.</strong> Its <code>menu.bat</code>
   and the games menu's Back (<code>0.bat</code>) held <code>\\n</code> where a real newline belongs,
   so the batch interpreter never split them into separate commands -- Back
   printed a line instead of stepping out of the menu. Rewritten to real
   newlines, matching every other machine; a sweep confirmed no other <code>.bat</code> in
-  the filesystem carried the same fault.</li>
+  the filesystem carried the same fault.</p>
+</li>
+<li>
+<p><strong>The wiki had drifted from the menu.</strong> The Model 100 was still filed under
+  <code>PC → TANDY</code> after it moved to Portable computers, and neither the NewBrain
+  nor the Psion appeared anywhere in the wiki. Both now have an engine page and
+  sit in the systems listings, the VFS map and the engine index; the Model
+  100's path is corrected.</p>
+</li>
 </ul>
 <h3 id="removed_1">Removed</h3>
 <ul>

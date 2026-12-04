@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>newbrain-js — Grundy NewBrain — GenX-DOS Wiki</title>
+<link rel="shortcut icon" href="../../systems/_shared/favicon.ico">
+<link rel="icon" type="image/gif" href="../../systems/_shared/animated_favicon1.gif">
+<link rel="stylesheet" href="../../styles/genx-doc.css">
+<link rel="stylesheet" href="../../styles/wiki.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">GenX&#8209;DOS<span class="w">WIKI</span></a>
+  <span class="out"><a href="Search.html">Search</a><a href="../../prompt/">Prompt</a><a href="../article/">Article</a><a href="../../">&#8617;&nbsp;Site</a></span>
+</header>
+<div class="layout">
+  <nav class="side">
+<div class="grp">GenX-DOS</div>
+<ul><li><a href="index.html">Home</a></li><li><a href="Project-Overview.html">Project Overview</a></li><li><a href="Roadmap.html">Roadmap</a></li><li><a href="README.html">Readme</a></li><li><a href="ATTRIBUTION.html">Attribution</a></li><li><a href="Legal.html">Legal position</a></li><li><a href="REMOVAL.html">Removal</a></li><li><a href="CHANGELOG.html">Changelog</a></li><li><a href="CONTRIBUTING.html">Contributing</a></li><li><a href="SECURITY.html">Security</a></li><li><a href="CODE_OF_CONDUCT.html">Code of Conduct</a></li><li><a href="AI-DISCLAIMER.html">On the use of AI</a></li><li><a href="LICENSE.html">License</a></li></ul>
+<div class="grp">Internals</div>
+<ul><li><a href="Virtual-Filesystem.html">Virtual Filesystem</a></li><li><a href="Commands.html">Commands</a></li><li><a href="Font-System.html">Font System</a></li><li><a href="File-Structure.html">File Structure</a></li><li><a href="Your-Data.html">Your Data</a></li><li><a href="Customising-the-Filesystem.html">Customising the Filesystem</a></li><li><a href="Weird-Exceptions.html">Weird exceptions</a></li></ul>
+<div class="grp">Emulators</div>
+<ul><li><a href="Emulators.html">Emulators index</a></li></ul>
+<div class="grp">Read more</div>
+<ul><li><a href="../../docs/article/">Feature article: Booting a Museum in a Browser Tab</a></li></ul>
+  </nav>
+  <main class="content">
+<h1 id="newbrain-js--grundy-newbrain">newbrain-js — Grundy NewBrain</h1>
+<p>The Grundy NewBrain is a 1982 British home computer, designed by Newbury Laboratories and sold by Grundy Business Systems — remembered mostly for having <strong>nearly become the BBC Micro</strong>. It has two displays at once: a 40/80-column picture on a television, and a 16-character <strong>vacuum-fluorescent (VF) panel</strong> built into the case.</p>
+<p>Unlike every other machine here, its engine is <strong>our own</strong>: <code>newbrain-js</code> — the first browser-based NewBrain emulator, written from scratch, GPL. As far as we can establish, no browser NewBrain emulator existed before it; the Internet Archive holds twenty-one NewBrain items and not one was emulatable. The engine has its own home and its own full story:</p>
+<ul>
+<li><strong>Repository / live site:</strong> <a href="https://retro-jack.github.io/newbrain-js/">https://retro-jack.github.io/newbrain-js/</a></li>
+</ul>
+<p>This page covers only how it is <strong>integrated into GenX-DOS</strong>; for the emulation itself — the Z80 + COP420 pairing, the VF panel, the dual display, the tape format — read the newbrain-js project's own documentation.</p>
+<h2 id="in-the-collection">In the collection</h2>
+<p>The NewBrain sits under <strong>Portable computers</strong> (<code>c:\SYSTEMS\PORTABLE\NEWBRAIN</code>), beside the Tandy Model 100 and the Psion. Its menu lists <strong>six tape games</strong> — Alpine, BreakOut, Landar, MasterMind, Snake, Tycoon — plus the machine's own <strong>NewBrain BASIC prompt</strong> at entry 11. Tapes load in real time, as on the hardware; the clock timings are never sped up or bypassed.</p>
+<p>The VF panel is drawn in <strong>Segment16C</strong> (Daniel Wikholm's sixteen-segment face; see <a href="Legal.html">Legal</a> for its licence), and the bezel pairs a Wikimedia photograph of a machine at the Musée Bolo with a QWERTY keyboard from the Home Computer Museum — the panel and the body are source-cleared where they can be, and noted in <a href="ATTRIBUTION.html">ATTRIBUTION.md</a> where they cannot.</p>
+<h2 id="shipped-to-the-site-held-back-from-the-zip">Shipped to the site, held back from the zip</h2>
+<p>The NewBrain is the one bundle that <code>build-portable.sh</code> <strong>holds back by default</strong>: a plain build strips it from the prompt filesystem, and <code>deploy.sh</code> sets <code>GENX_SHIP_NEWBRAIN=1</code> to put it back for the live site (and for the working <code>_Portable</code> copy when built the same way). So it is live on genx-dos.fun and in the mirrored portable copy, while a default local build leaves it out. See <code>tools/hold-back-newbrain.py</code>.</p>
+<p>As with every grey ROM here, the NewBrain's firmware is <strong>not in the repository</strong> — the bundle reads it where the site provides one; see <a href="https://github.com/Retro-Jack/GenX-DOS/blob/master/ROMS.txt">ROMS.txt</a>.</p>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="Emulators.html">Emulators</a> — index of all engines</li>
+<li><a href="Emulator-VirtualT-Model-100.html">Emulator-VirtualT-Model-100</a> — the other portable that boots to its own shell</li>
+<li><a href="Emulator-WindEmu-Psion.html">Emulator-WindEmu-Psion</a> — the third portable</li>
+</ul>
+  </main>
+</div>
+<footer class="foot">
+  <p>GenX&#8209;DOS Wiki &middot; part of the <a href="../../">GenX&#8209;DOS</a> project &middot; regenerated from markdown.</p>
+</footer>
+</body>
+</html>
