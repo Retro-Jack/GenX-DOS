@@ -51,12 +51,19 @@
 <h3 id="changed">Changed</h3>
 <ul>
 <li>
-<p><strong>README now lists the five scripts it had been silent about.</strong> An audit for
+<p><strong>README now lists the four scripts it had been silent about.</strong> An audit for
   files nothing refers to found the tree clean -- no orphan assets at all --
   but the reverse held in one place: <code>build-portable.sh</code>, <code>deploy.sh</code>,
-  <code>sync-wiki.sh</code>, <code>tools/beautify-glue.sh</code> and <code>tools/hold-back-newbrain.py</code>
-  all existed without a word describing them. The first three decide what
-  leaves the repo and where it goes, which is not a thing to leave undocumented.</p>
+  <code>sync-wiki.sh</code> and <code>tools/beautify-glue.sh</code> all existed without a word
+  describing them. The first three decide what leaves the repo and where it
+  goes, which is not a thing to leave undocumented.</p>
+</li>
+<li>
+<p><strong>The NewBrain ships everywhere now.</strong> It had been held back from the
+  published site and the release zip while its renderer was finished, shown
+  only on staging. That gate is gone -- the <code>build-portable.sh</code> excludes, the
+  <code>deploy.sh</code> flag and <code>tools/hold-back-newbrain.py</code> with it -- so the NewBrain
+  is a normal bundle, in the repo-built site, the zip and the live site alike.</p>
 </li>
 <li>
 <p><strong>The article's size-on-disk figure is 203 MB.</strong> The Psion bundle accounts
