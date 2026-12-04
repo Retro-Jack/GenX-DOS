@@ -11,7 +11,7 @@ Live at **[genx-dos.fun](https://genx-dos.fun/)**.
 
 **This repository carries the emulators, not the games we added.** The live site has everything; the repo and the release zip carry every emulator, along with whatever firmware or software its own maintainer shipped with it. The games, and the system firmware a few machines need before they will start, are yours to provide. **[ROMS.txt](ROMS.txt)** lists exactly what to supply and where each file goes, so a local copy can be completed. Sourcing is up to you, and for legal reasons we won't answer questions about it.
 
-We bundle 19 emulator engines covering 35 sub-systems between them, from the Apple I to a hundred arcade cabinets.
+We bundle 20 emulator engines covering 35 sub-systems between them, from the Apple I to a hundred arcade cabinets.
 
 **Scope:** 8-bit *feel* — anything with the look and sound of an 8-bit machine (sprite-based, chiptune, low-res), including the 8-bit-feel handhelds (Game Boy/GBC, Game Gear, Lynx) even where they run into the late 90s. The cutoff is the *aesthetic*, not the calendar or strict CPU width; 16-bit home consoles/computers (Genesis, SNES, Amiga, ST) stay out. See the [Roadmap](https://github.com/Retro-Jack/GenX-DOS/wiki/Roadmap) for what's shipped, planned, and rejected.
 
@@ -114,6 +114,8 @@ systems/                  game counts below describe the live site; see ROMS.txt
   trs80/                  Tandy TRS-80 Model III — sdltrs built from source to WASM + 10 .cmd
                           games and two bootable system disks (TRSDOS 1.3, LDOS 5.3.1)
   m100/                   Tandy Model 100     — VirtualT core extracted to WASM + 10 .ba games (portable)
+  newbrain/               Grundy NewBrain     — our own newbrain-js (the first browser NewBrain) + 6 tapes (portable)
+  psion5mx/               Psion Series 5mx    — WindEmu (Ash Wolf) to WASM, EPOC R5 desktop, no games (portable)
   js99er/                 TI-99/4A            — vanilla-JS js99er + 10 .rpk carts
   atari400/               Atari 400           — atari800 WASM, boots OS-B
   atari800/               Atari 800XL         — atari800 WASM, boots OS-XL
@@ -157,6 +159,8 @@ Each engine has its own story page on the wiki — the gotchas we hit, the worka
 | Tandy CoCo| Ciaran Anscomb/XRoar                 | `play.html?game=<key>`                   |
 | TRS-80 Model III | jengun/sdltrs (our own WASM build) | `play.html?game=<key>`              |
 | Model 100 | Hurd & Pettit/VirtualT (our own core-only WASM build) | `play.html?game=<key>`     |
+| Grundy NewBrain | Retro-Jack/newbrain-js (our own — the first browser NewBrain) | `play.html?game=<key>` |
+| Psion Series 5mx | Ash Wolf (Treeki)/WindEmu, our own WASM build | `play.html` (boots to the desktop) |
 | TI-99/4A  | Rasmus-M/js99er (vanilla-JS build)   | `play.html?game=<key>`                   |
 | Atari 400 / 800XL | atari800/atari800 (our own WASM build; split into `atari400/` + `atari800/` bundles) | `play.html?game=<key>` |
 | VIC-20 / MAX / C64 / C16 / Plus/4 | EmulatorJS + VICE libretro family | `play.html?game=<key>` |

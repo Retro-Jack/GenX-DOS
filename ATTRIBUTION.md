@@ -121,6 +121,7 @@ fork rather than the bundle.
 | `systems/jsvecx/` | JSVecX (fork of raz0red's port of Valavan Manohararajah's VecX), with the speech DAC added | Retro-Jack fork of DrSnuggles | GPL-3.0 |
 | `systems/jtyone/` | JtyOne (port of Mike Wynne's EightyOne) | Simon Holdsworth | GPL-2.0 |
 | `systems/xroar/` | XRoar (WASM) | Ciaran Anscomb | GPL-3.0-or-later |
+| `systems/psion5mx/` | WindEmu — Psion Series 5mx (EPOC R5), built to WASM with Emscripten (see `systems/psion5mx/PROVENANCE.md`) | Ash Wolf (Treeki); ARM disassembly modified from mGBA by endrift | MPL-2.0 |
 | `systems/trs80/` | sdltrs (SDL2 TRS-80 emulator), built from source to WASM | Mark Grebe / Jens Guenther (gitlab.com/jengun/sdltrs) | BSD-2-Clause |
 | `systems/trs80/model3.rom` | TRS-80 Model III ROM (14 KB) | © Tandy / Microsoft | Bundled for emulator-only use; fetched by the page and written into the emulator's in-memory filesystem at boot |
 | `systems/js99er/` | Js99'er (vanilla-JS build) | Rasmus Moustgaard | GPL-2.0 |
@@ -278,6 +279,7 @@ copyright holders.
 | `systems/odyssey2/o2rom.bin` | Magnavox Odyssey² (MD5 562d5ebf…) | © 1978 Magnavox/Philips. |
 | `systems/max/games/maxbasic.crt` | Commodore MAX Machine BASIC cartridge | © 1982 Commodore. The MAX had no BASIC in ROM — it arrived on a cartridge, which is what the menu's eleventh entry loads. Not in this repository; see [ROMS.txt](ROMS.txt) |
 | embedded in `systems/jsvecx/js/seamless.js` | GCE Vectrex boot ROM, 8 KB — base64 in the engine rather than a file, so a file-level audit will not find it | © 1982 Smith Engineering. Covered by the non-commercial permission described under **Game ROMs**; Mine Storm lives in this ROM, which is why it needs no cartridge |
+| `systems/psion5mx/roms/5mx.rom` | Psion Series 5mx system ROM (10 MB) | © 1999 Psion / Symbian. Not in this repository; see [ROMS.txt](ROMS.txt) |
 
 ### Disk operating systems
 
@@ -420,6 +422,8 @@ Per maintainer policy, bezel / wallpaper / texture artwork is **not provenance-t
 **Exception — `Amstrad.png`** is properly source-cleared and carries a binding obligation: cropped from [File:Amstrad_CPC464.jpg](https://commons.wikimedia.org/wiki/File:Amstrad_CPC464.jpg) (Wikimedia Commons) by Bill Bertram (username Pixel8), 7 May 2005, **CC-BY-SA 2.5**. Modifications inherit share-alike; `systems/cpc/play.html` carries the author + licence as an attribution comment.
 
 **Exception — `NewBrain.png`** is likewise source-cleared in part and carries a binding obligation: the machine's body and VF tube are cropped from [File:New Brain IMG 4244.jpg](https://commons.wikimedia.org/wiki/File:New_Brain_IMG_4244.jpg) (Wikimedia Commons) by **Rama & Musée Bolo**, of a machine on display at the Musée Bolo, EPFL, Lausanne, **CC BY-SA 2.0 FR** (or CeCILL v2 at the user's choice). Modifications inherit share-alike. That photograph is of a French machine, so its AZERTY keyboard was replaced with one from the Home Computer Museum's [NewBrain page](https://www.homecomputermuseum.nl/en/collectie/grundy-business-systems-ltd/grundy-newbrain/) — a bezel is where a reader looks to find a key, and the emulator maps QWERTY. That site states no licence and credits no photographer, so that part is not source-cleared and falls under the policy above.
+
+**`Psion5mx.png`** is cropped from a photograph on [smittytone's blog](https://blog.smittytone.net/) (the 5mx-term post), then processed locally (alpha-keying, screen cutout). The site states no licence, copyright claim or legal position of any kind — so, like the Home Computer Museum photo noted under `NewBrain.png`, it is not source-cleared and falls under the policy above.
 
 (Note: jsbeeb's CUB monitor frame lives inside `systems/bbcmicro/dist/` and `systems/bbcmaster/dist/` as part of the upstream build, not this shared set.)
 
