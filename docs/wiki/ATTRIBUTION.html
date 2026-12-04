@@ -212,6 +212,12 @@ fork rather than the bundle.</p>
 <td>GPL-3.0-or-later</td>
 </tr>
 <tr>
+<td><code>systems/psion5mx/</code></td>
+<td>WindEmu — Psion Series 5mx (EPOC R5), built to WASM with Emscripten (see <code>systems/psion5mx/PROVENANCE.md</code>)</td>
+<td>Ash Wolf (Treeki); ARM disassembly modified from mGBA by endrift</td>
+<td>MPL-2.0</td>
+</tr>
+<tr>
 <td><code>systems/trs80/</code></td>
 <td>sdltrs (SDL2 TRS-80 emulator), built from source to WASM</td>
 <td>Mark Grebe / Jens Guenther (gitlab.com/jengun/sdltrs)</td>
@@ -564,6 +570,11 @@ copyright holders.</p>
 <td>GCE Vectrex boot ROM, 8 KB — base64 in the engine rather than a file, so a file-level audit will not find it</td>
 <td>© 1982 Smith Engineering. Covered by the non-commercial permission described under <strong>Game ROMs</strong>; Mine Storm lives in this ROM, which is why it needs no cartridge</td>
 </tr>
+<tr>
+<td><code>systems/psion5mx/roms/5mx.rom</code></td>
+<td>Psion Series 5mx system ROM (10 MB)</td>
+<td>© 1999 Psion / Symbian. Not in this repository; see <a href="https://github.com/Retro-Jack/GenX-DOS/blob/master/ROMS.txt">ROMS.txt</a></td>
+</tr>
 </tbody>
 </table>
 <h3 id="disk-operating-systems">Disk operating systems</h3>
@@ -777,6 +788,7 @@ glad to say so.</p>
 <p>Per maintainer policy, bezel / wallpaper / texture artwork is <strong>not provenance-tracked</strong> — these are anonymous hardware shots or generic CRT frames sourced from public web archives where the original photographer is no longer reachable, then processed locally (alpha-keying, screen cutout) in GIMP. Source-code dependencies stay fully tracked (above). Wired bezels ship without credit comments.</p>
 <p><strong>Exception — <code>Amstrad.png</code></strong> is properly source-cleared and carries a binding obligation: cropped from <a href="https://commons.wikimedia.org/wiki/File:Amstrad_CPC464.jpg">File:Amstrad_CPC464.jpg</a> (Wikimedia Commons) by Bill Bertram (username Pixel8), 7 May 2005, <strong>CC-BY-SA 2.5</strong>. Modifications inherit share-alike; <code>systems/cpc/play.html</code> carries the author + licence as an attribution comment.</p>
 <p><strong>Exception — <code>NewBrain.png</code></strong> is likewise source-cleared in part and carries a binding obligation: the machine's body and VF tube are cropped from <a href="https://commons.wikimedia.org/wiki/File:New_Brain_IMG_4244.jpg">File:New Brain IMG 4244.jpg</a> (Wikimedia Commons) by <strong>Rama &amp; Musée Bolo</strong>, of a machine on display at the Musée Bolo, EPFL, Lausanne, <strong>CC BY-SA 2.0 FR</strong> (or CeCILL v2 at the user's choice). Modifications inherit share-alike. That photograph is of a French machine, so its AZERTY keyboard was replaced with one from the Home Computer Museum's <a href="https://www.homecomputermuseum.nl/en/collectie/grundy-business-systems-ltd/grundy-newbrain/">NewBrain page</a> — a bezel is where a reader looks to find a key, and the emulator maps QWERTY. That site states no licence and credits no photographer, so that part is not source-cleared and falls under the policy above.</p>
+<p><strong><code>Psion5mx.png</code></strong> is cropped from a photograph on <a href="https://blog.smittytone.net/">smittytone's blog</a> (the 5mx-term post), then processed locally (alpha-keying, screen cutout). The site states no licence, copyright claim or legal position of any kind — so, like the Home Computer Museum photo noted under <code>NewBrain.png</code>, it is not source-cleared and falls under the policy above.</p>
 <p>(Note: jsbeeb's CUB monitor frame lives inside <code>systems/bbcmicro/dist/</code> and <code>systems/bbcmaster/dist/</code> as part of the upstream build, not this shared set.)</p>
 <hr />
 <h2 id="sound-effects">Sound effects</h2>
