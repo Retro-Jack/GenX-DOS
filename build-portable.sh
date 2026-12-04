@@ -7,12 +7,12 @@
 # Usage: ./build-portable.sh [--no-roms] [target-dir]
 #        (default target: _Portable, the working copy)
 #
-# --no-roms is for the release zip. Games and firmware that didn't come with
-# their emulators are not in the repository; they sit in the working tree untracked, so deploy.sh and
-# the working copy still carry them to genx-dos.fun. With --no-roms, every
-# untracked file under systems/ is left out and ROMS.txt goes in, so the zip
-# holds exactly what the repository does. Without it, ROMS.txt stays out: the
-# site has the files that notice says are missing.
+# --no-roms is for the release zip. Games, their per-game docs, and firmware
+# that didn't come with an emulator are not in the repository; they sit in the
+# working tree untracked, so deploy.sh and the working copy still carry them to
+# genx-dos.fun. With --no-roms, every untracked file under systems/ and
+# docs/games/ is left out, so the zip holds exactly what the repository does.
+# Without it, the site keeps the games, docs and firmware the repo does not.
 set -euo pipefail
 
 cd "$(dirname "$(realpath "$0")")"
@@ -54,7 +54,7 @@ if [[ $NO_ROMS == 1 ]]; then
   ROM_LIST=$(mktemp)
   trap 'rm -f "$ROM_LIST"' EXIT
   # Anchored to the root, with rsync's wildcard characters escaped.
-  git ls-files --others -z -- systems |
+  git ls-files --others -z -- systems docs/games |
     while IFS= read -r -d '' f; do printf '/%s\n' "$f"; done |
     sed 's/[][*?\\]/\\&/g' >"$ROM_LIST"
   ROM_RULES=(--exclude-from="$ROM_LIST")
