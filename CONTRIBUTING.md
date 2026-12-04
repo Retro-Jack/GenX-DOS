@@ -51,10 +51,10 @@ Keep PRs small and focused. A few project conventions:
 
 The scope rule is **8-bit feel** — sprite-based, chiptune, low-res; the
 aesthetic decides, not the calendar. Check the
-[Roadmap](https://github.com/Retro-Jack/GenX-DOS/wiki/Roadmap) first: it lists
+[Roadmap](https://genx-dos.fun/docs/wiki/Roadmap.html) first: it lists
 what's shipped, what's plausible, and what's been ruled out (and why). The
 integration recipe is on the
-[Emulators](https://github.com/Retro-Jack/GenX-DOS/wiki/Emulators) wiki page.
+[Emulators](https://genx-dos.fun/docs/wiki/Emulators.html) wiki page.
 
 ## Licensing
 

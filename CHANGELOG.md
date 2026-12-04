@@ -13,6 +13,21 @@
 
 ### Removed
 
+- **Every firmware and game ROM, out of the repository.** An audit found the
+  tree was not ROM-free as intended: a stray Atari 2600 game, the TI-99 carts,
+  jsbeeb's bundled BBC/Atom ROMs and game discs, the CoCo/Electron/Spectrum/ZX81
+  firmware, the Electron and ZX81 and NewBrain and BBC game tapes -- all were
+  tracked. They are untracked and gitignored now, and purged from the whole git
+  history and every release. The files stay on disk, so the live site serves
+  them unchanged; the repo just no longer carries them. Kept: the Vectrex
+  library, the Apple I tapes and Attack of the PETSCII Robots (all permitted),
+  and the non-ROM stubs.
+
+- **The GitHub wiki.** The site's own wiki at `genx-dos.fun/docs/wiki/` is the
+  only one now; the GitHub wiki was a second copy nobody read. Everything that
+  linked to it links to the self-hosted wiki instead, and `sync-wiki.sh` no
+  longer pushes anywhere -- it just rebuilds the in-repo HTML.
+
 - **The NewBrain's TV switch, and everything behind it.** The button under the
   CUB, its two states, the region that placed it, and the `tvOn` flag it set.
   The screen draws unconditionally now, rather than through a gate that could

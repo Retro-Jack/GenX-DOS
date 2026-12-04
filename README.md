@@ -13,7 +13,7 @@ Live at **[genx-dos.fun](https://genx-dos.fun/)**.
 
 We bundle 20 emulator engines covering 35 sub-systems between them, from the Apple I to a hundred arcade cabinets.
 
-**Scope:** 8-bit *feel* — anything with the look and sound of an 8-bit machine (sprite-based, chiptune, low-res), including the 8-bit-feel handhelds (Game Boy/GBC, Game Gear, Lynx) even where they run into the late 90s. The cutoff is the *aesthetic*, not the calendar or strict CPU width; 16-bit home consoles/computers (Genesis, SNES, Amiga, ST) stay out. See the [Roadmap](https://github.com/Retro-Jack/GenX-DOS/wiki/Roadmap) for what's shipped, planned, and rejected.
+**Scope:** 8-bit *feel* — anything with the look and sound of an 8-bit machine (sprite-based, chiptune, low-res), including the 8-bit-feel handhelds (Game Boy/GBC, Game Gear, Lynx) even where they run into the late 90s. The cutoff is the *aesthetic*, not the calendar or strict CPU width; 16-bit home consoles/computers (Genesis, SNES, Amiga, ST) stay out. See the [Roadmap](https://genx-dos.fun/docs/wiki/Roadmap.html) for what's shipped, planned, and rejected.
 
 ## Quick start
 
@@ -54,8 +54,8 @@ build-portable.sh         builds the shipping file set — the single source of 
                           through it, so an exclude added here takes effect everywhere
 deploy.sh                 pushes that built set to staging or live over rsync-on-SSH;
                           the target is a required argument, never a default
-sync-wiki.sh              rebuilds the in-repo HTML wiki and mirrors docs/wiki-src/pages
-                          to the published GitHub wiki, skipping _Sidebar.md
+sync-wiki.sh              rebuilds the in-repo HTML wiki (docs/wiki/) from
+                          docs/wiki-src/pages — the only wiki now
 tools/                    developer tooling — not part of the shipping site
   build-softkey-map.py    generates systems/_shared/softkeys.json from the gamedocs
   build-arcade-controls.py  reads the arcade core's own control data into arcade-controls.json
@@ -133,11 +133,11 @@ systems/                  game counts below describe the live site; see ROMS.txt
 
 The hand-written GenX-DOS code lives in `prompt/javascript/`, `systems/_shared/`, `systems/_shared-ejs/`, each emulator's `play.html` wrapper, `systems/m100/src/` (the Model 100's headless VirtualT build units + recipe) — all formatted for reading.
 
-Everything else under `systems/<name>/` is upstream: emscripten WASM glue (`xroar.js`, `atari800.js`, `o2em.js`, `jzintv.js`), webpack production bundles (`apple1.js` — built from our apple1js fork — `apple2/dist/*.bundle.js`, `jsspeccy.js`), the stock WebMSX engine (`msx1/wmsx.js`, `msx2/wmsx.js`), or hand-written JS from the upstream project (ElkJS, js99er's `emu/`). For the readable source of those, follow the upstream link in [ATTRIBUTION.md](ATTRIBUTION.md) or the per-engine integration story on the [wiki](https://github.com/Retro-Jack/GenX-DOS/wiki/Emulators).
+Everything else under `systems/<name>/` is upstream: emscripten WASM glue (`xroar.js`, `atari800.js`, `o2em.js`, `jzintv.js`), webpack production bundles (`apple1.js` — built from our apple1js fork — `apple2/dist/*.bundle.js`, `jsspeccy.js`), the stock WebMSX engine (`msx1/wmsx.js`, `msx2/wmsx.js`), or hand-written JS from the upstream project (ElkJS, js99er's `emu/`). For the readable source of those, follow the upstream link in [ATTRIBUTION.md](ATTRIBUTION.md) or the per-engine integration story on the [wiki](https://genx-dos.fun/docs/wiki/Emulators.html).
 
 ## The emulator lineup
 
-Each engine has its own story page on the wiki — the gotchas we hit, the workarounds we shipped, the dead ends we ruled out. The table below is the quick-reference; click through to [Emulators](https://github.com/Retro-Jack/GenX-DOS/wiki/Emulators) for the index.
+Each engine has its own story page on the wiki — the gotchas we hit, the workarounds we shipped, the dead ends we ruled out. The table below is the quick-reference; click through to [Emulators](https://genx-dos.fun/docs/wiki/Emulators.html) for the index.
 
 | System    | Copied from                          | URL pattern                              |
 |-----------|--------------------------------------|------------------------------------------|
@@ -194,17 +194,17 @@ Most bundles carry **save** / **load** controls in the bottom-left corner — ea
 
 ## Documentation
 
-See the [wiki](https://github.com/Retro-Jack/GenX-DOS/wiki) for the long form. Each engine's integration story is its own page.
+See the [wiki](https://genx-dos.fun/docs/wiki/) for the long form. Each engine's integration story is its own page.
 
 Prefer a narrative read? **[Booting a Museum in a Browser Tab](https://genx-dos.fun/docs/article/)** is a magazine-style feature on the project — the concept, the static/no-build constraint, the emulator war stories, and the curation philosophy.
 
-- **[Project Overview](https://github.com/Retro-Jack/GenX-DOS/wiki/Project-Overview)** — what the site does and how it's structured
-- **[Virtual Filesystem](https://github.com/Retro-Jack/GenX-DOS/wiki/Virtual-Filesystem)** — the simulated `C:` drive and menu layout
-- **[Commands](https://github.com/Retro-Jack/GenX-DOS/wiki/Commands)** — the DOS commands the prompt understands
-- **[Font System](https://github.com/Retro-Jack/GenX-DOS/wiki/Font-System)** — how we draw the 12×12 CP437 glyphs
-- **[Emulators](https://github.com/Retro-Jack/GenX-DOS/wiki/Emulators)** — index of every engine, each with its own page
-- **[Customising the Filesystem](https://github.com/Retro-Jack/GenX-DOS/wiki/Customising-the-Filesystem)** — adding entries, batches, menus
-- **[Your Data](https://github.com/Retro-Jack/GenX-DOS/wiki/Your-Data)** — exactly what GenX-DOS keeps in your browser's local storage, and when (nothing leaves your machine)
+- **[Project Overview](https://genx-dos.fun/docs/wiki/Project-Overview.html)** — what the site does and how it's structured
+- **[Virtual Filesystem](https://genx-dos.fun/docs/wiki/Virtual-Filesystem.html)** — the simulated `C:` drive and menu layout
+- **[Commands](https://genx-dos.fun/docs/wiki/Commands.html)** — the DOS commands the prompt understands
+- **[Font System](https://genx-dos.fun/docs/wiki/Font-System.html)** — how we draw the 12×12 CP437 glyphs
+- **[Emulators](https://genx-dos.fun/docs/wiki/Emulators.html)** — index of every engine, each with its own page
+- **[Customising the Filesystem](https://genx-dos.fun/docs/wiki/Customising-the-Filesystem.html)** — adding entries, batches, menus
+- **[Your Data](https://genx-dos.fun/docs/wiki/Your-Data.html)** — exactly what GenX-DOS keeps in your browser's local storage, and when (nothing leaves your machine)
 
 ## Removal upon request
 

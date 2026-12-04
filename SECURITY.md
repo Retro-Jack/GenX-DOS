@@ -7,7 +7,7 @@ and no personal data is collected. Anything the site keeps (save-states, the
 Model 100's battery RAM, emulator settings, one arcade input-config file) lives
 only in your own browser and
 never leaves your machine — see
-[Your Data](https://github.com/Retro-Jack/GenX-DOS/wiki/Your-Data) for the full
+[Your Data](https://genx-dos.fun/docs/wiki/Your-Data.html) for the full
 list and when each is written. The realistic security surface is:
 
 - client-side issues in the hand-written terminal code under `prompt/` — e.g. a
