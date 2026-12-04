@@ -155,3 +155,25 @@ GenX-DOS-v*.zip
 /systems/vic20/games/pacman.prg
 /systems/vic20/games/ratrace.prg
 /systems/xroar/roms/
+
+# --- ROM-free sweep (05/12/2026): firmware + game ROMs that the live site
+#     serves but the repo must not carry. Files stay on disk (live unaffected);
+#     this only keeps them out of the repo and the release zip. The Vectrex
+#     library is the deliberate exception (Smith Engineering non-commercial
+#     permission, see ATTRIBUTION.md), as are the empty.prg / nocart / blank.ssd
+#     stubs and JSSpeccy's own tape-loader snapshots.
+/systems/stella/roms/pitfall.a26
+/systems/cpc/games/prince.dsk
+/systems/js99er/carts/
+/systems/electron/*.rom
+/systems/electron/*_snap.uef
+/systems/jsspeccy/jsspeccy/roms/
+/systems/jtyone/roms/zx81.rom
+/systems/newbrain/tapes/*.bas
+/systems/bbcmicro/dist/roms/
+/systems/bbcmaster/dist/roms/
+/systems/bbcmicro/dist/tapes/
+/systems/bbcmaster/dist/tapes/
+/systems/bbcmicro/dist/discs/*/
+/systems/bbcmaster/dist/discs/*/
+/systems/xroar/*.rom
