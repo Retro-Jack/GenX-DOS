@@ -125,6 +125,8 @@ genx-dos/
     ├── xroar/               Tandy CoCo         (copied from 6809.org.uk/xroar)
     ├── trs80/               Tandy TRS-80 Model III (sdltrs, built from source to WASM)
     ├── m100/                Tandy TRS-80 Model 100 (VirtualT core-only build → WASM)
+    ├── newbrain/            Grundy NewBrain    (our own newbrain-js — the first browser NewBrain)
+    ├── psion5mx/            Psion Series 5mx   (WindEmu — Ash Wolf — to WASM; EPOC R5, no games)
     ├── js99er/              TI-99/4A           (copied from Rasmus-M/js99er — vanilla-JS build)
     ├── atari400/            Atari 400          (atari800 WASM, boots OS-B)
     ├── atari800/            Atari 800XL        (atari800 WASM, boots OS-XL — same build)

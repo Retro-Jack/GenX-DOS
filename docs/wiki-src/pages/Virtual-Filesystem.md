@@ -59,9 +59,11 @@ All 35 bundled sub-systems run their games locally — every byte of game data i
 | PC → SINCLAIR → SPECTRUM | JSSpeccy 3 | |
 | PC → SINCLAIR → ZX81 | JtyOne | |
 | PC → TANDY → TRS80 | sdltrs (our own WASM build) | Model III; ROM fetched into MEMFS at boot |
-| PC → TANDY → M100 | VirtualT (our core-only WASM build) | Model 100; live clock + battery-backed RAM |
 | PC → TANDY → COCO | XRoar | Tandy Color Computer |
 | PC → TI99 | js99er (vanilla JS build) | |
+| PORTABLE → M100 | VirtualT (our core-only WASM build) | Model 100; live clock + battery-backed RAM |
+| PORTABLE → NEWBRAIN | Retro-Jack/newbrain-js (our own) | Grundy NewBrain; TV picture + 16-char VF panel; tape loading |
+| PORTABLE → `psion5mx.exe` | WindEmu (Ash Wolf) → WASM | Psion Series 5mx; EPOC R5, touch = stylus, boots to the desktop |
 
 Each system menu lists 10 games (the Acorn Electron is the exception, with 6 — from the set ElkJS ships). Command-line machines add an 11th entry that boots a clean `PROMPT` / `BASIC`. MSX has 10 + 10 (MSX1 + MSX2 sub-menus). On the ZX81, the **1K Chess** slot opens a small sub-menu to pick the computer's opening — king's pawn or queen's pawn — the first per-game sub-menu in the tree.
 

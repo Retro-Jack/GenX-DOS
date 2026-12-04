@@ -4,7 +4,9 @@ What we've shipped, what's next, and what we've ruled out. This page is the proj
 
 Every shipped system has the *feel* of an 8-bit machine — sprite-based, chiptune, low-res. The test is the aesthetic, not the calendar year or strict CPU bit-width. (Updated 14/06/2026 from the earlier "8-bit era, ~1975-1990" framing.)
 
-**In:** the classic 8-bit machines — Apple I/II, Atari 2600 / 400 / 800XL / 7800, BBC Micro / Master / Electron, Commodore PET / VIC-20 / MAX / 64 / 16 / Plus/4, MSX1 / MSX2, NES, Sega Master System, ColecoVision, Intellivision, ZX81 / Spectrum, Amstrad CPC, Tandy CoCo / TRS-80 / Model 100, TI-99/4A — plus the 8-bit-feel handhelds: Game Boy / Game Boy Color, Sega Game Gear, Atari Lynx.
+**In:** the classic 8-bit machines — Apple I/II, Atari 2600 / 400 / 800XL / 7800, BBC Micro / Master / Electron, Commodore PET / VIC-20 / MAX / 64 / 16 / Plus/4, MSX1 / MSX2, NES, Sega Master System, ColecoVision, Intellivision, ZX81 / Spectrum, Amstrad CPC, Tandy CoCo / TRS-80 / Model 100, Grundy NewBrain, TI-99/4A — plus the 8-bit-feel handhelds: Game Boy / Game Boy Color, Sega Game Gear, Atari Lynx.
+
+**The one deliberate exception** is the **Psion Series 5mx** — a 1999 ARM palmtop running EPOC R5, which is neither 8-bit nor 8-bit-*feel*. It ships anyway, for the clamshell's own sake: a self-contained pocket computer that boots to a desktop rather than a game, included because it is a pleasure to carry in the collection, not because it fits the rule.
 
 **Out:** systems that defined the 16-bit GUI/console leap (Atari ST, Amiga, Macintosh, Archimedes, Sega Genesis, SNES, PC-Engine), and anything 32-bit+ (Saturn, N64, PlayStation, Neo Geo). The rule is about *feel*, not the calendar year — Genesis (1988) doesn't have the 8-bit feel and is out, while a late GBC game (2002) does and is in.
 
@@ -46,6 +48,8 @@ Every shipped system has the *feel* of an 8-bit machine — sprite-based, chiptu
 | Tandy | Color Computer (CoCo) | 1980 | `xroar/` | Ciaran Anscomb/XRoar | |
 | Tandy | TRS-80 Model III | 1980 | `trs80/` | jengun/sdltrs (our WASM build) | 10 `.cmd` games |
 | Tandy | TRS-80 Model 100 | 1983 | `m100/` | Hurd & Pettit/VirtualT (our core-only WASM build) | 10 `.ba` games; live clock + battery-backed RAM |
+| Grundy | NewBrain | 1982 | `newbrain/` | Retro-Jack/newbrain-js (our own) | 6 tape games; TV + 16-char VF panel |
+| Psion | Series 5mx | 1999 | `psion5mx/` | Ash Wolf/WindEmu (our WASM build) | EPOC R5 desktop; touch = stylus; no games |
 | TI | TI-99/4A | 1981 | `js99er/` | Rasmus-M/js99er (vanilla JS) | `.rpk` carts |
 | Handheld | Game Boy / GBC | 1989 | `gbc/` | EmulatorJS + gambatte (**nightly** core) | GBC mode; classroom bezel |
 | Handheld | Atari Lynx | 1989 | `lynx/` | EmulatorJS + handy | `lynxboot.img` BIOS bundled |

@@ -61,6 +61,12 @@
   newlines, matching every other machine; a sweep confirmed no other `.bat` in
   the filesystem carried the same fault.
 
+- **The wiki had drifted from the menu.** The Model 100 was still filed under
+  `PC → TANDY` after it moved to Portable computers, and neither the NewBrain
+  nor the Psion appeared anywhere in the wiki. Both now have an engine page and
+  sit in the systems listings, the VFS map and the engine index; the Model
+  100's path is corrected.
+
 ### Removed
 
 - **The ATCC page.** `/ATCC/` is gone from the site and the repo. The wiki's
