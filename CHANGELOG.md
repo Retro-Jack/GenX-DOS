@@ -1,5 +1,16 @@
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-05
+
+### Added
+
+- **The Psion Series 5mx.** A clamshell palmtop, under Portable computers,
+  booting EPOC R5 on WindEmu (Ash Wolf's emulator) built to WebAssembly. The
+  repository keeps no ROM, like every other grey ROM here; a dump you drop in
+  is read in the browser and never uploaded. The screen is a touch screen --
+  the mouse is the stylus -- and a photographed 5mx frames it, the display
+  stretched to fill the glass.
+
 ### Removed
 
 - **The NewBrain's TV switch, and everything behind it.** The button under the
@@ -20,9 +31,9 @@
   all existed without a word describing them. The first three decide what
   leaves the repo and where it goes, which is not a thing to leave undocumented.
 
-- **The article's size-on-disk figure is 191 MB.** It moved because the wiki's
-  changelog page is whole again rather than truncated, which is a real megabyte
-  the tree did not have while that page was broken.
+- **The article's size-on-disk figure is 203 MB.** The Psion bundle accounts
+  for most of the rise; the rest is the wiki's changelog page being whole again
+  rather than truncated.
 
 ### Fixed
 
@@ -42,6 +53,13 @@
   ▲ Worth knowing generally on this machine: Miniforge is ahead of
   `/usr/bin/python3`, so any tool that assumes `python3` means the system one
   is a candidate for the same class of fault.
+
+- **The NewBrain's menu launchers stored literal `\n` escapes.** Its `menu.bat`
+  and the games menu's Back (`0.bat`) held `\\n` where a real newline belongs,
+  so the batch interpreter never split them into separate commands -- Back
+  printed a line instead of stepping out of the menu. Rewritten to real
+  newlines, matching every other machine; a sweep confirmed no other `.bat` in
+  the filesystem carried the same fault.
 
 ### Removed
 
