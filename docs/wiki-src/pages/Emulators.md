@@ -54,7 +54,7 @@ Every emulator's GAMES menu has a "boot a clean machine" entry as item N+1. Labe
 - **PROMPT** for `>` / `Ok` style command-line systems
 - **BASIC** for systems whose BASIC banner is the boot screen (`READY`, `Ready`, `READY.`)
 
-All six VICE-family + 800XL bundles route through a small `empty.prg` for the BASIC entry; the PET (now under Skibo) uses the same `empty.prg` pattern via its own runtime; Spectrum, ZX81, and CPC pass no query at all (their emulators already drop to ROM BASIC with no software inserted).
+All five VICE-family + 800XL bundles route through a small `empty.prg` for the BASIC entry; the PET (now under Skibo) uses the same `empty.prg` pattern via its own runtime; Spectrum, ZX81, and CPC pass no query at all (their emulators already drop to ROM BASIC with no software inserted).
 
 ## Controls reference pages
 

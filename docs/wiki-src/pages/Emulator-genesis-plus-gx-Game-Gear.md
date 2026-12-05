@@ -1,6 +1,6 @@
 # genesis_plus_gx — Sega Master System + Game Gear
 
-One core, two Sega machines. **EmulatorJS + genesis_plus_gx** (the accuracy-focused Sega libretro core, also used for the Mega Drive) drives both the handheld **Game Gear** and the console **Master System** from a single shared `.data` file. The Game Gear came first as a handheld; the Master System landed later (04/07/2026, replacing the retired Vectrex) and reuses the same already-shipped core. The Game Gear story is below; the Master System section follows it.
+One core, two Sega machines. **EmulatorJS + genesis_plus_gx** (the accuracy-focused Sega libretro core, also used for the Mega Drive) drives both the handheld **Game Gear** and the console **Master System** from a single shared `.data` file. The Game Gear came first as a handheld; the Master System landed later (04/07/2026) and reuses the same already-shipped core. The Game Gear story is below; the Master System section follows it.
 
 ## Game Gear
 
@@ -50,7 +50,7 @@ The core lives once in `systems/_shared-ejs/ejs/data/cores/genesis_plus_gx-legac
 
 ## Master System
 
-The 8-bit console the Game Gear was built from. It shipped 04/07/2026 as `systems/sms/`, replacing the retired Vectrex, and rides the **same genesis_plus_gx core** already on disk for the Game Gear — no extra `.data`.
+The 8-bit console the Game Gear was built from. It shipped 04/07/2026 as `systems/sms/` and rides the **same genesis_plus_gx core** already on disk for the Game Gear — no extra `.data`.
 
 ### The core: system `segaMS`, but name the core explicitly
 

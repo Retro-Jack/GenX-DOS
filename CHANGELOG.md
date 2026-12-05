@@ -26,6 +26,14 @@
 
 ### Fixed
 
+- **Stale text swept from the wiki and the article.** Three claims had gone out
+  of date: the Game Gear wiki page still called the Vectrex "retired" (the
+  Vectrex was shipped, removed, then shipped again -- it is live, with its own
+  page and gamedocs); the feature article called the IBM PC "the newest arrival"
+  (the NewBrain, the arcade and the Psion have all landed since); and
+  `Emulators.md` said "six VICE-family bundles" where there are five (the PET
+  moved to Skibo and the C128 went). All corrected.
+
 - **The last `ROMS.txt` references are gone.** The v1.13.0 removal left stray
   mentions of the retired manifest in the landing page, the Psion and NewBrain
   bundles, two `.gitignore` comments and the wiki builder. Firmware mentions now
