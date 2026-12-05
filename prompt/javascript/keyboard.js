@@ -38,6 +38,12 @@ document.onkeypress = function (e) {
         el = el.previousSibling;
         strCMD = el.getAttribute('v') + strCMD;
       }
+      // While typing/editing a file (COPY CON, EDLIN) the line goes to the
+      // editor, not the command handler.
+      if (lineMode) {
+        lineMode.onLine(strCMD);
+        return;
+      }
       handleCmd(strCMD);
       return;
     }
@@ -109,6 +115,23 @@ function doKeyDown(e) {
       return false;
     }
     return;
+  }
+
+  // While typing/editing a file (COPY CON, EDLIN): Ctrl+Z or F6 ends console
+  // input, and the arrows are swallowed so command history can't rewrite the
+  // line being typed. Backspace and printable keys fall through as normal.
+  if (lineMode) {
+    if ((e.ctrlKey && k == 90) || k == 117) {
+      e.stopPropagation();
+      e.preventDefault();
+      if (typeof lineMode.onCtrlZ === 'function') lineMode.onCtrlZ();
+      return false;
+    }
+    if (k == 38 || k == 40) {
+      e.stopPropagation();
+      e.preventDefault();
+      return false;
+    }
   }
 
   // Backspace — delete the character before the cursor. Handled here in

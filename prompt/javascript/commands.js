@@ -31,10 +31,6 @@ registerCmd('format', function () {
   echo('Specified drive does not exist. Anarchist.');
   echo('');
 });
-registerCmd('edlin', function () {
-  echo('Whoa now, this is not MS-DOS!');
-  echo('');
-});
 registerCmd('edit', function () {
   echo('Error: Correction fluid mismatch.');
   echo('');
@@ -138,12 +134,47 @@ registerCmd('cls', function () {
   clearScreen();
 });
 registerCmd('dir', function (cmd) {
-  dir(cmd);
+  // Return dir's value: with /p it returns false so handleCmd leaves the
+  // returning prompt to the pager (pageMore prints it when paging ends).
+  return dir(cmd);
 });
 registerCmd('tree', function (cmd) {
   // Return tree's value: with /p it returns false so handleCmd leaves the
   // returning prompt to the pager (pageMore prints it when paging ends).
   return tree(cmd);
+});
+registerCmd('copy', function (cmd) {
+  var parts = cmd.trim().split(/\s+/);
+  // COPY CON <file>: type a new file at the console (Ctrl+Z / F6 saves).
+  if ((parts[0] || '').toLowerCase() === 'con') {
+    if (!parts[1]) {
+      echo('Required parameter missing');
+      echo('');
+      return;
+    }
+    copyConStart(parts[1]);
+    return false; // console capture owns the input lines and the returning prompt
+  }
+  // COPY <src> <dest>: a plain file-to-file copy within the current directory.
+  if (parts.length >= 2) {
+    var node = curDirNode();
+    var src = fileInDir(node, parts[0]);
+    if (!src || typeof src.data === 'undefined') {
+      echo('The system cannot find the file specified.');
+      echo('');
+      return;
+    }
+    writeFile(node, parts[1], src.data);
+    echo('        1 file(s) copied.');
+    echo('');
+    return;
+  }
+  echo('The syntax of the command is incorrect.');
+  echo('');
+});
+registerCmd('edlin', function (cmd) {
+  edlinStart(cmd.trim());
+  return false; // the editor owns the input lines and the returning prompt
 });
 registerCmd('cd', function (cmd) {
   if (!cd(cmd.toLowerCase().replace('cd', '')))
@@ -183,6 +214,7 @@ var HELP_LEFT = [
   '  dir /w          Wide view',
   '  dir /o          Alphabetical order',
   '  dir /w /o       Wide + sorted',
+  '  dir /p          Paged view',
   '  tree            Show the folder tree',
   '  tree /f         Tree, with files',
   '  tree /p         Tree, paged',
@@ -196,6 +228,8 @@ var HELP_LEFT = [
   "  type <file>     Print a file's data",
   '  find <word>     Search games + menus',
   '  find "<words>"  Quote a phrase',
+  '  copy con <f>    New file (^Z ends)',
+  '  edlin <file>    Edit a file',
 ];
 // Padded with blanks so each heading sits level with the one beside it:
 // DISPLAY opposite NAVIGATION, KEYBOARD opposite FILES.
@@ -206,6 +240,7 @@ var HELP_RIGHT = [
   '  echo on         Show it again',
   '  echo.           Blank line, echo on',
   '  setcol <BF>     Colours, hex bg+fg',
+  '',
   '',
   '',
   '',

@@ -87,9 +87,14 @@ var promptMode = false;
 
 var bEchoOff = false;
 
-// While output is paged (TREE /P), pauseState holds the remaining lines and
-// how far through them we are; a keypress advances it. null = not paging.
+// While output is paged (TREE /P, DIR /P), pauseState holds the remaining lines
+// and how far through them we are; a keypress advances it. null = not paging.
 var pauseState = null;
+
+// While a file is being typed/edited (COPY CON, EDLIN), lineMode captures input:
+// each Enter goes to lineMode.onLine and Ctrl+Z to lineMode.onCtrlZ instead of
+// the command handler. null = normal command entry.
+var lineMode = null;
 
 // ============================================================
 // COMMAND REGISTRY
