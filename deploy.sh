@@ -153,6 +153,8 @@ echo "  $(find "$STAGE_DIR" -type f | wc -l) files, $(du -sh "$STAGE_DIR" | cut 
 # sat at 600 locally, which git does not track and GitHub Pages ignores, so it
 # only surfaced here as a 403 on the AMIBIOS logo. Serving is not a place where
 # local modes should matter.
+# shellcheck disable=SC2054  # the comma in --chmod=D755,F644 is rsync's own
+# syntax (dir + file modes), not an array-element separator.
 RSYNC_OPTS=(-az --delete --human-readable --chmod=D755,F644
     --filter='protect .well-known/'
     --filter='protect cgi-bin/'

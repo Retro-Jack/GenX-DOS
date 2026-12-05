@@ -22,7 +22,7 @@
 # page sat at 327 games and the article's byline at 32 systems / 317 games
 # while the same article's own NUMBERS block said 33 and 328.
 set -uo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")" || { echo "cannot cd to the script directory" >&2; exit 1; }
 
 WRITE=0
 [ "${1:-}" = "--write" ] && WRITE=1
@@ -182,7 +182,7 @@ if [ -f "$ART" ]; then
     local v
     v=$(grep -oE "<span>$1</span><b>[^<]+</b>" "$ART" | grep -oE '<b>[^<]+' | cut -c4- | grep -oE '[0-9]+')
     [ -z "$v" ] && { note "$1" "not found — check the block"; return; }
-    [ "$v" = "$2" ] && ok "$1" "$v" || bad "$1" "article says $v, tree says $2"
+    if [ "$v" = "$2" ]; then ok "$1" "$v"; else bad "$1" "article says $v, tree says $2"; fi
   }
   art_stat Systems          "$SUBSYS"
   art_stat Games            "$GAMES"
@@ -204,7 +204,7 @@ n=$(printf '%s\n' "$eng" | grep -c .)
 if [ "$n" -le 1 ]; then
   ok "engines" "all sources agree on ${eng:-?}"
 else
-  bad "engines" "sources disagree: $(echo $eng | tr '\n' ' ')— README/wiki and the article must match"
+  bad "engines" "sources disagree: $(echo "$eng" | tr '\n' ' ')— README/wiki and the article must match"
 fi
 echo
 

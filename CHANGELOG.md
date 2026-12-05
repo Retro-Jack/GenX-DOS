@@ -1,5 +1,13 @@
 ## [Unreleased]
 
+### Fixed
+
+- **The maintenance scripts are shellcheck-clean.** `check-doc-counts.sh` now
+  guards its `cd`, uses a real if/else where `[ ] && ok || bad` could have run
+  both arms, and quotes the engine-list expansion; `deploy.sh` notes that the
+  comma in `--chmod=D755,F644` is rsync's own syntax, not an array separator.
+  Robustness and readability only -- no change to what any script does.
+
 ## [1.13.0] - 2026-12-05
 
 ### Added
