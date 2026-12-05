@@ -34,7 +34,7 @@ See **[Your Data](Your-Data)** for the complete list of what GenX-DOS writes to 
 
 ## The scope rule: machines that changed history
 
-Every machine here marked a turning point — it invented something, popularised it, or put computing in people's hands. The test is historical significance, not the calendar year or CPU bit-width. (Updated 05/12/2026 from the earlier "8-bit feel" framing, itself from "8-bit era, ~1975-1990".) The focus is the era that made computing *personal* — the home computers, the early consoles, the first portables. Intellivision (CP1610, 16-bit ALU) is in: a 1979 console grouped with its 8-bit contemporaries. The handhelds — Game Boy / GBC, Game Gear, Lynx — are in, late-90s dates notwithstanding. The 16-bit leap (Sega Genesis and the rest) changed history too but sits outside that focus — a different museum. Within a machine, the games are still chosen for the era's feel: sprite-based, chiptune, low-res.
+Every machine here marked a turning point — it invented something, popularised it, or put computing in people's hands. The test is historical significance, not the calendar year or CPU bit-width. The focus is the era that made computing *personal* — the home computers, the early consoles, the first portables. Intellivision (CP1610, 16-bit ALU) is in: a 1979 console grouped with its 8-bit contemporaries. The handhelds — Game Boy / GBC, Game Gear, Lynx — are in, late-90s dates notwithstanding. The 16-bit leap (Sega Genesis and the rest) changed history too but sits outside that focus — a different museum. Within a machine, the games are still chosen for the era's feel: sprite-based, chiptune, low-res.
 
 DOS is the prompt host. See [[Roadmap]] for the full in/out list and what's still on the slate.
 

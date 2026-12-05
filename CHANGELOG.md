@@ -21,7 +21,9 @@
   needs a browser-runnable emulator, and it must load quickly. README,
   CONTRIBUTING, the feature article and the Roadmap / Project-Overview / Psion
   wiki pages were updated; the per-machine game picks (ten, year-sorted,
-  era-appropriate) are unchanged.
+  era-appropriate) are unchanged. The docs state the scope plainly and do not
+  narrate that the rule changed -- this changelog is the only record of the
+  switch.
 
 - **The Psion engine is published, and GenX-DOS points at it.** WindEmu now
   lives at [`Retro-Jack/WindEmu`](https://github.com/Retro-Jack/WindEmu) as one
