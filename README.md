@@ -13,7 +13,7 @@ Live at **[genx-dos.fun](https://genx-dos.fun/)**.
 
 We bundle 20 emulator engines covering 35 sub-systems between them, from the Apple I to a hundred arcade cabinets.
 
-**Scope:** 8-bit *feel* — anything with the look and sound of an 8-bit machine (sprite-based, chiptune, low-res), including the 8-bit-feel handhelds (Game Boy/GBC, Game Gear, Lynx) even where they run into the late 90s. The cutoff is the *aesthetic*, not the calendar or strict CPU width; 16-bit home consoles/computers (Genesis, SNES, Amiga, ST) stay out. See the [Roadmap](https://genx-dos.fun/docs/wiki/Roadmap.html) for what's shipped, planned, and rejected.
+**Scope:** machines that changed history — the ones that made computing *personal*: the home computers that put it in the house, the consoles that did the same for play, the IBM PC, and the portables and outliers that pushed things on. The focus is that formative era; the 16-bit and 32-bit generations that followed (Genesis, SNES, Amiga, ST, …) changed history too but are a different museum. Within a machine the games are still picked for the era's feel — sprite-based, chiptune, low-res. See the [Roadmap](https://genx-dos.fun/docs/wiki/Roadmap.html) for what's shipped, planned, and ruled out.
 
 ## Quick start
 

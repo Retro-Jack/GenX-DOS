@@ -49,8 +49,11 @@ Keep PRs small and focused. A few project conventions:
 
 ## Proposing a new system
 
-The scope rule is **8-bit feel** — sprite-based, chiptune, low-res; the
-aesthetic decides, not the calendar. Check the
+The scope rule is **machines that changed history** — landmark computers and
+consoles from the era that made computing personal; significance decides, not
+the calendar. Two practical gates still apply: it needs a browser-runnable
+emulator (no native-only cores), and that engine must **load quickly** — a
+bundle that stalls the page is out however important the machine. Check the
 [Roadmap](https://genx-dos.fun/docs/wiki/Roadmap.html) first: it lists
 what's shipped, what's plausible, and what's been ruled out (and why). The
 integration recipe is on the

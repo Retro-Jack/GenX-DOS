@@ -1,16 +1,16 @@
 What we've shipped, what's next, and what we've ruled out. This page is the project's running ledger — when a candidate comes up, the answer is here.
 
-## The scope rule: 8-bit feel
+## The scope rule: machines that changed history
 
-Every shipped system has the *feel* of an 8-bit machine — sprite-based, chiptune, low-res. The test is the aesthetic, not the calendar year or strict CPU bit-width. (Updated 14/06/2026 from the earlier "8-bit era, ~1975-1990" framing.)
+Every machine here marked a turning point — it invented something, popularised it, or put computing in people's hands. The test is historical significance, not the calendar year or CPU bit-width. (Updated 05/12/2026 from the earlier "8-bit feel" framing, itself from "8-bit era, ~1975-1990".) The focus is the era that made computing *personal*.
 
-**In:** the classic 8-bit machines — Apple I/II, Atari 2600 / 400 / 800XL / 7800, BBC Micro / Master / Electron, Commodore PET / VIC-20 / MAX / 64 / 16 / Plus/4, MSX1 / MSX2, NES, Sega Master System, ColecoVision, Intellivision, ZX81 / Spectrum, Amstrad CPC, Tandy CoCo / TRS-80 / Model 100, Grundy NewBrain, TI-99/4A — plus the 8-bit-feel handhelds: Game Boy / Game Boy Color, Sega Game Gear, Atari Lynx.
+**In:** the machines of that formative era — Apple I/II, Atari 2600 / 400 / 800XL / 7800, BBC Micro / Master / Electron, Commodore PET / VIC-20 / MAX / 64 / 16 / Plus/4, MSX1 / MSX2, NES, Sega Master System, ColecoVision, Intellivision, ZX81 / Spectrum, Amstrad CPC, Tandy CoCo / TRS-80 / Model 100, Grundy NewBrain, TI-99/4A — plus the era's handhelds: Game Boy / Game Boy Color, Sega Game Gear, Atari Lynx.
 
-**The one deliberate exception** is the **Psion Series 5mx** — a 1999 ARM palmtop running EPOC R5, which is neither 8-bit nor 8-bit-*feel*. It ships anyway, for the clamshell's own sake: a self-contained pocket computer that boots to a desktop rather than a game, included because it is a pleasure to carry in the collection, not because it fits the rule.
+**The Psion Series 5mx** belongs on the same ticket — a 1999 ARM palmtop running EPOC R5, the machine that made a real computer pocketable. It boots to a desktop rather than a game; under the old "8-bit feel" rule it was a deliberate exception, under this one it simply fits.
 
-**Out:** systems that defined the 16-bit GUI/console leap (Atari ST, Amiga, Macintosh, Archimedes, Sega Genesis, SNES, PC-Engine), and anything 32-bit+ (Saturn, N64, PlayStation, Neo Geo). The rule is about *feel*, not the calendar year — Genesis (1988) doesn't have the 8-bit feel and is out, while a late GBC game (2002) does and is in.
+**Outside the focus:** the generations that came after — the 16-bit GUI/console leap (Atari ST, Archimedes, Sega Genesis, SNES, PC-Engine) and everything 32-bit+ (Saturn, N64, PlayStation, Neo Geo). They changed history too, but they are the next chapters, beyond a collection built around the era that made computing personal — and there is a practical reason as well: most 16-bit-and-up games are heavy, and a browser tab that takes an age to load is nobody's idea of fun. A single landmark may still be taken up deliberately — the **Macintosh** is the likeliest. The **Amiga stays out on licensing grounds** — its Kickstart ROMs are actively protected by their rights-holder — rather than on scope.
 
-**Intellivision** (CP1610, 16-bit ALU) is the technical edge case the feel framing handles cleanly: Mattel marketed it as "the first 16-bit console", but it's universally grouped with 8-bit-era consoles (1979 launch, Atari 2600 contemporary). In.
+**Intellivision** (CP1610, 16-bit ALU) is the technical edge case the framing handles cleanly: Mattel marketed it as "the first 16-bit console", but it's universally grouped with the 8-bit-era consoles (1979 launch, Atari 2600 contemporary). In.
 
 ---
 

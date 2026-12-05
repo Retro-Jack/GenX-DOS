@@ -32,9 +32,9 @@ Beside them sits a **backup** control: *export all saves* writes every slot on t
 
 See **[Your Data](Your-Data)** for the complete list of what GenX-DOS writes to your browser's local storage — save-states, the Model 100's battery RAM, in-game cartridge saves and emulator settings — and exactly when.
 
-## The scope rule: 8-bit feel
+## The scope rule: machines that changed history
 
-Every shipped system has the *feel* of an 8-bit machine — sprite-based, chiptune, low-res. The test is the aesthetic, not the calendar year or strict CPU bit-width. (Updated 14/06/2026 from the earlier "8-bit era, ~1975-1990" framing.) Intellivision (CP1610, 16-bit ALU) is in because it plays like an 8-bit-era console. The 8-bit-feel handhelds — Game Boy / GBC, Game Gear, Lynx — are in even where they run into the late 90s (a colour GBC game from 2002 still feels 8-bit). Sega Genesis (1988) is out: it defined the 16-bit look-and-sound leap, even though the calendar year overlaps.
+Every machine here marked a turning point — it invented something, popularised it, or put computing in people's hands. The test is historical significance, not the calendar year or CPU bit-width. (Updated 05/12/2026 from the earlier "8-bit feel" framing, itself from "8-bit era, ~1975-1990".) The focus is the era that made computing *personal* — the home computers, the early consoles, the first portables. Intellivision (CP1610, 16-bit ALU) is in: a 1979 console grouped with its 8-bit contemporaries. The handhelds — Game Boy / GBC, Game Gear, Lynx — are in, late-90s dates notwithstanding. The 16-bit leap (Sega Genesis and the rest) changed history too but sits outside that focus — a different museum. Within a machine, the games are still chosen for the era's feel: sprite-based, chiptune, low-res.
 
 DOS is the prompt host. See [[Roadmap]] for the full in/out list and what's still on the slate.
 

@@ -1,6 +1,6 @@
 # WindEmu — Psion Series 5mx
 
-The Psion Series 5mx is the one machine here that is **not** an 8-bit computer, and the only one that boots to a graphical desktop with a stylus rather than to a game or a BASIC prompt. It runs on **WindEmu**, Ash Wolf's (Treeki's) Psion Series 5mx emulator, **MPL-2.0**, compiled from C++ to WebAssembly. Its ARM core is a disassembly modified from **mGBA** (endrift). See [[Roadmap]] for why a 1999 ARM palmtop is in a collection otherwise ruled by the 8-bit feel — it is a deliberate exception.
+The Psion Series 5mx is the one machine here that boots to a graphical desktop with a stylus rather than to a game or a BASIC prompt — a 1999 ARM palmtop that made a real computer pocketable. It runs on **WindEmu**, Ash Wolf's (Treeki's) Psion Series 5mx emulator, **MPL-2.0**, compiled from C++ to WebAssembly. Its ARM core is a disassembly modified from **mGBA** (endrift). See [[Roadmap]] for how a 1999 palmtop fits a collection of the machines that changed history — the old "8-bit feel" rule treated it as a deliberate exception; this one simply counts it in.
 
 ## An acknowledgement, not a fork
 
@@ -64,4 +64,4 @@ The machine is registered as entry **3** under **Portable computers** (`c:\SYSTE
 - [[Emulators]] — index of all engines
 - [[Emulator-VirtualT-Model-100]] — the other portable, and the other machine that boots to its own shell
 - [[Emulator-newbrain-NewBrain]] — the third portable
-- [[Roadmap]] — why the one non-8-bit machine is here
+- [[Roadmap]] — how a 1999 palmtop fits "machines that changed history"
