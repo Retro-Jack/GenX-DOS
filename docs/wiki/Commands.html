@@ -116,56 +116,8 @@
 <td><code>find "&lt;phrase&gt;"</code></td>
 <td>Multi-word queries must be wrapped in double quotes. Bare-spaced input is rejected with a hint that re-quotes the input.</td>
 </tr>
-<tr>
-<td><code>copy con &lt;file&gt;</code></td>
-<td>Type a new file straight from the console. Lines accumulate until <strong>Ctrl+Z</strong> (or <strong>F6</strong>), then the file is written to the current directory, overwriting a namesake. <code>copy &lt;src&gt; &lt;dest&gt;</code> also does a plain file-to-file copy within the current directory.</td>
-</tr>
-<tr>
-<td><code>edlin &lt;file&gt;</code></td>
-<td>The DOS line editor — see below.</td>
-</tr>
 </tbody>
 </table>
-<h3 id="editing-with-edlin">Editing with <code>edlin</code></h3>
-<p><code>edlin &lt;file&gt;</code> opens an existing file (or starts a new one) at the <code>*</code> prompt and
-takes the classic line-editor commands:</p>
-<table>
-<thead>
-<tr>
-<th>At the <code>*</code></th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>L</code> / <code>nL</code> / <code>m,nL</code></td>
-<td>List the lines (all, from <code>n</code>, or the range <code>m,n</code>); the current line is marked with <code>*</code></td>
-</tr>
-<tr>
-<td><code>I</code> / <code>nI</code></td>
-<td>Insert before line <code>n</code> (default: append to the end). Type lines; <strong>Ctrl+Z</strong> ends the insert</td>
-</tr>
-<tr>
-<td><code>nD</code> / <code>m,nD</code></td>
-<td>Delete a line, or a range</td>
-</tr>
-<tr>
-<td><code>n</code></td>
-<td>Edit line <code>n</code> — it is shown, and what you type replaces it (press Enter alone to keep it)</td>
-</tr>
-<tr>
-<td><code>E</code></td>
-<td>Save and leave</td>
-</tr>
-<tr>
-<td><code>Q</code></td>
-<td>Quit without saving (answer the <code>Abort edit (Y/N)?</code> prompt)</td>
-</tr>
-</tbody>
-</table>
-<p>Files made or changed with <code>copy con</code> and <code>edlin</code> live in the in-memory drive for
-the session, so <code>dir</code>, <code>type</code> and <code>find</code> see them until the page is reloaded —
-there is no persistent disk.</p>
 <h3 id="what-find-looks-like-in-practice">What <code>find</code> looks like in practice</h3>
 <pre><code>C:\&gt;find attack
 

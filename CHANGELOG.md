@@ -2,14 +2,8 @@
 
 ### Added
 
-- **File editing in the prompt: `copy con` and `edlin`.** `copy con <file>`
-  types a new file straight from the console — lines accumulate until Ctrl+Z (or
-  F6), then it's written to the current directory. `edlin <file>` is the DOS line
-  editor, opening to the asterisk prompt with its `L`/`I`/`D`/`E`/`Q` commands
-  (and a bare line number to edit that line); `I` takes lines until Ctrl+Z, `E`
-  saves and leaves. Files created or edited this way live in the in-memory drive
-  for the session, so `dir`, `type` and `find` see them. `dir /p` (previously a
-  stub) now pages through a long listing a screenful at a time, like `tree /p`.
+- **`dir /p` now pages the listing.** Previously a stub; it pauses after each
+  screenful (`-- More --`) and scrolls on with a keypress, like `tree /p`.
 
 - **A `tree` command in the prompt.** Draws the current directory's structure as
   a branching tree, the way DOS's TREE did, in the CP437 box-drawing glyphs the
