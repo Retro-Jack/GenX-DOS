@@ -2,6 +2,12 @@
 
 ### Changed
 
+- **The feature article now covers the Psion and the NewBrain.** Two spotlights
+  added after the IBM PC passage — the Psion Series 5mx (a 1999 clamshell that
+  boots to a stylus desktop, not a game) and the Grundy NewBrain (whose browser
+  emulator the project wrote from scratch, a browser-first) — the two notable
+  recent machines the article had been silent on.
+
 - **The scope rule is now "machines that changed history", not "8-bit feel".**
   A reframing of the same collection, not a change to it: every machine here --
   the home computers that put computing in the house, the early consoles, the
