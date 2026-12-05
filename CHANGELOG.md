@@ -10,7 +10,7 @@
   recipient is hardcoded so it can't be repurposed; the address is assembled in
   script rather than written into the markup, and the inputs are percent-encoded
   and CR/LF-stripped so nothing can inject into the compose. Reached from the
-  500 page ("Contact") and the landing-page footer ("Get in touch"); a
+  500 page ("Report it") and the landing-page footer ("Get in touch"); a
   `<noscript>` gives the address for scripting-off browsers.
 
 ### Changed
