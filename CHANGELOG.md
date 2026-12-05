@@ -1,5 +1,18 @@
 ## [Unreleased]
 
+### Added
+
+- **A contact form.** `contact.html` — Name, Subject and an unlabelled message
+  box in the house card style — with **no backend**: a small self-hosted script
+  builds a `mailto:` to admin@genx-dos.fun (the Subject becomes the real subject
+  line, the name and message the body) and opens the visitor's own email app.
+  Nothing is sent or stored server-side, there is no third party, and the
+  recipient is hardcoded so it can't be repurposed; the address is assembled in
+  script rather than written into the markup, and the inputs are percent-encoded
+  and CR/LF-stripped so nothing can inject into the compose. Reached from the
+  500 page ("Report it") and the landing-page footer ("Get in touch"); a
+  `<noscript>` gives the address for scripting-off browsers.
+
 ### Changed
 
 - **The feature article now covers the Psion and the NewBrain.** Two spotlights

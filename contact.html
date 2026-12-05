@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact — GenX-DOS</title>
+    <meta name="robots" content="noindex" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" type="image/gif" href="/prompt/animated_favicon1.gif" />
+    <!-- Absolute paths: reachable from any depth. -->
+    <link rel="stylesheet" href="/styles/genx.css" />
+    <link rel="stylesheet" href="/styles/error.css" />
+    <link rel="stylesheet" href="/styles/contact.css" />
+  </head>
+  <body>
+    <p class="mark"><a href="/">GenX-DOS</a></p>
+
+    <main class="card">
+      <p class="dos">Compose a message</p>
+      <hr class="rule" />
+      <p class="say">
+        Drop us a line. Sending opens your own email app with the message ready
+        to go — nothing leaves this page on its own, and nothing is stored here.
+      </p>
+
+      <form id="contact" class="form" novalidate>
+        <label class="field">
+          <span class="lbl">Name</span>
+          <input type="text" name="name" maxlength="120" autocomplete="name" />
+        </label>
+        <label class="field">
+          <span class="lbl">Subject</span>
+          <input type="text" name="subject" maxlength="160" />
+        </label>
+        <!-- The message box is deliberately unlabelled; aria-label keeps it
+             reachable to a screen reader without a visible caption. -->
+        <textarea
+          name="message"
+          class="msg"
+          rows="8"
+          maxlength="4000"
+          aria-label="Message"
+          required
+        ></textarea>
+
+        <div class="ways">
+          <button type="submit" class="way primary">Open in email</button>
+          <a class="way" href="/prompt/">Back to the prompt</a>
+        </div>
+        <p class="say status" id="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <noscript>
+        <p class="say">
+          Scripting is switched off, so the form can't build the message. Email
+          us directly — the address is <b>admin</b> at <b>genx-dos.fun</b>.
+        </p>
+      </noscript>
+
+      <p class="foot">No account, no tracking — it just opens in your mail app.</p>
+    </main>
+
+    <script src="/contact.js"></script>
+  </body>
+</html>

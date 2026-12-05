@@ -1,0 +1,69 @@
+/* Contact form fields. The card, wordmark, rule, buttons (.way) and footer come
+   from error.css (the shared card design language); this only adds the form
+   controls. Tokens and @font-face come from genx.css, linked first. */
+
+.form {
+  margin: clamp(18px, 4vh, 26px) 0 0;
+  text-align: left;
+}
+
+.field {
+  display: block;
+  margin: 0 0 16px;
+}
+
+.lbl {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+  margin: 0 0 6px;
+}
+
+.form input,
+.form .msg {
+  display: block;
+  width: 100%;
+  background: var(--crt);
+  color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 15px;
+}
+
+.form .msg {
+  margin: 0 0 4px;
+  min-height: 160px;
+  resize: vertical;
+}
+
+.form input:focus,
+.form .msg:focus {
+  outline: none;
+  border-color: rgba(75, 196, 214, 0.6);
+  box-shadow: 0 0 0 2px rgba(75, 196, 214, 0.15);
+}
+
+/* The submit control is a <button>, so give it the anchor .way's reset. */
+.form button.way {
+  font: inherit;
+  font-size: 14px;
+  background: none;
+  cursor: pointer;
+}
+
+/* Left-align the row on the form; the error pages centre theirs. */
+.form .ways {
+  justify-content: flex-start;
+}
+
+.status {
+  margin-top: 14px;
+  min-height: 1.2em;
+  color: var(--green);
+}
+.status:empty {
+  display: none;
+}
