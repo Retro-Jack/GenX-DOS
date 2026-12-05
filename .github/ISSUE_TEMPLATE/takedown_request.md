@@ -10,11 +10,13 @@ genx-dos.fun serves historical software on a preservation / personal-use basis
 (see ATTRIBUTION.md and REMOVAL.md). If you hold rights in anything here — a
 title, a ROM or BIOS image, code, artwork, a font, a sound, a name or mark — or
 you legally represent someone who does, it comes down as soon as your request is
-read. This is a one-person hobby project, so that means hours rather than
-minutes, but it is not conditional on anything.
+read, and stays down while we work out a solution with you. This is a one-person
+hobby project, so that means hours rather than minutes, but it is not conditional
+on anything.
 
-**You do not have to use this form.** An email to admin@genx-dos.fun saying the
-same things is equally good, and needs no account anywhere.
+**You do not have to use this form.** The contact form at
+<https://genx-dos.fun/contact.html> is equally good, and needs no account
+anywhere.
 
 So that nothing is pulled on an anonymous say-so, a request needs to say who is
 asking and on what basis. This template covers it — no registration
@@ -36,5 +38,5 @@ Briefly, what the issue is (copyright in the work, a trade mark, something
 else).
 
 **Contact** (optional)
-If you'd prefer this handled privately, email admin@genx-dos.fun instead of
-opening a public issue.
+If you'd prefer this handled privately, use the contact form at
+<https://genx-dos.fun/contact.html> instead of opening a public issue.

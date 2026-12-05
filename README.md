@@ -42,6 +42,8 @@ Every release ships a **[zip of the whole site](https://github.com/Retro-Jack/Ge
 
 Both start a local server and open the home page. (See **Quick start** above for why it has to be hosted over HTTP rather than opened from disk.)
 
+**Running your own copy?** The contact form (`contact.html`) mails whoever `contact.js` names as its recipient — the GenX-DOS inbox by default. To send it to your own address instead, change the one assembled line near the top of `contact.js` (it spells out how). The form is a client-side `mailto:` — there is no server to configure.
+
 ## What you'll find in the repo
 
 ```
@@ -208,7 +210,7 @@ Prefer a narrative read? **[Booting a Museum in a Browser Tab](https://genx-dos.
 
 ## Removal upon request
 
-**If you hold rights in anything bundled here — or legally represent someone who does — and you raise an identified copyright or IP concern, it will be removed immediately.** A request needs three things: who you are, your standing (rights holder, or who you represent and in what capacity), and what the material is with the basis of the concern. No notice format, registration certificate or legal citation is required — that is simply so nothing is pulled on an anonymous say-so. Email admin@genx-dos.fun — no account needed anywhere — or open an issue at <https://github.com/Retro-Jack/GenX-DOS/issues> if you'd rather it were public. Applies to everything here, not just games: titles, ROMs and BIOS images, emulator code, artwork, fonts, docs, names and marks. Full statement in [ATTRIBUTION.md](ATTRIBUTION.md#removal-upon-request).
+**If you hold rights in anything bundled here — or legally represent someone who does — and you raise an identified copyright or IP concern, it will be taken down straight away, pending a solution.** A request needs three things: who you are, your standing (rights holder, or who you represent and in what capacity), and what the material is with the basis of the concern. No notice format, registration certificate or legal citation is required — that is simply so nothing is pulled on an anonymous say-so. Use the contact form at <https://genx-dos.fun/contact.html> — no account needed anywhere — or open an issue at <https://github.com/Retro-Jack/GenX-DOS/issues> if you'd rather it were public. Applies to everything here, not just games: titles, ROMs and BIOS images, emulator code, artwork, fonts, docs, names and marks. Full statement in [ATTRIBUTION.md](ATTRIBUTION.md#removal-upon-request).
 
 ## License
 

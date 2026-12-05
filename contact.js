@@ -12,7 +12,9 @@
   if (!form) return;
   var status = document.getElementById('status');
 
-  // admin@genx-dos.fun, in pieces.
+  // The recipient, assembled from pieces so the plain address is not sitting in
+  // the page for scrapers to lift. HOSTING YOUR OWN COPY? Change these parts to
+  // your own address, e.g. ['you', '@', 'example', '.', 'com'].
   var TO = ['admin', '@', 'genx-dos', '.', 'fun'].join('');
 
   function say(msg) {
@@ -22,7 +24,6 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
 
-    var name = form.elements.name.value.trim();
     var subject = form.elements.subject.value.trim().replace(/[\r\n]+/g, ' ');
     var message = form.elements.message.value.trim();
 
@@ -33,7 +34,7 @@
     }
 
     var subjectLine = subject || 'GenX-DOS contact';
-    var body = (name ? 'From: ' + name + '\n\n' : '') + message;
+    var body = message;
 
     var url =
       'mailto:' +

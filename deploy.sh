@@ -135,6 +135,22 @@ PYEOF
     echo "  + local footer overlay applied (not in the repo)"
 fi
 
+# The contact page's Discord nudge is live-only too — it points at the
+# community, which does not belong in the downloadable copy. Spliced in just
+# above the footer note. A no-op when the file is absent.
+CONTACT_EXTRA="${HOME}/.config/genx-dos/contact-extra.html"
+if [[ -f "$CONTACT_EXTRA" ]]; then
+    python3 - "$STAGE_DIR/contact.html" "$CONTACT_EXTRA" <<'PYEOF'
+import sys, pathlib
+page, frag = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]).read_text()
+s = page.read_text()
+anchor = '      <p class="foot">'
+i = s.index(anchor)
+page.write_text(s[:i] + '      ' + frag.strip() + '\n\n' + s[i:])
+PYEOF
+    echo "  + local contact overlay applied (not in the repo)"
+fi
+
 echo "  $(find "$STAGE_DIR" -type f | wc -l) files, $(du -sh "$STAGE_DIR" | cut -f1)"
 
 # ---- deploy -------------------------------------------------------------

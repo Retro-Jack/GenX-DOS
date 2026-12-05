@@ -2,8 +2,8 @@
 
 **If you hold rights in anything here, or you legally represent someone who does,
 and you raise an identified copyright or intellectual-property concern, the
-material comes down immediately.** Not debated, not defended, not delayed pending
-a formal process.
+material comes down straight away while a solution is worked out.** Not debated,
+not defended, not delayed pending a formal process.
 
 This page is the whole procedure. It is short on purpose.
 
@@ -35,17 +35,17 @@ outcome.
 
 ## Where to send it
 
-- **Email <admin@genx-dos.fun>.** This is the shortest route and needs no
-  account anywhere. A few sentences are enough.
+- **Use the contact form** at <https://genx-dos.fun/contact.html>. It opens an
+  email to us, needs no account anywhere, and a few sentences are enough.
 - **Or open an issue**, if you would rather it were public:
   <https://github.com/Retro-Jack/GenX-DOS/issues> — there is a *Content removal
-  request* template, though a plain issue, or an email saying the same thing,
-  is equally fine.
+  request* template, though a plain issue is equally fine.
 
 ## What happens then
 
-The material is removed from the site as soon as the request is read, and from
-the repository in the same pass. You get a reply saying what was taken down.
+The material is taken down from the site as soon as the request is read, and from
+the repository in the same pass; it stays down while a solution is worked out. You
+get a reply saying what was taken down.
 GenX-DOS is one person's hobby project, so "as soon as it is read" means hours
 rather than minutes — but it is not conditional on anything, and there is no
 counter-argument waiting for you.

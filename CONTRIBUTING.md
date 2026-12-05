@@ -11,8 +11,8 @@ fixes, and small improvements are very welcome.
   reproducible.
 - **Security concerns:** see [SECURITY.md](SECURITY.md) — please report
   privately.
-- **Rights holders:** if you want anything of yours removed, email
-  admin@genx-dos.fun — no account needed — or open an issue if you would rather
+- **Rights holders:** if you want anything of yours removed, use the
+  contact form at <https://genx-dos.fun/contact.html> — no account needed — or open an issue if you would rather
   it were public. The whole procedure is in [REMOVAL.md](REMOVAL.md). Removal
   requests are honoured.
 

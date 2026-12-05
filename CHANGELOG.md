@@ -2,16 +2,23 @@
 
 ### Added
 
-- **A contact form.** `contact.html` — Name, Subject and an unlabelled message
+- **A contact form.** `contact.html` — a Subject field and an unlabelled message
   box in the house card style — with **no backend**: a small self-hosted script
-  builds a `mailto:` to admin@genx-dos.fun (the Subject becomes the real subject
-  line, the name and message the body) and opens the visitor's own email app.
+  builds a `mailto:` to the project inbox (the Subject becomes the email's real
+  subject line, the message the body) and opens the visitor's own email app.
   Nothing is sent or stored server-side, there is no third party, and the
   recipient is hardcoded so it can't be repurposed; the address is assembled in
-  script rather than written into the markup, and the inputs are percent-encoded
-  and CR/LF-stripped so nothing can inject into the compose. Reached from the
-  500 page ("Report it") and the landing-page footer ("Get in touch"); a
-  `<noscript>` gives the address for scripting-off browsers.
+  script rather than written into the page, so it is not sitting in the markup
+  for scrapers, and the inputs are percent-encoded and CR/LF-stripped so nothing
+  can inject into the compose. A self-hoster changes one line in the script to
+  point it at their own address. Reached from the 500 page ("Report it") and the
+  landing-page footer ("Get in touch"); `deploy.sh` can splice a live-only "Join
+  the Discord" nudge onto it (like the home-page overlays), kept on genx-dos.fun
+  and out of the downloadable copy. Takedown and removal requests (`ATTRIBUTION.md`,
+  `REMOVAL.md`, `README.md`, `SECURITY.md`, `CONTRIBUTING.md`, the Legal wiki
+  page and the issue templates) now route to the form rather than spelling an
+  address, and say the material is taken down **pending a solution** rather than
+  removed outright.
 
 ### Changed
 
@@ -687,7 +694,7 @@
 
 - **The credit pill drops *licence*.** Four links plus the wordmark was more than a strip of 10px text can carry, and the licence was the one nobody needed at the moment they were playing: it sits on the legal page the pill already links, one click further on. The pill now reads GenX-DOS · source · readme · legal.
 
-- **The removal route leads with the email now.** Every document listed the GitHub issue first and offered the address as the option for people who wanted it kept private, which reads as though an account is the normal way in — and a rights holder is often a brand or a representative who has no account and will not make one. `REMOVAL.md`, `ATTRIBUTION.md`, `README.md`, `SECURITY.md` and `CONTRIBUTING.md` now put **admin@genx-dos.fun** first and say no account is needed anywhere, with the issue kept for anyone who would rather it were public. The issue chooser carries the same route as its first entry, so it is visible before a form is started, and the removal template says an email saying the same things is equally good. That template also said the repository bundles the software, which the site does now, and promised removal *immediately* where the page says hours rather than minutes — both corrected.
+- **The removal route leads with the email now.** Every document listed the GitHub issue first and offered the address as the option for people who wanted it kept private, which reads as though an account is the normal way in — and a rights holder is often a brand or a representative who has no account and will not make one. `REMOVAL.md`, `ATTRIBUTION.md`, `README.md`, `SECURITY.md` and `CONTRIBUTING.md` now put **the project address** first and say no account is needed anywhere, with the issue kept for anyone who would rather it were public. The issue chooser carries the same route as its first entry, so it is visible before a form is started, and the removal template says an email saying the same things is equally good. That template also said the repository bundles the software, which the site does now, and promised removal *immediately* where the page says hours rather than minutes — both corrected.
 
 - **The legal and policy documents describe the project as it is now.** They had not been touched since 17/08, and the arcade section and the ROM-free repository both landed after that. **Your Data** lists the one file the arcade writes — a 20-byte input config that gives Hang-On's brake a pad axis, written into the emulator's save storage at boot — so the page is again the complete list it claims to be, and the clearing note names it. **Removal upon request** now covers the site as well as the repository, and says plainly that the games and the firmware we supplied are served by genx-dos.fun and are not in the repository at all. **SECURITY** points removal requests at that section, with the private email route, rather than at the issue tracker alone. **CONTRIBUTING** warns that a clone boots the machines but not the games until the files in `ROMS.txt` are in place. The licence names the game files and system ROMs as served by the site. The AI note said 33 systems, six days after it became 34 — `check-doc-counts.sh` now checks that line too.
   The arcade had slipped through attribution as well: the bundle, and the hundred romsets it serves — 1976-1989, ten manufacturers — had no row of their own, though the core did. Removal upon request now names **sound** among the things it covers, for completeness — the one sound the site plays, the coin effect, is licensed for this project and bought from its vendor, and the attribution says so.
@@ -1107,7 +1114,7 @@
   The button is deliberately not labelled "flip to side B": the game can ask for either side, more than once, and turning the disk over is one action either way.
 
 ### Added
-- **Contact address is now `admin@genx-dos.fun`** rather than a personal Gmail, across removal requests, security reports and conduct reports. A project address that outlives any one mailbox, and it keeps a personal address off the repo and the site.
+- **Contact address is now a project address** rather than a personal Gmail, across removal requests, security reports and conduct reports. A project address that outlives any one mailbox, and it keeps a personal address off the repo and the site.
 - **A removal request must now identify its sender and its basis.** Previously it said a one-line message was enough, which would have let anyone strip the collection on an anonymous say-so. A request now needs three things: who is asking, their standing (rights holder, or who they represent and in what capacity), and the material plus the basis of the concern. Deliberately *not* raised further than that — no registration certificates, chain-of-title documents or legal citations, because the people most likely to ask are authors of forty-year-old games who never had paperwork. A request meeting those three points is taken in good faith and acted on immediately.
 - **A plain removal-on-request statement** — at the top of ATTRIBUTION, in the README, and linked from the foot of the home page, since the site is where a rights holder is most likely to arrive and the statement was otherwise three clicks deep. If a rights holder — or someone acting for one — raises a copyright or IP concern, the material goes immediately: no formal notice, no legal citation, no explanation required, and no argument. It covers everything here rather than only games: titles, system ROMs and BIOS images, emulator code, artwork, fonts, documentation, names and marks. The previous wording was scattered across four files, softer than intended, and read as though it applied to bundled titles alone; the issue template and CONTRIBUTING now say the same thing.
 - **`AI-DISCLAIMER.md`** — a short statement on the use of AI in building GenX-DOS: what it assisted with, and what it did not decide. Imported into the wiki like the other root documents, so it reads on the site as well as on GitHub. Linked from the foot of the home page, under the licence line — it belongs with the statements about the work rather than among the "Go further" cards, which are a fixed three.

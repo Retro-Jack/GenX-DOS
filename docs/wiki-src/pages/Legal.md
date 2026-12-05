@@ -93,13 +93,13 @@ position, and the removal promise covers artwork like everything else.
 
 ## Removal upon request
 
-If you hold rights in anything here, or represent someone who does, it comes down
-as soon as the request is read — not debated, not defended, not delayed pending a
+If you hold rights in anything here, or represent someone who does, it is taken
+down as soon as the request is read and stays down while a solution is worked out — not debated, not defended, not delayed pending a
 formal process. A request needs three things: who you are, your standing, and
 what and why. No notice format, no legal citations, no documents.
 
-**Email admin@genx-dos.fun.** No account is needed anywhere, and a few sentences
-are enough. [[REMOVAL]] is the whole procedure, including what we can and cannot
+**Use the contact form at <https://genx-dos.fun/contact.html>.** No account is
+needed anywhere, and a few sentences are enough. [[REMOVAL]] is the whole procedure, including what we can and cannot
 reach.
 
 ## Trade marks and naming

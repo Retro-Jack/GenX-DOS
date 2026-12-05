@@ -38,9 +38,9 @@ patched.
 
 ## Reporting a vulnerability
 
-Please report privately by email rather than in public:
+Please report privately rather than in public:
 
-- **Email:** admin@genx-dos.fun
+- **Contact form:** <https://genx-dos.fun/contact.html>
 
 Include what you found, where, and how to reproduce it. This is a one-person
 hobby project, so responses are best-effort — but genuine reports will be
@@ -51,5 +51,6 @@ looked at, and credited if you'd like.
 Game ROMs and system BIOS images served by the site are a copyright/preservation
 matter, not a security one. For removal requests, see **Removal upon request**
 in [ATTRIBUTION.md](ATTRIBUTION.md), or the page it is published on,
-[REMOVAL.md](REMOVAL.md): email admin@genx-dos.fun, or open an issue if you
+[REMOVAL.md](REMOVAL.md): use the contact form at
+<https://genx-dos.fun/contact.html>, or open an issue if you
 would rather it were public. Either way the material comes down.

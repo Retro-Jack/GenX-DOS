@@ -24,8 +24,8 @@ the authoritative version.
 
 **If you hold rights in anything bundled here, or legally represent someone who
 does, and you raise an identified copyright or intellectual-property concern,
-the material in question will be removed immediately.** Not debated, not defended,
-not delayed pending a formal process.
+the material in question will be taken down straight away while a solution is
+worked out.** Not debated, not defended, not delayed pending a formal process.
 
 This applies to everything on the site and in this repository, not only games:
 software titles, system ROMs and BIOS images, emulator code, artwork, fonts,
@@ -48,8 +48,8 @@ registration certificates, chain-of-title documents or legal citations — a few
 sentences covering those three points will be taken in good faith and acted on.
 
 **Where to send it**
-- Email admin@genx-dos.fun — the shortest route, and it needs no account
-  anywhere
+- Use the contact form at <https://genx-dos.fun/contact.html> — it opens an
+  email to us and needs no account anywhere
 - Or open an issue, if you would rather it were public:
   <https://github.com/Retro-Jack/GenX-DOS/issues> (there is a "Content removal
   request" template, but a plain issue is fine)
@@ -59,7 +59,8 @@ anyone who would rather not read it inside an attribution file. It adds what we
 can and cannot reach: our site and repository, but not other people's copies or
 third-party archives.
 
-Removal will happen as soon as such a request reaches me. GenX-DOS is a
+The material comes down as soon as such a request reaches me, and stays down
+while we work out a solution. GenX-DOS is a
 non-commercial preservation project run by one person; nothing here is worth
 anyone's legal costs, mine included, and no title in it matters more than a
 rights holder's wishes about their own work.
