@@ -94,7 +94,7 @@
     z-index: 4;
   }
   /* ROM gate — only shown when roms/5mx.rom is absent (e.g. a fresh repo
-     clone; the ROM is never committed to the git tree — see ROMS.txt). Sits
+     clone; the ROM is never committed to the git tree — see roms/firmware.txt). Sits
      in the hole, under the bezel frame so the frame crops it to the screen
      shape. */
   #romgate {
@@ -139,7 +139,7 @@
     <div id="romgate">
       <h2>Series&nbsp;5mx ROM required</h2>
       <div>Drop a <b>Series&nbsp;5mx ROM</b> here, or <b>click to choose</b>.</div>
-      <div class="hint">A 10&nbsp;MB ROM dump (e.g. <code>5mx.rom</code>). It stays in your browser &mdash; nothing is uploaded. The ROM is not part of the source tree; see <code>ROMS.txt</code>.</div>
+      <div class="hint">A 10&nbsp;MB ROM dump (e.g. <code>5mx.rom</code>). It stays in your browser &mdash; nothing is uploaded. The ROM is not part of the source tree; see <code>roms/firmware.txt</code>.</div>
       <div class="err" id="romerr"></div>
     </div>
     <input type="file" id="romfile" accept=".rom,.bin">

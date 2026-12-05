@@ -102,8 +102,7 @@ description of nearly every one — a better catalogue of NewBrain software than
 anything on the web, and the reason six English tapes could be chosen on
 evidence rather than guesswork. Those are third-party BASIC programs and the
 author's own notes about them: data the distribution carries, not part of the
-emulator. They are listed in [ROMS.txt](../../ROMS.txt) and are not in the
-repository.
+emulator. They are served live but not in the repository.
 
 ## What can be checked
 
@@ -138,9 +137,9 @@ whatever the tape does.
 ## ROMs, and removal
 
 The system ROMs are Grundy's and the COP420 microcode is National
-Semiconductor's. **Neither is distributed with the repository**; ROMS.txt says
-what is needed, under which names, and the emulator reports plainly when a file
-is absent.
+Semiconductor's. **Neither is distributed with the repository**; `roms/firmware.txt`
+says what is needed, under which names, and the emulator reports plainly when a
+file is absent.
 
 If you hold rights in anything named here, or represent someone who does, and
 would rather it were not used this way, say so and it will be removed — no

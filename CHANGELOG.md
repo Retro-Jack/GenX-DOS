@@ -1,6 +1,22 @@
 ## [Unreleased]
 
+### Changed
+
+- **The Psion engine is published, and GenX-DOS points at it.** WindEmu now
+  lives at [`Retro-Jack/WindEmu`](https://github.com/Retro-Jack/WindEmu) as one
+  commit over upstream `Treeki/WindEmu` -- the `arm710.h` build fix and the
+  `WindWasm/` recipe, no ROM, no generated output -- so the changes
+  `systems/psion5mx/PROVENANCE.md` describes can be seen by diffing the fork
+  against upstream. ATTRIBUTION and PROVENANCE cite it.
+
 ### Fixed
+
+- **The last `ROMS.txt` references are gone.** The v1.13.0 removal left stray
+  mentions of the retired manifest in the landing page, the Psion and NewBrain
+  bundles, two `.gitignore` comments and the wiki builder. Firmware mentions now
+  point at `roms/firmware.txt`; game mentions are dropped (the games are served
+  live and documented nowhere). The wiki builder's old ROMS.txt redirect is
+  replaced by a `roms/firmware.txt` rule that resolves on the site and offline.
 
 - **The maintenance scripts are shellcheck-clean.** `check-doc-counts.sh` now
   guards its `cd`, uses a real if/else where `[ ] && ok || bad` could have run

@@ -35,7 +35,7 @@
 </p>
 
 <p>Live at <strong><a href="../../">genx-dos.fun</a></strong>.</p>
-<p><strong>This repository carries the emulators, not the games we added.</strong> The live site has everything; the repo and the release zip carry every emulator, along with whatever firmware or software its own maintainer shipped with it. The system firmware a few machines need before they will start is yours to provide: <strong><a href="roms/firmware.txt.html">roms/firmware.txt</a></strong> lists it and where each file goes. The games are served only on the live site — they are not in this repository and are not listed here. Sourcing is up to you, and for legal reasons we won't answer questions about it.</p>
+<p><strong>This repository carries the emulators, not the games we added.</strong> The live site has everything; the repo and the release zip carry every emulator, along with whatever firmware or software its own maintainer shipped with it. The system firmware a few machines need before they will start is yours to provide: <strong><a href="../../roms/firmware.txt">roms/firmware.txt</a></strong> lists it and where each file goes. The games are served only on the live site — they are not in this repository and are not listed here. Sourcing is up to you, and for legal reasons we won't answer questions about it.</p>
 <p>We bundle 20 emulator engines covering 35 sub-systems between them, from the Apple I to a hundred arcade cabinets.</p>
 <p><strong>Scope:</strong> 8-bit <em>feel</em> — anything with the look and sound of an 8-bit machine (sprite-based, chiptune, low-res), including the 8-bit-feel handhelds (Game Boy/GBC, Game Gear, Lynx) even where they run into the late 90s. The cutoff is the <em>aesthetic</em>, not the calendar or strict CPU width; 16-bit home consoles/computers (Genesis, SNES, Amiga, ST) stay out. See the <a href="../../docs/wiki/Roadmap.html">Roadmap</a> for what's shipped, planned, and rejected.</p>
 <h2 id="quick-start">Quick start</h2>
@@ -48,7 +48,7 @@
 <p>Open <a href="http://127.0.0.1:8765/">http://127.0.0.1:8765/</a>.</p>
 <p>GenX-DOS has no backend, but it <strong>must be hosted over HTTP</strong> — the commands above do that. Don't open the files straight from disk (<code>file:///…/index.html</code>): the DOS shell loads, but games stay blank, because the emulators fetch their ROMs, disc images and WASM as the page loads and browsers block that for <code>file://</code> pages. Any static file host does the job — <code>GenX-DOS.sh</code>, <code>python3 -m http.server</code>, nginx, or whatever your host provides.</p>
 <h2 id="download">Download</h2>
-<p>Every release ships a <strong><a href="https://github.com/Retro-Jack/GenX-DOS/releases/latest">zip of the whole site</a></strong>, less the games, and the firmware a few machines need, that didn't come with an emulator (the firmware is listed in <a href="roms/firmware.txt.html">roms/firmware.txt</a>, inside the zip) — no clone, no build. Unzip it and run it:</p>
+<p>Every release ships a <strong><a href="https://github.com/Retro-Jack/GenX-DOS/releases/latest">zip of the whole site</a></strong>, less the games, and the firmware a few machines need, that didn't come with an emulator (the firmware is listed in <a href="../../roms/firmware.txt">roms/firmware.txt</a>, inside the zip) — no clone, no build. Unzip it and run it:</p>
 <ul>
 <li><strong>Linux / macOS:</strong> <code>./GenX-DOS.sh</code></li>
 <li><strong>Windows:</strong> double-click <code>GenX-DOS.bat</code></li>

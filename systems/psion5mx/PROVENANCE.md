@@ -46,12 +46,14 @@ runtime instead of baking it in:
    upstream frontend baked the ROM in with `--preload-file`; we do not — the
    ROM is fetched at runtime instead.
 
-Both are checkable: diff this bundle's build inputs against upstream
-`Treeki/WindEmu` at the commit noted in `ATTRIBUTION.md`.
+Both are checkable, and published: the build inputs are on our fork
+[`Retro-Jack/WindEmu`](https://github.com/Retro-Jack/WindEmu) as a single
+commit on top of upstream `Treeki/WindEmu`, so diffing the fork against
+upstream shows exactly these two changes and nothing else.
 
 ## The ROM
 
 No Psion ROM is committed to this repository. The emulator reads
 `roms/5mx.rom` where the bundle provides one, and otherwise loads a dump you
-supply, held in the browser and never uploaded (see the repo's `ROMS.txt`).
+supply, held in the browser and never uploaded (see `roms/firmware.txt`).
 A genuine Series 5mx ROM dump is 10,485,760 bytes.

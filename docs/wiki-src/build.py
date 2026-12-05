@@ -68,10 +68,10 @@ def resolve(target):
     # exist -- while also reporting it as a dead link. One cause, both symptoms.
     base, _, frag = t.partition('#')
     anchor = ('#' + frag) if frag else ''
-    # ROMS.txt is kept off the site on purpose (the site has the files it lists
-    # as missing), so a relative link would 404 there. Send it to GitHub.
-    if base == 'ROMS.txt':
-        return GH + 'blob/master/ROMS.txt', False
+    # roms/firmware.txt ships with the site (unlike the retired ROMS.txt), so a
+    # repo-relative link resolves both on genx-dos.fun and in an offline copy.
+    if base == 'roms/firmware.txt':
+        return '../../roms/firmware.txt' + anchor, False
     if '/' not in base and (base.endswith('.md') or base == 'LICENSE.TXT'):
         stem = file2slug(base)
         if stem in EXTRA: return stem + '.html' + anchor, False

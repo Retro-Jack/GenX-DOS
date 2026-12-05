@@ -173,6 +173,7 @@ rebuild or inspect what we ship.
 | `apple1/` — Will Scullin's apple1js (MIT) | our fork, `genx` branch, changes and build steps in `GENX-CHANGES.md`: https://github.com/Retro-Jack/apple1js |
 | `bbcmicro/`, `bbcmaster/` — jsbeeb (GPL-3.0+) | our fork, changes in `GENX-CHANGES.md`: https://github.com/Retro-Jack/jsbeeb |
 | `pet/` — Thomas Skibo's pet2001 (BSD-2-Clause) | our fork of https://github.com/skibo/skibo.github.io, `genx` branch, changes in `GENX-CHANGES.md`: https://github.com/Retro-Jack/pet2001 |
+| `psion5mx/` — WindEmu (MPL-2.0) | our fork, build inputs as one commit on `master`, changes in `systems/psion5mx/PROVENANCE.md`: https://github.com/Retro-Jack/WindEmu |
 | `m100/` — VirtualT (BSD) | `systems/m100/src/` in this repo |
 | `trs80/` — sdltrs (BSD-2-Clause) | https://gitlab.com/jengun/sdltrs |
 

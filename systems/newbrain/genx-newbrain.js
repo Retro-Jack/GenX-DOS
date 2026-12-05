@@ -95,7 +95,7 @@ try {
     ),
   );
 } catch (err) {
-  say('ROMs missing — see ROMS.txt');
+  say('ROMs missing — see roms/firmware.txt');
   throw err;
 }
 

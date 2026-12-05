@@ -32,8 +32,9 @@ GenX-DOS-v*.zip
 # Games and firmware that didn't come with their emulators. They are not in the
 # repository: they stay in the working tree, untracked, so deploy.sh still
 # ships them to genx-dos.fun, and build-portable.sh --no-roms leaves them out
-# of the release zip. ROMS.txt lists them for anyone completing a copy. Files an
-# emulator's own maintainer shipped with it are tracked as normal.
+# of the release zip. The firmware among them is listed in roms/firmware.txt;
+# the games are listed nowhere. Files an emulator's own maintainer shipped with
+# it are tracked as normal.
 /systems/apple2/json/disks/archon.json
 /systems/apple2/json/disks/aztec.json
 /systems/apple2/json/disks/choplift.json
@@ -48,7 +49,7 @@ GenX-DOS-v*.zip
 /systems/arcade/games/
 
 # IBM PC — the shelf is ours to serve, not ours to redistribute.
-# See ROMS.txt. The per-game dosbox.conf is authored configuration and stays.
+# The per-game dosbox.conf is authored configuration and stays.
 /systems/dos/games/*/*
 !/systems/dos/games/*/dosbox.conf
 /systems/atari400/roms/
