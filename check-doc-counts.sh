@@ -257,9 +257,15 @@ echo
 # references live -- hence a separate check with its own haystack. CHANGELOG.md
 # and the generated docs/wiki/ are excluded: historical entries correctly name
 # the files as they were called at the time.
+#
+# ROMS.txt is here too (retired 05/12/2026, replaced by roms/firmware.txt): a
+# runtime reference to the removed manifest is the same kind of invisible stale
+# link. Its two legitimate mentions -- the /ROMS.txt ignore rule in .gitignore
+# and the --exclude in build-portable.sh -- are outside this haystack, so they
+# are not flagged.
 RETIRED_ASSETS="Sinclair.png Acorn.png Apple.png PC.png NES.png Pet.png
 gamegear.png gbc.png lynx.png TRS80-3.png Model100.png TRS80.png
-Amstrad_CPC_128.png crt-barrel.png screenshot-menu.png"
+Amstrad_CPC_128.png crt-barrel.png screenshot-menu.png ROMS.txt"
 # Roadmap.md is allowed to name them: it carries the deliberate old->new
 # mapping so the historical entries above it still reconcile. A stale name in
 # prose is harmless anyway; what matters is a stale one in a runtime reference.

@@ -17,6 +17,8 @@
   point at `roms/firmware.txt`; game mentions are dropped (the games are served
   live and documented nowhere). The wiki builder's old ROMS.txt redirect is
   replaced by a `roms/firmware.txt` rule that resolves on the site and offline.
+  `check-doc-counts.sh` now scans for `ROMS.txt` among its retired-asset names,
+  so a stray runtime reference is caught instead of passing green as these did.
 
 - **The maintenance scripts are shellcheck-clean.** `check-doc-counts.sh` now
   guards its `cd`, uses a real if/else where `[ ] && ok || bad` could have run
