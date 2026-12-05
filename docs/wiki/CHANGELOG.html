@@ -30,7 +30,17 @@
 <h2 id="unreleased">[Unreleased]</h2>
 <h3 id="added">Added</h3>
 <ul>
-<li><strong>A contact form.</strong> <code>contact.html</code> — a Subject field and an unlabelled message
+<li>
+<p><strong>A <code>tree</code> command in the prompt.</strong> Draws the current directory's structure as
+  a branching tree, the way DOS's TREE did, in the CP437 box-drawing glyphs the
+  menus already use. Switches combine: <code>/f</code> also lists the files in each folder,
+  <code>/a</code> falls back to plain ASCII line characters, and <code>/p</code> pauses after each
+  screenful (<code>-- More --</code>, press a key to go on) — the prompt is a fixed 80×25
+  with no scrollback, so a long tree would otherwise scroll away unread. Listed
+  on the <code>help</code> screen and the Commands wiki page.</p>
+</li>
+<li>
+<p><strong>A contact form.</strong> <code>contact.html</code> — a Subject field and an unlabelled message
   box in the house card style — with <strong>no backend</strong>: a small self-hosted script
   builds a <code>mailto:</code> to the project inbox (the Subject becomes the email's real
   subject line, the message the body) and opens the visitor's own email app.
@@ -46,7 +56,8 @@
   <code>REMOVAL.md</code>, <code>README.md</code>, <code>SECURITY.md</code>, <code>CONTRIBUTING.md</code>, the Legal wiki
   page and the issue templates) now route to the form rather than spelling an
   address, and say the material is taken down <strong>pending a solution</strong> rather than
-  removed outright.</li>
+  removed outright.</p>
+</li>
 </ul>
 <h3 id="changed">Changed</h3>
 <ul>

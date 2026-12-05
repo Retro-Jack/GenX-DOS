@@ -96,6 +96,95 @@ function dir(sw) {
 }
 
 // ============================================================
+// FILESYSTEM COMMANDS — tree
+// Draws the current directory's structure as a branching tree, the way DOS's
+// TREE did. Switches, combinable:
+//   /f  also list the files in each folder
+//   /a  use plain ASCII line characters (+ - | \) instead of the box set
+//   /p  pause after each screenful (the screen is a fixed 80x25 with no
+//       scrollback, so a long tree would otherwise scroll away unread)
+// ============================================================
+function tree(sw) {
+  sw = typeof sw !== 'undefined' ? sw.toLowerCase() : '';
+  var swF = sw.indexOf('/f') != -1;
+  var swA = sw.indexOf('/a') != -1;
+  var swP = sw.indexOf('/p') != -1;
+
+  // Line-drawing pieces. The box set is the CP437 glyphs the menus and the
+  // help screen already use (a char at code 0x00NN renders as the VGA font's
+  // glyph NN): 0xC3 |-, 0xC4 -, 0xC0 L, 0xB3 |.
+  var tee = swA ? '+---' : 'ÃÄÄÄ';
+  var ell = swA ? '\\---' : 'ÀÄÄÄ';
+  var vert = swA ? '|   ' : '³   ';
+  var gap = '    ';
+
+  // Resolve the current directory node and build its DOS path for the header.
+  var drive = fs[path[0]].name.toUpperCase();
+  var strPath = drive + ':\\';
+  var fsc = fs[path[0]];
+  for (var i = 1; i < path.length; i++) {
+    strPath += fsc.directories[path[i]].name + '\\';
+    fsc = fsc.directories[path[i]];
+  }
+
+  var lines = [
+    'Directory PATH listing',
+    'Volume Serial Number is 1337-D05',
+    path.length === 1 ? drive + ':.' : strPath.toUpperCase().replace(/\\$/, ''),
+  ];
+
+  // Walk the subtree, one screen line per entry. With /f the files of a folder
+  // are listed first (drawn with the running prefix), then each subdirectory
+  // gets a branch and its own children are indented beneath it.
+  function walk(node, prefix) {
+    var dirs = node.directories || [];
+    var files = swF ? node.files || [] : [];
+    var fpref = prefix + (dirs.length ? vert : gap);
+    for (var f = 0; f < files.length; f++)
+      lines[lines.length] = fpref + files[f].name;
+    for (var d = 0; d < dirs.length; d++) {
+      var last = d === dirs.length - 1;
+      lines[lines.length] = prefix + (last ? ell : tee) + dirs[d].name;
+      walk(dirs[d], prefix + (last ? gap : vert));
+    }
+  }
+  walk(fsc, '');
+
+  if (swP) {
+    pageOut(lines);
+    return false; // the pager prints the returning prompt itself
+  }
+  echo(lines.join('\n'));
+}
+
+// ============================================================
+// OUTPUT PAGER — pageOut / pageMore
+// Prints an array of lines a screenful at a time, pausing on "-- More --"
+// until a key is pressed (the keypress handler calls pageMore via pauseState).
+// The screen is 80x25 with no scrollback, so each page is cleared and drawn
+// from the top row, like the help screen.
+// ============================================================
+function pageOut(lines) {
+  pauseState = { lines: lines, idx: 0, rows: 23 };
+  pageMore();
+}
+
+function pageMore() {
+  var st = pauseState;
+  clearScreen();
+  var end = Math.min(st.idx + st.rows, st.lines.length);
+  for (var i = st.idx; i < end; i++) echo(st.lines[i]);
+  st.idx = end;
+  if (st.idx >= st.lines.length) {
+    pauseState = null;
+    echo('');
+    prompt();
+  } else {
+    echo('-- More --');
+  }
+}
+
+// ============================================================
 // FILESYSTEM COMMANDS — attemptExec
 // Tries to run a file by name, in the current directory and then on
 // the PATH.

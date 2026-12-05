@@ -140,6 +140,11 @@ registerCmd('cls', function () {
 registerCmd('dir', function (cmd) {
   dir(cmd);
 });
+registerCmd('tree', function (cmd) {
+  // Return tree's value: with /p it returns false so handleCmd leaves the
+  // returning prompt to the pager (pageMore prints it when paging ends).
+  return tree(cmd);
+});
 registerCmd('cd', function (cmd) {
   if (!cd(cmd.toLowerCase().replace('cd', '')))
     echo('The system cannot find the path specified.');
@@ -178,6 +183,9 @@ var HELP_LEFT = [
   '  dir /w          Wide view',
   '  dir /o          Alphabetical order',
   '  dir /w /o       Wide + sorted',
+  '  tree            Show the folder tree',
+  '  tree /f         Tree, with files',
+  '  tree /p         Tree, paged',
   '  cd <dir>        Change directory',
   '  cd ..           Up one level',
   '  cd \\            Jump to drive root',
@@ -198,6 +206,9 @@ var HELP_RIGHT = [
   '  echo on         Show it again',
   '  echo.           Blank line, echo on',
   '  setcol <BF>     Colours, hex bg+fg',
+  '',
+  '',
+  '',
   '',
   '',
   '',

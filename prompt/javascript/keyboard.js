@@ -8,6 +8,16 @@
 document.onkeypress = function (e) {
   if (typeof e === 'undefined') e = event;
 
+  // Paged output ("-- More --"): a keypress from the user — not the terminal's
+  // own synthetic output, which runs with promptMode set — advances to the
+  // next screenful instead of being typed. See pageMore in commands-core.js.
+  if (pauseState && !promptMode) {
+    if (typeof e.preventDefault === 'function') e.preventDefault();
+    if (typeof e.stopPropagation === 'function') e.stopPropagation();
+    pageMore();
+    return false;
+  }
+
   var c = document.createElement('div');
   addClass(c, 'font');
   var k = e.keyCode || e.charCode;
@@ -86,6 +96,20 @@ function doKeyDown(e) {
     e.preventDefault = function () {};
 
   var k = e.keyCode || e.charCode;
+
+  // While paged output waits, swallow only the keys that act here in keydown
+  // (Backspace and the arrows) so they neither edit the command line nor step
+  // through history. Any other key is let through untouched so its keypress
+  // still fires and advances the pager (see onkeypress) — calling preventDefault
+  // on the keydown would cancel that keypress, which must not happen here.
+  if (pauseState) {
+    if (k == 8 || k == 38 || k == 40) {
+      e.stopPropagation();
+      e.preventDefault();
+      return false;
+    }
+    return;
+  }
 
   // Backspace — delete the character before the cursor. Handled here in
   // keydown for every browser (keypress no longer fires for Backspace in

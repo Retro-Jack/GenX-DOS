@@ -2,6 +2,14 @@
 
 ### Added
 
+- **A `tree` command in the prompt.** Draws the current directory's structure as
+  a branching tree, the way DOS's TREE did, in the CP437 box-drawing glyphs the
+  menus already use. Switches combine: `/f` also lists the files in each folder,
+  `/a` falls back to plain ASCII line characters, and `/p` pauses after each
+  screenful (`-- More --`, press a key to go on) — the prompt is a fixed 80×25
+  with no scrollback, so a long tree would otherwise scroll away unread. Listed
+  on the `help` screen and the Commands wiki page.
+
 - **A contact form.** `contact.html` — a Subject field and an unlabelled message
   box in the house card style — with **no backend**: a small self-hosted script
   builds a `mailto:` to the project inbox (the Subject becomes the email's real

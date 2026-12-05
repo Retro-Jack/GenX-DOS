@@ -87,6 +87,10 @@ var promptMode = false;
 
 var bEchoOff = false;
 
+// While output is paged (TREE /P), pauseState holds the remaining lines and
+// how far through them we are; a keypress advances it. null = not paging.
+var pauseState = null;
+
 // ============================================================
 // COMMAND REGISTRY
 // Commands are registered by name and dispatched via handleCmd.

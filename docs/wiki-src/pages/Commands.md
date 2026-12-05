@@ -8,6 +8,10 @@ The prompt understands a small subset of DOS commands. Commands are case-insensi
 | `dir /w` | Wide view |
 | `dir /o` | Alphabetical order |
 | `dir /w /o` | Wide + sorted |
+| `tree` | Draw the current directory's structure as a branching tree |
+| `tree /f` | Also list the files in each folder |
+| `tree /a` | Use plain ASCII line characters (`+ - \| \`) instead of the box-drawing set |
+| `tree /p` | Pause after each screenful (`-- More --`); press a key to continue. The screen is a fixed 80×25 with no scrollback, so this is how a long tree is read |
 | `cd <dir>` | Change directory |
 | `cd ..` | Go up one level |
 | `cd \` | Jump to drive root |
