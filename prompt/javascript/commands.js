@@ -48,9 +48,15 @@ registerCmd('attrib', function () {
   echo('');
 });
 registerCmd('zerocool', function () {
-  txtPal.fg = 11;
+  // A momentary flash: print the line in its colours, then put the palette
+  // back so the returning prompt and everything after it stay as they were.
+  var bg = txtPal.bg,
+    fg = txtPal.fg;
   txtPal.bg = 1;
+  txtPal.fg = 11;
   echo('HACK THE PLANET!');
+  txtPal.bg = bg;
+  txtPal.fg = fg;
   echo('');
 });
 registerCmd('quit', function () {
