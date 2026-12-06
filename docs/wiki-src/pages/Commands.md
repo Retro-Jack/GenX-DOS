@@ -1,4 +1,4 @@
-The prompt understands a small subset of DOS commands. Commands are case-insensitive. Multiple commands can be chained with ` && ` (e.g. `cd\emulators && dir`).
+The prompt understands a small subset of DOS commands. Commands are case-insensitive. Multiple commands can be chained with ` && ` (e.g. `cd\emulators && dir`). Any functional command followed by `/?` prints its own usage summary and runs nothing, the way DOS did (e.g. `dir /?`).
 
 ## Navigation
 
@@ -62,7 +62,7 @@ GAMES (7)
 | `echo.` | Print a blank line **and** restore prompt re-render — used at the end of menu batches so the `C:\>` appears under the menu |
 | `setcol <BF>` | Set background + foreground colour by two hex digits (e.g. `07` = black bg, white fg) |
 
-`help` prints the full command reference (the text on this wiki page, baked into `commands.js`).
+`help` prints the full command reference (the text on this wiki page, baked into `commands.js`). `<command> /?` prints the usage summary for a single command — `dir`, `tree`, `cd`, `cls`, `type`, `find`, `echo`, `setcol` and `help` each have one.
 
 Source: `prompt/javascript/commands.js`.
 

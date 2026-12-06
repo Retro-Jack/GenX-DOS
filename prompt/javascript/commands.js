@@ -242,6 +242,8 @@ var HELP_TEXT = (function () {
     var right = HELP_RIGHT[i] || '';
     out.push(right ? helpPad(left) + right : left);
   }
+  out.push('');
+  out.push('Follow any command with /? for its own help, e.g.  DIR /?');
   return out;
 })();
 
@@ -252,5 +254,76 @@ function showFullHelp() {
   // prompt off the last row of the table.
   clearScreen();
   for (var i = 0; i < HELP_TEXT.length; i++) echo(HELP_TEXT[i]);
+  echo('');
+}
+
+// ============================================================
+// PER-COMMAND HELP (/?) — text imported from the Commands wiki page
+// ============================================================
+// DOS answered "<command> /?" with a short usage summary instead of running
+// the command. Each functional command has an entry here; the dispatcher
+// (handleCmd) prints it when it sees /? among the arguments. The joke and
+// easter-egg commands have no entry, so /? falls through to them and they
+// answer the way they always do.
+var cmdHelp = {
+  dir: [
+    'Displays a list of files and subdirectories in a directory.',
+    '',
+    '  DIR [/W] [/O] [/P]',
+    '',
+    '  /W   Wide list format.',
+    '  /O   List in sorted order.',
+    '  /P   Pause after each screenful.',
+  ],
+  tree: [
+    'Graphically displays the folder structure of a drive or path.',
+    '',
+    '  TREE [/F] [/A] [/P]',
+    '',
+    '  /F   Also list the files in each folder.',
+    '  /A   Use ASCII characters instead of the box-drawing set.',
+    '  /P   Pause after each screenful.',
+  ],
+  cd: [
+    'Displays the name of or changes the current directory.',
+    '',
+    '  CD [path]',
+    '  CD ..      Change to the parent directory.',
+    '  CD \\       Change to the root of the drive.',
+  ],
+  cls: ['Clears the screen.', '', '  CLS'],
+  type: ['Displays the contents of a file.', '', '  TYPE [file]'],
+  find: [
+    'Searches the drive for games and emulator menus by name.',
+    '',
+    '  FIND word',
+    '  FIND "two or more words"',
+  ],
+  echo: [
+    'Displays a message, or turns command echo on or off.',
+    '',
+    '  ECHO [message]',
+    '  ECHO [ON | OFF]',
+    '  ECHO.          Display a blank line.',
+  ],
+  setcol: [
+    'Sets the screen background and foreground colours.',
+    '',
+    '  SETCOL BF',
+    '',
+    '  B   Background colour, one hex digit (0-F).',
+    '  F   Foreground colour, one hex digit (0-F).',
+  ],
+  help: [
+    'Provides help information for GenX-DOS commands.',
+    '',
+    '  HELP           List every command.',
+    '  command /?     Show help for one command.',
+  ],
+};
+
+function showCmdHelp(name) {
+  var h = cmdHelp[name];
+  for (var i = 0; i < h.length; i++) echo(h[i]);
   echo('');
 }

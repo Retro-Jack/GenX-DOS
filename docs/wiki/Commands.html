@@ -27,7 +27,7 @@
 <ul><li><a href="../../docs/article/">Feature article: Booting a Museum in a Browser Tab</a></li></ul>
   </nav>
   <main class="content">
-<p>The prompt understands a small subset of DOS commands. Commands are case-insensitive. Multiple commands can be chained with <code>&amp;&amp;</code> (e.g. <code>cd\emulators &amp;&amp; dir</code>).</p>
+<p>The prompt understands a small subset of DOS commands. Commands are case-insensitive. Multiple commands can be chained with <code>&amp;&amp;</code> (e.g. <code>cd\emulators &amp;&amp; dir</code>). Any functional command followed by <code>/?</code> prints its own usage summary and runs nothing, the way DOS did (e.g. <code>dir /?</code>).</p>
 <h2 id="navigation">Navigation</h2>
 <table>
 <thead>
@@ -171,7 +171,7 @@ GAMES (7)
 </tr>
 </tbody>
 </table>
-<p><code>help</code> prints the full command reference (the text on this wiki page, baked into <code>commands.js</code>).</p>
+<p><code>help</code> prints the full command reference (the text on this wiki page, baked into <code>commands.js</code>). <code>&lt;command&gt; /?</code> prints the usage summary for a single command — <code>dir</code>, <code>tree</code>, <code>cd</code>, <code>cls</code>, <code>type</code>, <code>find</code>, <code>echo</code>, <code>setcol</code> and <code>help</code> each have one.</p>
 <p>Source: <code>prompt/javascript/commands.js</code>.</p>
 <h2 id="keyboard">Keyboard</h2>
 <table>

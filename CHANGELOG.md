@@ -2,6 +2,12 @@
 
 ### Added
 
+- **`/?` help for the prompt's commands.** Following a command with `/?`
+  (e.g. `dir /?`, `tree /?`, `cd /?`) prints a short DOS-style usage summary and
+  runs nothing. `dir`, `tree`, `cd`, `cls`, `type`, `find`, `echo`, `setcol` and
+  `help` each have one. A footer on the `help` screen and a note on the Commands
+  wiki page point to it.
+
 - **`dir /p` now pages the listing.** Previously a stub; it pauses after each
   screenful (`-- More --`) and scrolls on with a keypress, like `tree /p`.
 

@@ -760,6 +760,14 @@ function handleCmd(cmd) {
     if (typeof commands[c].method === 'function') {
       var arg = cmd.substr(c.length);
       if (arg.charAt(0) === ' ') arg = arg.substr(1);
+      // /? — DOS printed a usage summary and ran nothing. Only the functional
+      // commands have an entry in cmdHelp; for the jokes and easter eggs there
+      // is none, so /? falls through to the command itself (del /? still jokes).
+      if (/\/\?/.test(arg) && typeof cmdHelp[c] !== 'undefined') {
+        showCmdHelp(c);
+        prompt();
+        return;
+      }
       if (commands[c].method(arg) !== false) prompt();
       return;
     }
