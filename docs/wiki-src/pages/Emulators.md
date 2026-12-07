@@ -9,6 +9,7 @@
 | [[Emulator-VirtualT-Model-100]] | Tandy TRS-80 Model 100 |
 | [[Emulator-newbrain-NewBrain]] | Grundy NewBrain |
 | [[Emulator-WindEmu-Psion]] | Psion Series 5mx |
+| [[Emulator-ContrAltoJS-Alto]] | Xerox Alto |
 | [[Emulator-atari800]] | Atari 400, Atari 800XL |
 | [[Emulator-VICE-family]] | VIC-20, MAX, C64, C16, Plus/4 |
 | [[Emulator-pet2001-Skibo]] | Commodore PET 2001 |
