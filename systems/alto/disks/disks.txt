@@ -1,0 +1,24 @@
+GenX-DOS: Xerox Alto disk packs
+===============================
+
+The Alto boots from a Diablo-31 removable disk pack. The emulator (ContrAltoJS)
+is in the repository; the packs are not. The public site at
+https://genx-dos.fun serves them from this folder; a copy taken from GitHub runs
+the emulator but shows a download error until you supply a pack here.
+
+Place each file in this folder, named exactly as the page asks for it:
+
+  systems/alto/disks/games.dsk      Games pack (Alto Trek, Chess, and others;
+                                    the page's default)
+
+These packs are not ours to give away. They carry the Xerox Alto operating
+system and software, released by Xerox PARC through the Computer History Museum
+"for non-commercial use only" (see https://xeroxalto.computerhistory.org and
+computerhistory.org/blog/xerox-alto-source-code). GenX-DOS is non-commercial and
+serves them on that basis, with no claim over them; they are credited to Xerox
+PARC and the Computer History Museum in ATTRIBUTION.md. If you run your own copy
+of the site, keep to the same non-commercial terms.
+
+A convenient mirror of the packs ContrAltoJS expects is
+https://github.com/hsnaves/alto_files (disks/good/), itself under the same CHM
+terms.

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8"><link rel="shortcut icon" href="../_shared/favicon.ico"><link rel="icon" type="image/gif" href="../_shared/animated_favicon1.gif">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xerox Alto Controls — GenX-DOS</title>
+  <link rel="stylesheet" href="../../styles/genx-doc.css">
+</head>
+<body>
+  <a class="gx-home" href="../../">&#8617;&nbsp;<b>GenX&#8209;DOS</b></a>
+  <div class="wrap">
+    <div class="head">
+      <div class="system">Xerox · Alto (Personal Computer)</div>
+      <h1>Xerox Alto — Controls</h1>
+    </div>
+
+    <p class="intro">The Xerox Alto of 1973 — the machine that gave us the bitmap screen, the mouse, overlapping windows and the desktop metaphor, years before anyone sold them — running in your browser. Its display is tall rather than wide: a crisp black-on-white portrait page, the shape of the paper it was built to mimic. Each menu entry boots the Alto and starts a program for you; a cold boot off the emulated disk is genuinely unhurried, so the loading card sits over the screen until the program has drawn.</p>
+
+    <h2>The mouse</h2>
+    <p>The Alto is where the mouse comes from, so most of what you do here you do by hand. Because the Alto draws its <em>own</em> pointer on screen, the page hands the mouse over to it completely:</p>
+    <table>
+      <tr><th>You do</th><th>What happens</th></tr>
+      <tr><td><strong>Click the screen</strong></td><td>Hands the mouse to the Alto — your desktop pointer disappears and the Alto's own pointer takes over, tracking your movement one-to-one</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Gives the mouse back to your desktop</td></tr>
+      <tr><td>Left / middle / right button</td><td>The Alto's three mouse buttons. A three-button mouse was an Alto idea; programs that need more than one button use all three</td></tr>
+    </table>
+    <p class="note-plain">A mouse with no middle button? A left-and-right click together usually stands in for the middle one. The pointer can judder for a moment while the Alto is busy thinking — it settles as soon as the machine is idle.</p>
+
+    <h2>The keyboard</h2>
+    <p>Your keyboard maps straight onto the Alto's — letters, numbers, punctuation, <kbd>Return</kbd>, <kbd>Space</kbd>, <kbd>Backspace</kbd> and <kbd>Shift</kbd> all where you expect. Type normally; hold <kbd>Shift</kbd> for capitals. The games that are driven from the keyboard take <strong>single keypresses</strong> — a letter acts the instant you press it, usually with no <kbd>Return</kbd> needed.</p>
+    <p class="note-plain">Because the games were written for a machine with no sound card, they're silent — all the feedback is on the screen.</p>
+
+    <h2>The Alto's own environments</h2>
+    <p>Two of the menu entries aren't games at all — they're the machine itself. They're documented here rather than on a game page.</p>
+
+    <h3>Smalltalk-76 — the Desktop GUI (menu entry 11)</h3>
+    <p>Not a game: the <strong>graphical user interface</strong> itself, as it existed in 1976 — overlapping windows, pop-up menus, a point-and-click desktop. Everything that followed, the Macintosh and Windows included, descends from what's on this screen. Give it a moment to load, <strong>click to hand it the mouse</strong>, and look around. It uses all three mouse buttons, each for a different job:</p>
+    <table>
+      <tr><th>Button</th><th>In Smalltalk</th></tr>
+      <tr><td><strong>Left</strong></td><td>Point and select — place the text cursor, pick text, choose things</td></tr>
+      <tr><td><strong>Middle</strong></td><td>Pops up a menu of commands for the window you're in (editing text, evaluating code)</td></tr>
+      <tr><td><strong>Right</strong></td><td>Pops up a menu for the window itself — move it, resize it, bring it to front, close it</td></tr>
+    </table>
+    <p class="note-plain">Hold a button to show the menu, slide onto the item, and let go to choose it. Drag a window by its title to move it; open the class browser to read the system describing itself in its own code; type an expression into a workspace, select it, and use the middle-button menu to evaluate it. It's a fresh copy every time, so poke around freely — nothing you do can harm anything.</p>
+
+    <h3>The Executive — command prompt (menu entry 12)</h3>
+    <p>The Alto's command line. It boots the disk and stops at its <code>&gt;</code> prompt instead of launching a program, and leaves you to drive it:</p>
+    <table>
+      <tr><th>You type</th><th>What happens</th></tr>
+      <tr><td>a program name + <kbd>Return</kbd></td><td>Runs it — e.g. <code>SpaceWar.RUN</code>, <code>ppong</code>, <code>MasterMind.RUN</code></td></tr>
+      <tr><td><kbd>?</kbd></td><td>Lists the files on the disk</td></tr>
+      <tr><td>the first few letters of a name</td><td>The Executive <strong>completes the filename</strong> — let it finish before pressing <kbd>Return</kbd></td></tr>
+    </table>
+    <p class="note-plain">File names are <strong>case-sensitive</strong> (<code>SpaceWar.RUN</code>, not <code>spacewar.run</code>), though the command words aren't; and since the completion can grab the <kbd>Return</kbd> meant to launch a half-typed name, typing a name <em>in full</em> is the reliable way to start it. It's the same disk the games launch from, so anything in the menu you can also run here by name — and there are more programs on the disk besides.</p>
+
+    <h2>Program controls</h2>
+    <p>Each game has its own page: how to start it, what the keys and mouse buttons do, and anything the screen doesn't spell out for you.</p>
+    <ul class="gx-gamelist">
+      <li><a href="../../docs/games/alto/trek79.html">Trek&nbsp;&rsquo;79</a></li>
+      <li><a href="../../docs/games/alto/ppong.html">Polish Pong</a></li>
+      <li><a href="../../docs/games/alto/mastermind.html">MasterMind</a></li>
+    </ul>
+    <p class="note">Shipped locally from this site; no network calls at runtime.</p>
+
+    <div class="footer">
+      part of <a href="https://genx-dos.fun/" target="_blank" rel="noopener">GenX-DOS</a> ·
+      <a href="../../docs/wiki/Your-Data.html" target="_blank" rel="noopener">your data</a> ·
+      <a href="../../docs/wiki/ATTRIBUTION.html#removal-upon-request" target="_blank" rel="noopener">removal upon request</a>
+    </div>
+  </div>
+</body>
+</html>

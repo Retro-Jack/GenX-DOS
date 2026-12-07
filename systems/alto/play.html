@@ -1,0 +1,402 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later
+     Part of GenX-DOS. This page runs ContrAltoJS, an AGPL-3.0 pure-JavaScript
+     Xerox Alto emulator by Seth Morabito and Vanessa Freudenberg (ported from
+     Living Computers' ContrAlto), so this page carries the engine's AGPL-3.0
+     rather than the repo's CC BY-NC. AGPL s13 (network use) is satisfied by the
+     "source" link below: the corresponding source is the GenX-DOS fork
+     https://github.com/Retro-Jack/ContrAltoJS . The Alto disk images are served
+     from disks/ for non-commercial use only, courtesy of Xerox PARC and the
+     Computer History Museum; they are not part of the source tree. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<link rel="shortcut icon" href="../_shared/favicon.ico">
+<link rel="icon" type="image/gif" href="../_shared/animated_favicon1.gif">
+<title>Xerox Alto</title>
+<script defer src="../_shared/genx-controls-link.js"></script>
+<script defer src="../_shared/genx-repo-link.js"></script>
+<link rel="stylesheet" href="../_shared/styles/genx-noscript.css">
+<link rel="stylesheet" href="../_shared/styles/genx-controls-link.css">
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+  body {
+    /* A 1970s mainframe machine room behind the Alto, at its real brightness —
+       no tint or scrim; the monitor separates by its own drop-shadow. */
+    background: #141414 url('../_shared/textures/alto-room.jpg') center center / cover no-repeat;
+  }
+  .alto-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    box-sizing: border-box;
+  }
+  /* The Alto's portrait monitor, as a photograph of the real machine (the Xerox
+     badge, the recessed hood, the pedestal). The screen is cut out to transparent
+     in the PNG; the live 608x808 canvas sits in that opening, with a black backing
+     so the unlit border of the opening reads as CRT surround. The whole assembly
+     is sized by the fit logic below; everything inside is positioned as a
+     percentage of it, so it scales as one piece. */
+  .alto-bezel {
+    position: relative;
+    line-height: 0;
+    filter: drop-shadow(0 6px 20px rgba(0, 0, 0, .55));
+  }
+  .alto-bezel-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;        /* clicks fall through to the canvas beneath */
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  /* Black CRT backing filling the screen opening, behind the canvas, so the
+     walnut desktop never shows through the transparent cut-out. */
+  .alto-screen-back {
+    position: absolute;
+    background: #000;
+  }
+  #altoDisplay {
+    position: absolute;
+    display: block;
+    background: #fff;            /* the Alto screen idles white */
+    cursor: none;               /* hide the OS pointer over the screen — the Alto
+                                   draws its own cursor, so two would be confusing */
+    /* The Alto bitmap is 608x808. image-rendering is set in script: `pixelated`
+       at or above 1:1 (crisp), `auto` below 1:1 so a shrunk screen stays legible
+       instead of dropping strokes. position/size are set by the fit logic. */
+    image-rendering: pixelated;
+    outline: none;
+  }
+  /* Loading screen, shown over the CRT opening while the Alto boots and the chosen
+     program loads (the emulator runs at real Alto speed, so a cold boot + disk load
+     is genuinely slow). Positioned over the opening by the fit logic; faded out by
+     script once real content has drawn. Visible by default so it also covers the
+     brief white flash before the engine scripts run. */
+  .alto-loading {
+    position: absolute;
+    background: #fff;                  /* match the Alto CRT: black on white */
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font: 15px system-ui, "Segoe UI", sans-serif;
+    transition: opacity .6s ease;
+  }
+  .alto-loading.gx-hidden { opacity: 0; pointer-events: none; }
+  .alto-loading-title { letter-spacing: .04em; margin-bottom: .5em; }
+  @keyframes gx-alto-dots { 0% { clip-path: inset(0 100% 0 0); } 100% { clip-path: inset(0 0 0 0); } }
+  .alto-loading-phase { font-size: 12px; color: #555; }
+  .alto-loading-phase::after {
+    content: "\2026";                 /* animated ellipsis on the phase line */
+    display: inline-block;
+    width: 1.2em; text-align: left;
+    animation: gx-alto-dots 1.4s steps(4, end) infinite;
+  }
+</style>
+</head>
+<body>
+  <noscript><div class="gx-noscript">
+    <div class="gx-noscript-title">JavaScript Required</div>
+    <div>This site is a client-side DOS terminal and emulator suite.</div>
+    <div>It needs JavaScript to run.</div>
+    <div class="gx-noscript-hint">Enable JavaScript and reload.</div>
+  </div></noscript>
+
+  <!-- GenX-DOS serves the disk packs from its own bundle (non-commercial);
+       ContrAltoJS's main.js reads this base instead of the dead loomcom host. -->
+  <script>window.ALTO_IMAGE_BASE = "disks/";</script>
+
+  <div class="alto-wrap">
+    <div class="alto-bezel" id="altoBezel">
+      <div class="alto-screen-back" id="altoScreenBack"></div>
+      <canvas id="altoDisplay" width="608" height="808"
+              oncontextmenu="return false" tabindex="0"></canvas>
+      <div class="alto-loading" id="altoLoading">
+        <div>
+          <div class="alto-loading-title">Starting the Xerox&nbsp;Alto</div>
+          <div class="alto-loading-phase" id="altoLoadingPhase">Booting</div>
+        </div>
+      </div>
+      <img class="alto-bezel-img" src="alto-bezel.png"
+           alt="Xerox Alto monitor" draggable="false">
+    </div>
+
+    <!-- The Alto auto-boots (see the script below), so there are no on-screen
+         controls — just the monitor and the footer pill. ContrAltoJS's main.js
+         still wires these elements, so they stay in the DOM but hidden: the chooser
+         carries the single pack, and the buttons back the boot/stop/reset calls. -->
+    <div hidden>
+      <select id="diskChooser">
+        <option value="allgames.dsk" selected="selected">Games disk</option>
+      </select>
+      <button id="bootButton" onclick="startRunning()">Boot</button>
+      <button id="stopButton" onclick="stopRunning()">Stop</button>
+      <button id="resetButton" onclick="resetSimulator()">Reset</button>
+    </div>
+  </div>
+
+  <script>
+  /* Display sizing. Two nested fits:
+       1. The whole bezel photograph is scaled to fit the window (largest size
+          that fits both ways, leaving a little room for the footer pill),
+          preserving its aspect, so it tracks the window as it resizes.
+       2. The 608x808 Alto bitmap is stretched to FILL the bezel's screen opening
+          exactly (aspect disregarded), so there is no gap/border inside the hole.
+          The opening is ~3% wider than 608:808, a stretch small enough to read fine.
+     The opening's position and size were measured from the PNG's transparent
+     cut-out (alpha channel); the constants below are fractions of the bezel box.
+     image-rendering follows the scale: `pixelated` at or above 1:1 (crisp), `auto`
+     below 1:1 so a shrunk screen softens rather than dropping character strokes to
+     mush. Only CSS boxes change — the 608x808 backing store (and the mouse mapping
+     that reads it) is untouched. */
+  (function () {
+    var NAT_W = 608, NAT_H = 808;
+    var BEZEL_AR = 1200 / 1070;         // bezel PNG aspect (w/h)
+    // Screen opening as fractions of the bezel box (from the PNG alpha channel).
+    var WIN_L = 0.2725, WIN_T = 0.1673, WIN_W = 0.4708, WIN_H = 0.6804;
+
+    var bezel = document.getElementById('altoBezel');
+    var cv = document.getElementById('altoDisplay');
+    var back = document.getElementById('altoScreenBack');
+    var load = document.getElementById('altoLoading');
+
+    function fit() {
+      // 1. Fit the bezel to the viewport, filling it vertically (the footer pill is
+      //    allowed to overlay the monitor's stand at the bottom).
+      var availW = window.innerWidth;
+      var availH = window.innerHeight;
+      var bw = Math.min(availW, availH * BEZEL_AR);
+      if (bw < 240) bw = 240;           // a floor so it never collapses to nothing
+      var bh = bw / BEZEL_AR;
+      bezel.style.width = Math.round(bw) + 'px';
+      bezel.style.height = Math.round(bh) + 'px';
+
+      // 2. The screen opening, in bezel-box pixels.
+      var winX = WIN_L * bw, winY = WIN_T * bh;
+      var winW = WIN_W * bw, winH = WIN_H * bh;
+      back.style.left = winX + 'px';
+      back.style.top = winY + 'px';
+      back.style.width = winW + 'px';
+      back.style.height = winH + 'px';
+      load.style.left = winX + 'px';
+      load.style.top = winY + 'px';
+      load.style.width = winW + 'px';
+      load.style.height = winH + 'px';
+
+      // 3. Fill the opening exactly with the Alto bitmap — aspect disregarded, so
+      //    there is no black border/gap inside the hole (the opening is a touch
+      //    wider than 608:808, giving a ~3% horizontal stretch, which reads fine).
+      cv.style.left = Math.round(winX) + 'px';
+      cv.style.top = Math.round(winY) + 'px';
+      cv.style.width = Math.round(winW) + 'px';
+      cv.style.height = Math.round(winH) + 'px';
+      cv.style.imageRendering = (winH / NAT_H >= 0.999) ? 'pixelated' : 'auto';
+    }
+
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+  </script>
+
+  <!-- ContrAltoJS engine, loaded in dependency order (as upstream index.html). -->
+  <script src="js/config.js"></script>
+  <script src="js/scheduler.js"></script>
+  <script src="js/shifter.js"></script>
+  <script src="js/rom.js"></script>
+  <script src="js/memory.js"></script>
+  <script src="js/memory_bus.js"></script>
+  <script src="js/tasks/task.js"></script>
+  <script src="js/tasks/emulator_task.js"></script>
+  <script src="js/tasks/disk_task.js"></script>
+  <script src="js/io/diablo_pack.js"></script>
+  <script src="js/io/diablo_drive.js"></script>
+  <script src="js/io/disk_controller.js"></script>
+  <script src="js/io/alto_display.js"></script>
+  <script src="js/io/display_controller.js"></script>
+  <script src="js/io/ethernet_controller.js"></script>
+  <script src="js/io/mouse.js"></script>
+  <script src="js/io/keyboard.js"></script>
+  <script src="js/io/music_interface.js"></script>
+  <script src="js/cpu.js"></script>
+  <script src="js/system.js"></script>
+  <script src="js/debugger/debugger.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+  /* Auto-boot + auto-launch. Upstream waits for a Boot click and typed commands;
+     we have no on-screen controls, so a launcher entry picks what to run via the URL:
+         ?disk=<pack.dsk>   which Diablo-31 pack to boot   (default allgames.dsk)
+         ?run=<command>     Executive command to type once booted (URL-encoded),
+                            e.g. run=SpaceWar.RUN, run=resume%20xmsmall.boot
+     We override main.js's window.onload: download the pack, start the CPU only once
+     it is in the drive (the forked system.loadPack calls back when loading finishes —
+     booting earlier shows a blank screen), then type the launch command.
+     A browser-reloaded tab therefore comes straight back to the same game/environment.
+
+     Typing: the Alto polls its key matrix per frame, so synthetic DOM key events get
+     dropped. We inject straight into the engine's keyboard matrix, holding each key
+     ~90ms across frames. Shift is held around capitals; Alto filenames are case-
+     sensitive (command verbs are not). */
+  (function () {
+    function fakeEv(code) { return { keyCode: code, location: 0, stopPropagation: function () {}, preventDefault: function () {} }; }
+    function altoType(str, cb) {
+      var punct = { ' ': 32, '.': 190, '\r': 13, '-': 189, '/': 191 }, i = 0, HOLD = 90, GAP = 180, SHIFT = 16;
+      (function next() {
+        if (i >= str.length) { if (cb) setTimeout(cb, 600); return; }
+        var ch = str[i++], code, shift = false;
+        if (/[a-zA-Z]/.test(ch)) { code = ch.toUpperCase().charCodeAt(0); shift = (ch !== ch.toLowerCase()); }
+        else { code = punct[ch]; }
+        if (code !== undefined) {
+          if (shift) keyboard.keyDown(fakeEv(SHIFT));
+          keyboard.keyDown(fakeEv(code));
+          setTimeout(function () { keyboard.keyUp(fakeEv(code)); if (shift) keyboard.keyUp(fakeEv(SHIFT)); }, HOLD);
+        }
+        setTimeout(next, GAP);
+      })();
+    }
+
+    // Menu entries open this page as ?game=<key>; each key maps to a pack + the
+    // Executive command that launches it. ?disk= / ?run= still work as overrides.
+    var ALTO_GAMES = {
+      // Launch commands are the EXACT on-disk filenames (correct case): the Alto
+      // Executive auto-completes a partial name and can swallow the trailing Return,
+      // so a full unambiguous filename launches cleanly. Years/controls were mined
+      // from each game's own instruction text in the disk pack (see ATTRIBUTION).
+      trek79:     { disk: 'allgames.dsk', run: 'SpaceWar.RUN' },   // Trek '79 (1979); SpaceWar.RUN is the on-disk file
+      ppong:      { disk: 'allgames.dsk', run: 'ppong.run' },      // Polish Pong (1979)
+      mastermind: { disk: 'allgames.dsk', run: 'MasterMind.RUN' }, // MasterMind (????)
+      smalltalk:  { disk: 'xmsmall.dsk',  run: 'resume xmsmall.boot' }, // Smalltalk-76 (1976)
+      executive:  { disk: 'allgames.dsk', run: null }  // raw boot — the Alto Executive command prompt
+    };
+
+    window.onload = function () {
+      var base = window.ALTO_IMAGE_BASE || 'disks/';
+      var q = new URLSearchParams(location.search);
+      var sel = (q.get('game') && ALTO_GAMES[q.get('game')]) || {};
+      var disk = q.get('disk') || sel.disk || diskChooser.value;  // default pack = allgames.dsk
+      var run = q.get('run') || sel.run || null;                  // launch command (if any)
+
+      var cv = document.getElementById('altoDisplay');
+      var overlay = document.getElementById('altoLoading');
+      var phaseEl = document.getElementById('altoLoadingPhase');
+      function phase(t) { if (phaseEl) phaseEl.textContent = t; }
+
+      // Sample how much of the Alto screen is "lit" (dark pixels on the white CRT),
+      // to tell blank/booting from real content without knowing the program.
+      var samp = document.createElement('canvas');
+      samp.width = cv.width; samp.height = cv.height;
+      var sctx = samp.getContext('2d');
+      function darkPx() {
+        sctx.drawImage(cv, 0, 0);
+        var d = sctx.getImageData(0, 0, cv.width, cv.height).data, n = 0;
+        for (var i = 0; i < d.length; i += 4) if (d[i] < 128) n++;
+        return n;
+      }
+
+      phase('Booting');
+      system.loadPack(base + disk, function () {
+        startRunning();
+        phase('Spinning up disk pack');
+        var typed = !run, cmdAt = 0, stage = 'boot';
+        var poll = setInterval(function () {
+          var d = darkPx();
+          if (!typed) {                         // wait for the Executive, then launch
+            if (d > 400) { typed = true; cmdAt = Date.now(); stage = 'clear'; phase('Loading subsystems'); altoType(run + '\r'); }
+            return;
+          }
+          if (!run) { if (d > 400) done(); return; }   // plain Executive: ready at banner
+          // launched program: wait for it to clear the Executive (or a fallback), then draw
+          if (stage === 'clear') { if (d < 200 || Date.now() - cmdAt > 9000) stage = 'draw'; return; }
+          if (stage === 'draw' && d > 400) done();
+        }, 250);
+        var safety = setTimeout(done, 90000);          // never leave the overlay stuck
+        function done() { clearInterval(poll); clearTimeout(safety); overlay.classList.add('gx-hidden'); }
+      });
+    };
+  })();
+  </script>
+
+  <script>
+  /* Pointer-lock mouse capture. The Alto mouse is relative (quadrature) hardware:
+     the engine keeps its own cursor estimate and chases the browser's ABSOLUTE
+     pointer position, which drifts out of step with the Alto's own cursor (you see
+     the two misalign — worst in Smalltalk). Instead we capture the pointer and feed
+     RAW movement deltas, so the Alto cursor tracks the hand 1:1 with nothing absolute
+     to drift against. Click the screen to capture; Esc releases (browser default).
+     We take mouse handling off the engine's absolute-position handlers to do this. */
+  (function () {
+    var cv = document.getElementById('altoDisplay');
+    var NAT_W = 608, NAT_H = 808;
+
+    // Drop the engine's absolute-position handlers (wired in main.js).
+    try {
+      cv.removeEventListener('mousemove', mouseMove, false);
+      cv.removeEventListener('mousedown', mouse.mouseDown, false);
+      cv.removeEventListener('mouseup', mouse.mouseUp, false);
+    } catch (e) {}
+
+    /* Cardinal-only mouse integrator. The stock engine steps the cursor toward the
+       target DIAGONALLY when both axes differ; near-vertical hand motion always has
+       a little horizontal jitter, so it flip-flops between "down" and a diagonal code
+       and the vertical axis stutters. Instead, step whichever axis is further, one at
+       a time, so near-vertical motion emits clean up/down (and near-horizontal clean
+       left/right). (It can still jitter momentarily while the Alto is CPU-busy and
+       polling the mouse less often — unavoidable, settles when it's idle.) */
+    mouse.pollMouseBits = function () {
+      var m = mouse, bits = 0;
+      var dx = m.newX - m.currentX, dy = m.newY - m.currentY;
+      if (dx === 0 && dy === 0) { bits = 0; }
+      else if (Math.abs(dx) >= Math.abs(dy)) {
+        if (dx > 0) { bits = 6; m.currentX++; } else { bits = 3; m.currentX--; }   // right / left
+      } else {
+        if (dy > 0) { bits = 2; m.currentY++; } else { bits = 1; m.currentY--; }   // down / up
+      }
+      if (m.currentX > MOUSE_MAX_X) m.currentX = MOUSE_MAX_X; else if (m.currentX < 0) m.currentX = 0;
+      if (m.currentY > MOUSE_MAX_Y) m.currentY = MOUSE_MAX_Y; else if (m.currentY < 0) m.currentY = 0;
+      m.mouseBits = bits;
+      return bits;
+    };
+
+    function captured() { return document.pointerLockElement === cv; }
+    function clamp(v, max) { return v < 0 ? 0 : (v > max ? max : v); }
+
+    cv.addEventListener('mousedown', function (e) {
+      if (!captured()) {           // first click grabs the pointer; don't pass it on
+        cv.requestPointerLock();
+        e.preventDefault();
+        return;
+      }
+      mouse.mouseDown(e);          // captured: a real Alto button press (3 buttons)
+    }, false);
+
+    cv.addEventListener('mouseup', function (e) {
+      if (captured()) mouse.mouseUp(e);
+    }, false);
+
+    document.addEventListener('mousemove', function (e) {
+      if (!captured()) return;
+      // Scale desktop-pixel deltas to the Alto's own resolution so cursor speed
+      // matches the on-screen size however the window is sized.
+      var r = cv.getBoundingClientRect();
+      mouse.newX = clamp(mouse.newX + e.movementX * (NAT_W / r.width), MOUSE_MAX_X);
+      mouse.newY = clamp(mouse.newY + e.movementY * (NAT_H / r.height), MOUSE_MAX_Y);
+    }, false);
+  })();
+  </script>
+
+  <!-- Engine: ContrAltoJS (AGPL-3.0, Seth Morabito / Vanessa Freudenberg),
+       ported from Living Computers' ContrAlto. Corresponding source (AGPL s13):
+       https://github.com/Retro-Jack/ContrAltoJS . Disk images: Xerox PARC via the
+       Computer History Museum, non-commercial use only. See ATTRIBUTION.md. -->
+</body>
+</html>

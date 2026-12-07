@@ -11,7 +11,7 @@ Live at **[genx-dos.fun](https://genx-dos.fun/)**.
 
 **This repository carries the emulators, not the games we added.** The live site has everything; the repo and the release zip carry every emulator, along with whatever firmware or software its own maintainer shipped with it. The system firmware a few machines need before they will start is yours to provide: **[roms/firmware.txt](roms/firmware.txt)** lists it and where each file goes. The games are served only on the live site — they are not in this repository and are not listed here. Sourcing is up to you, and for legal reasons we won't answer questions about it.
 
-We bundle 20 emulator engines covering 35 sub-systems between them, from the Apple I to a hundred arcade cabinets.
+We bundle 21 emulator engines covering 36 sub-systems between them, from the Apple I to a hundred arcade cabinets.
 
 **Scope:** machines that changed history — the ones that made computing *personal*: the home computers that put it in the house, the consoles that did the same for play, the IBM PC, and the portables and outliers that pushed things on. The focus is that formative era; the 16-bit and 32-bit generations that followed (Genesis, SNES, Amiga, ST, …) changed history too but are a different museum. Within a machine the games are still picked for the era's feel — sprite-based, chiptune, low-res. See the [Roadmap](https://genx-dos.fun/docs/wiki/Roadmap.html) for what's shipped, planned, and ruled out.
 

@@ -2355,6 +2355,71 @@ var fs = [
                 ],
               },
 
+              {
+                name: 'ALTO',
+                directories: [
+                  {
+                    name: 'GAMES',
+                    directories: [],
+                    files: [
+                      {
+                        name: 'menu.bat',
+                        data: "@echo off\ncls\necho                 ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»\necho                 º             XEROX  ALTO  GAMES              º\necho                 ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho                 º                                             º\necho                 º   1.  Trek '79                       (1979) º\necho                 º   2.  Polish Pong                    (1979) º\necho                 º   3.  MasterMind                     (????) º\necho                 º                                             º\necho                 º  11.  Smalltalk-76  (Desktop GUI)           º\necho                 º  12.  Executive  (Command prompt)           º\necho                 º                                             º\necho                 º   0.  Back                                  º\necho                 º                                             º\necho                 ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho                 º        Type a number and press ENTER        º\necho                 ÈÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¼\necho.\n",
+                      },
+                      {
+                        name: '0.bat',
+                        data: '@echo off\ncd ..\ncd ..\nmenu\n',
+                      },
+                      {
+                        name: '1.bat',
+                        data: 'trek79\n',
+                      },
+                      {
+                        name: '2.bat',
+                        data: 'ppong\n',
+                      },
+                      {
+                        name: '3.bat',
+                        data: 'mmind\n',
+                      },
+                      {
+                        name: '11.bat',
+                        data: 'smalltlk\n',
+                      },
+                      {
+                        name: '12.bat',
+                        data: 'exec\n',
+                      },
+                      {
+                        name: 'trek79.exe',
+                        link: '../systems/alto/play.html?game=trek79',
+                      },
+                      {
+                        name: 'ppong.exe',
+                        link: '../systems/alto/play.html?game=ppong',
+                      },
+                      {
+                        name: 'mmind.exe',
+                        link: '../systems/alto/play.html?game=mastermind',
+                      },
+                      {
+                        name: 'smalltlk.exe',
+                        link: '../systems/alto/play.html?game=smalltalk',
+                      },
+                      {
+                        name: 'exec.exe',
+                        link: '../systems/alto/play.html?game=executive',
+                      },
+                    ],
+                  },
+                ],
+                files: [
+                  {
+                    name: 'menu.bat',
+                    data: '@echo off\ncd games\nmenu\necho.\n',
+                  },
+                ],
+              },
               // ATARI (placeholder — Atari home computers have no local emulator yet)
               {
                 name: 'ATARI',
@@ -3650,7 +3715,7 @@ var fs = [
             files: [
               {
                 name: 'menu.bat',
-                data: '@echo off\ncls\necho                 ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»\necho                 º             PERSONAL  COMPUTERS             º\necho                 ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho                 º                                             º\necho                 º   1.  Acorn                     (1981-1994) º\necho                 º   2.  Amstrad                   (1985-1990) º\necho                 º   3.  Apple                     (1976-1982) º\necho                 º   4.  Atari                     (1979-1985) º\necho                 º   5.  Commodore                 (1977-1994) º\necho                 º   6.  IBM / IBM Compatible      (1981-1987) º\necho                 º   7.  MSX                       (1983-1989) º\necho                 º   8.  Sinclair                  (1981-1992) º\necho                 º   9.  Tandy                     (1980-1991) º\necho                 º  10.  Texas Instruments         (1981-1984) º\necho                 º                                             º\necho                 º   0.  Back                                  º\necho                 º                                             º\necho                 ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho                 º        Type a number and press ENTER        º\necho                 ÈÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¼\necho.\n',
+                data: '@echo off\ncls\necho                 ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»\necho                 º             PERSONAL  COMPUTERS             º\necho                 ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho                 º                                             º\necho                 º   1.  Acorn                     (1981-1994) º\necho                 º   2.  Amstrad                   (1985-1990) º\necho                 º   3.  Apple                     (1976-1982) º\necho                 º   4.  Atari                     (1979-1985) º\necho                 º   5.  Commodore                 (1977-1994) º\necho                 º   6.  IBM / IBM Compatible      (1981-1987) º\necho                 º   7.  MSX                       (1983-1989) º\necho                 º   8.  Sinclair                  (1981-1992) º\necho                 º   9.  Tandy                     (1980-1991) º\necho                 º  10.  Texas Instruments         (1981-1984) º\necho                 º  11.  Xerox Alto                     (1973) º\necho                 º                                             º\necho                 º   0.  Back                                  º\necho                 º                                             º\necho                 ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho                 º        Type a number and press ENTER        º\necho                 ÈÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¼\necho.\n',
               },
               {
                 name: '1.bat',
@@ -3691,6 +3756,10 @@ var fs = [
               {
                 name: '10.bat',
                 data: 'cd ti99\ncd games\nmenu\n',
+              },
+              {
+                name: '11.bat',
+                data: 'cd alto\ncd games\nmenu\n',
               },
               {
                 name: '0.bat',

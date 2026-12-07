@@ -48,6 +48,11 @@ GenX-DOS-v*.zip
 /systems/apple2/woz/
 /systems/arcade/games/
 
+# Xerox Alto — ContrAltoJS Diablo-31 disk packs (Xerox PARC via the Computer
+# History Museum, non-commercial use only). Served live from the bundle, kept
+# out of the repo and the release zip. Provenance in systems/alto/disks/disks.txt.
+/systems/alto/disks/*.dsk
+
 # IBM PC — the shelf is ours to serve, not ours to redistribute.
 # The per-game dosbox.conf is authored configuration and stays.
 /systems/dos/games/*/*
