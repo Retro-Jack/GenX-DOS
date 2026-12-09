@@ -22,13 +22,13 @@
   <link rel="stylesheet" href="../_shared/styles/genx-controls-link.css">
   <link rel="stylesheet" href="../_shared/styles/genx-savestate.css">
   <style>
-    /* CRT bezel — shared vintage TV (TV-Vintage.png, 1362x914, screen hole at
+    /* CRT bezel — shared vintage TV (TV-Vintage.webp, 1362x914, screen hole at
        6.975%/10.503%/67.621%×77.352%, the hole's OUTER bound so the
        feathered edge falls under the picture rather than over .screen-bg) on the 70s wallpaper, same player-in-hole
        recipe as the MSX/CoCo/Spectrum. js99er sizes #canvas via CSS, so we pin
        it into the hole and force it to fill; no barrel/fisheye (the TI picture
        reads better flat). Black .screen-bg behind hides the cutout edge. */
-    html, body { background: #000 url('../_shared/textures/70s-bg.png') repeat; background-size: 220px; font-family: monospace; color: #ddd; }
+    html, body { background: #000 url('../_shared/textures/70s-bg.webp') repeat; background-size: 220px; font-family: monospace; color: #ddd; }
     .bezel-wrap { position: relative; width: min(100vw, calc((100dvh - 120px) * 1362 / 914)); aspect-ratio: 1362 / 914; }
     .screen-bg { position: absolute; left: 6.6%; top: 10.6%; width: 68.4%; height: 77.0%; background: #000; z-index: 1; }
     #screen { position: absolute; left: 6.975%; top: 10.503%; width: 67.621%; height: 77.352%; overflow: hidden; z-index: 2; }
@@ -83,7 +83,7 @@
   <div class="bezel-wrap">
     <div class="screen-bg"></div>
     <div id="screen"><canvas id="canvas" width="304" height="240"></canvas></div>
-    <img class="bezel-img" src="../_shared/bezels/TV-Vintage.png" alt="">
+    <img class="bezel-img" src="../_shared/bezels/TV-Vintage.webp" alt="">
   </div>
   <div id="loading">Loading…</div>
   <script>

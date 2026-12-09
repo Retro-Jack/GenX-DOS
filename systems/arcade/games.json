@@ -223,7 +223,7 @@
     "title": "Omega Race (1981 Midway)",
     "rom": "games/omegrace.zip",
     "orientation": "horizontal",
-    "backdrop": "backdrops/omegrace.jpg"
+    "backdrop": "backdrops/omegrace.webp"
   },
   "shollow": {
     "title": "Satan's Hollow (1981 Midway)",
@@ -404,7 +404,7 @@
     "title": "Space Invaders (1978 Taito)",
     "rom": "games/sitv.zip",
     "orientation": "vertical",
-    "backdrop": "backdrops/sitv.jpg"
+    "backdrop": "backdrops/sitv.webp"
   },
   "qix": {
     "title": "Qix (1981 Taito)",

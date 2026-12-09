@@ -130,14 +130,14 @@ Five bundles, three cores, one EmulatorJS copy. Total VICE-family storage is ~10
 
 ## CRT bezel — one monitor for the whole family (13/06/2026)
 
-All five machines share a single `Commodore.png` bezel — the **1084S** monitor (1223×1104), keyed to a transparent screen hole. Because they're all one shared `play.html` shape, one bezel + one set of hole coordinates does the lot. Same EmulatorJS player-in-hole recipe as [[Emulator-Stella]]: drop the EJS player div (`#game`) into the hole and let EJS draw into it.
+All five machines share a single `Commodore.webp` bezel — the **1084S** monitor (1223×1104), keyed to a transparent screen hole. Because they're all one shared `play.html` shape, one bezel + one set of hole coordinates does the lot. Same EmulatorJS player-in-hole recipe as [[Emulator-Stella]]: drop the EJS player div (`#game`) into the hole and let EJS draw into it.
 
 ```
-.bezel-wrap  (1223×1104, aspect of Commodore.png)
+.bezel-wrap  (1223×1104, aspect of Commodore.webp)
   .screen-bg (black backdrop, slightly LARGER than the hole — stops the
               wallpaper bleeding through the cutout's soft edge)
   #game      (the EJS player at the measured hole: 12.3% / 12.5% / 76.0% × 63.9%)
-  .bezel-img (Commodore.png on top, transparent screen hole)
+  .bezel-img (Commodore.webp on top, transparent screen hole)
 ```
 
 The hole is ~4:3, so the canvas fill is gentle:

@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../_shared/styles/genx-controls-link.css">
   <link rel="stylesheet" href="../_shared/styles/genx-savestate.css">
   <style>
-    /* CRT bezel — Commodore 1084S monitor (Commodore.png, 1223x1104, screen
+    /* CRT bezel — Commodore 1084S monitor (Commodore.webp, 1223x1104, screen
        keyed to a transparent hole; the set floats on the 70s wallpaper).
        Shared by the whole VICE family (c64/c16/plus4/vic20/max) — same
        monitor, same hole. EJS owns the canvas, so #game sits in the screen
@@ -23,12 +23,12 @@
          1. .screen-bg — black backdrop, slightly larger than the hole (covers
             the cutout's anti-aliased edge so wallpaper can't bleed through).
          2. #game      — the EJS player at the measured hole.
-         3. .bezel-img — Commodore.png on top; canvas shows through the hole.
+         3. .bezel-img — Commodore.webp on top; canvas shows through the hole.
        Screen hole (measured): left 12.3% top 12.5% width 76.0% height 63.9%.
        The wallpaper override must follow genx-frame.css (which sets body
        black); the VICE numlock/softkey banners are position:fixed, so the
        flex-centred bezel is unaffected. */
-    html, body { background: #000 url('../_shared/textures/70s-bg.png') repeat; background-size: 220px; }
+    html, body { background: #000 url('../_shared/textures/70s-bg.webp') repeat; background-size: 220px; }
     .bezel-wrap {
       position: relative;
       width: min(100vw, calc((100dvh - 120px) * 1223 / 1104));
@@ -78,7 +78,7 @@
   <div class="bezel-wrap">
     <div class="screen-bg"></div>
     <div id="game"><div class="loading">Booting Commodore 16…</div></div>
-    <img class="bezel-img" src="../_shared/bezels/Commodore.png" alt="">
+    <img class="bezel-img" src="../_shared/bezels/Commodore.webp" alt="">
   </div>
   <script>
     // C16 — VICE xplus4 core in C16 mode: vice_plus4_model='c16pal' gives

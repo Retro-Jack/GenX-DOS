@@ -54,7 +54,7 @@ genx-dos/
 │   ├── wiki-src/            wiki markdown source + build.py generator
 │   ├── badges/             local README badge copies (no runtime network)
 │   ├── games/              per-game instruction pages — <platform>/<key>.html
-│   └── images/             landing/README screenshots + social card (genx-social.png)
+│   └── images/             landing/README screenshots + social card (genx-social.webp)
 │
 ├── styles/                   the front-facing design system
 │   ├── genx.css             the @font-face set, the :root colour tokens
@@ -82,7 +82,7 @@ genx-dos/
 │   │   ├── commands.js       echo, cls, setcol, help
 │   │   └── init.js           entry point + AMIBIOS POST animation
 │   └── img/
-│       └── ami-logo.png      AMIBIOS POST logo   (f12.* sheets now live in systems/_shared/styles/VGA_font/)
+│       └── ami-logo.webp      AMIBIOS POST logo   (f12.* sheets now live in systems/_shared/styles/VGA_font/)
 │
 └── systems/
     ├── _shared/             shared JS + CSS + assets for every gamedoc + controls.html (499 pages) + play.html
@@ -187,7 +187,7 @@ Each `play.html`-based emulator has a `games.json` mapping `<key>` → `{title, 
 |------|---------|
 | `index.html` (repo root) | the home page — intro, CP437 spec sheet, screenshots and links, with the way into `prompt/`; touch devices get a keyboard-required graphic instead |
 | `prompt/index.html` | Loads the JS modules in order, hosts the terminal `<div>` |
-| `prompt/img/ami-logo.png` | AMIBIOS POST splash logo |
+| `prompt/img/ami-logo.webp` | AMIBIOS POST splash logo |
 | `systems/_shared/styles/VGA_font/f12.7.png` | 192×192 px, 16×16 grid of 12×12 px CP437 glyphs (light grey) |
 | `systems/_shared/styles/VGA_font/f12.<N>.png` | Pre-tinted variant for CGA palette index N |
 | `systems/_shared/styles/VGA_font/make_fonts.py` | One-shot PIL script that tints `f12.7.png` into the other variants (run it from beside the sheets) |

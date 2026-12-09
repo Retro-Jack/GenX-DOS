@@ -355,7 +355,7 @@ echo
 # The card's text rows are the prompt's CP437 sheet scaled up, so the tool can
 # draw them exactly and compare. Its stats line measures docs/games/ the same
 # way GAMES and SUBSYS are measured above.
-echo "Social card (docs/images/genx-social.png):"
+echo "Social card (docs/images/genx-social.webp):"
 if ! command -v python3 >/dev/null || ! python3 -c 'import PIL' 2>/dev/null; then
   bad "social card" "python3 with Pillow is needed to check it"
 else

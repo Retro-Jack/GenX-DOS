@@ -3,8 +3,8 @@
 A browser DOS prompt that boots emulators from numbered menus. Drop into a fake AMIBIOS POST, get a `C:\>` cursor, type a number, play a game. Everything runs client-side — no backend, no external network calls at runtime. Try it [here](https://genx-dos.fun/).
 
 <p align="center">
-  <img src="docs/images/screenshot-menu.jpg" width="49%" alt="GenX-DOS launcher menu in a CRT bezel, running in a browser">
-  <img src="docs/images/screenshot.jpg" width="49%" alt="GenX-DOS running California Games (Atari Lynx) in a browser, framed in a handheld bezel">
+  <img src="docs/images/screenshot-menu.webp" width="49%" alt="GenX-DOS launcher menu in a CRT bezel, running in a browser">
+  <img src="docs/images/screenshot.webp" width="49%" alt="GenX-DOS running California Games (Atari Lynx) in a browser, framed in a handheld bezel">
 </p>
 
 Live at **[genx-dos.fun](https://genx-dos.fun/)**.
@@ -65,7 +65,7 @@ tools/                    developer tooling — not part of the shipping site
   arcade-labels.py            label corrections, and arcade-gamedoc-overrides.json the pages
                               whose controls were set by hand, each with its reason
   gamefaqs-lookup.js      console helper that pulls scoring tables out of GameFAQs guides
-  social-card.py          draws docs/images/genx-social.png's menu rows and stats line in
+  social-card.py          draws docs/images/genx-social.webp's menu rows and stats line in
                           the prompt's own CP437 font, with the counts measured from the tree
   beautify-glue.sh        re-formats our own emulator glue after a rebuild; leaves the
                           vendored engine files exactly as upstream shipped them

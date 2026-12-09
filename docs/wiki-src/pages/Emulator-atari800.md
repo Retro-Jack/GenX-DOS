@@ -146,7 +146,7 @@ The reproducible build script lives in the [Retro-Jack/atari800](https://github.
 
 ## CRT bezel (11/06/2026)
 
-The Atari 400/800 page wraps the canvas in the `80s.png` wood-cabinet TV bezel (a floating set on the 70s wallpaper, screen keyed to a transparent hole). The interesting part was making the picture fill the screen cutout corner-to-corner.
+The Atari 400/800 page wraps the canvas in the `80s.webp` wood-cabinet TV bezel (a floating set on the 70s wallpaper, screen keyed to a transparent hole). The interesting part was making the picture fill the screen cutout corner-to-corner.
 
 The obvious approach — scale the canvas past 100% with CSS and clip the overscan — fought atari800's video pipeline. atari800 sizes its framebuffer from the canvas's *pixel* dimensions and renders with near-integer scaling, so the visible-picture size jumps in coarse, viewport-dependent steps as you nudge the CSS percentage. A value tuned to fill one window doesn't hold on another.
 

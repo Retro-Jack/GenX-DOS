@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the text rows of docs/images/genx-social.png in the site's own font.
+"""Draw the text rows of docs/images/genx-social.webp in the site's own font.
 
 The card's menu rows and stats line are the prompt's CP437 sprite sheet
 (systems/_shared/styles/VGA_font/f12.<colour>.png): each 12x12 glyph is
@@ -20,7 +20,7 @@ import sys
 from PIL import Image, ImageChops
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CARD = os.path.join(ROOT, "docs/images/genx-social.png")
+CARD = os.path.join(ROOT, "docs/images/genx-social.webp")
 FONT = os.path.join(ROOT, "systems/_shared/styles/VGA_font/f12.%d.png")
 
 MENU_BG = (8, 8, 8)
@@ -121,7 +121,7 @@ def main():
                 card.paste(bg, (x, y, max(end, x + row.width), y + 36))
             card.paste(row, (x, y))
     if changed and not check:
-        card.save(CARD, optimize=True)
+        card.save(CARD, "WEBP", lossless=True)
     if not changed:
         print("every row matches")
     return 1 if (check and changed) else 0

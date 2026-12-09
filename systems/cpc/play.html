@@ -15,19 +15,19 @@
   <link rel="stylesheet" href="../_shared/styles/genx-controls-link.css">
   <link rel="stylesheet" href="../_shared/styles/genx-savestate.css">
   <style>
-    /* CRT bezel — Amstrad CPC464 + CTM640 monitor (Amstrad.png, 1502x992,
+    /* CRT bezel — Amstrad CPC464 + CTM640 monitor (Amstrad.webp, 1502x992,
        aspect 1.514). Three layers, back to front:
          1. .screen-bg — black backdrop behind the screen hole, a touch
             larger than the cutout so the wallpaper can't bleed through the
             PNG's anti-aliased hole edge.
          2. #canvas    — the tiny8bit CPC framebuffer, sized to the cutout.
-         3. .bezel-img — Amstrad.png on top; its transparent hole reveals
+         3. .bezel-img — Amstrad.webp on top; its transparent hole reveals
             the canvas. Hole detected at left 27.03% top 12.90% w 42.01%
             h 47.38% (aspect 1.34 ≈ the CPC's 4:3); canvas inset ~1.5% per
             side so its edges tuck under the bezel lip.
        Bezel fills the full viewport height (100dvh). Wallpaper override must
        follow genx-frame.css (which sets body black). */
-    html, body { background: #000 url('../_shared/textures/70s-bg.png') repeat; background-size: 220px; }
+    html, body { background: #000 url('../_shared/textures/70s-bg.webp') repeat; background-size: 220px; }
     .bezel-wrap {
       position: relative;
       width: min(100vw, calc(100dvh * 1502 / 992 * 1.05));
@@ -81,7 +81,7 @@
     <div class="screen-bg"></div>
     <canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
     <div id="loading">Booting Amstrad CPC…</div>
-    <img class="bezel-img" src="../_shared/bezels/Amstrad.png" alt="">
+    <img class="bezel-img" src="../_shared/bezels/Amstrad.webp" alt="">
   </div>
 
   <script>

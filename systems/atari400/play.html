@@ -15,26 +15,26 @@
   <link rel="stylesheet" href="../_shared/styles/genx-controls-link.css">
   <link rel="stylesheet" href="../_shared/styles/genx-savestate.css">
   <style>
-    /* CRT bezel — early-'80s wood-cabinet CRT television (80s.png, 1680x1125).
+    /* CRT bezel — early-'80s wood-cabinet CRT television (80s.webp, 1680x1125).
        The set floats on the wallpaper: the PNG has a transparent background
        around the cabinet AND a transparent screen hole. Layers, back to front:
          1. .screen — clip box at the screen cutout (overflow:hidden, black
             backdrop). The canvas lives INSIDE it, scaled up past 100% to crop
             the Atari overscan border; the clip keeps that overflow from
             bleeding onto the wallpaper through the transparent cabinet margins.
-         2. .bezel-img — 80s.png on top; the canvas shows through the hole and
+         2. .bezel-img — 80s.webp on top; the canvas shows through the hole and
             the rounded-corner frame trims the screen's sharp corners.
        Screen hole (measured): left 15.4% top 21.3% width 46.4% height 52.8%.
        Height capped at 100dvh-120px so wallpaper shows around the set.
        Wallpaper override must follow genx-frame.css (which sets body black). */
-    html, body { background: #000 url('../_shared/textures/70s-bg.png') repeat; background-size: 220px; color: #fff; font-family: monospace; }
+    html, body { background: #000 url('../_shared/textures/70s-bg.webp') repeat; background-size: 220px; color: #fff; font-family: monospace; }
     .bezel-wrap {
       position: relative;
       width: min(100vw, calc((100dvh - 120px) * 1.25 * 1680 / 1125));
       aspect-ratio: 1680 / 1125;
     }
     .screen-bg {
-      /* The cutout in 80s.png has a soft, anti-aliased edge. With nothing
+      /* The cutout in 80s.webp has a soft, anti-aliased edge. With nothing
          behind it the wallpaper shows through that fringe as a hairline gap
          around the picture. This black layer sits ~1% proud of the hole on
          every side and swallows it — the same trick the 7800 uses with this
@@ -90,7 +90,7 @@
     <div class="screen">
       <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
     </div>
-    <img class="bezel-img" src="../_shared/bezels/80s.png" alt="">
+    <img class="bezel-img" src="../_shared/bezels/80s.webp" alt="">
   </div>
   <script>
     (async function () {

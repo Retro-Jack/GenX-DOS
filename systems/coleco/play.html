@@ -15,12 +15,12 @@
   <link rel="stylesheet" href="../_shared/styles/genx-controls-link.css">
   <link rel="stylesheet" href="../_shared/styles/genx-savestate.css">
   <style>
-    /* CRT bezel — wood-cabinet console TV (70s.png, 1240x855), shared with the
+    /* CRT bezel — wood-cabinet console TV (70s.webp, 1240x855), shared with the
        Atari 2600 (stella), Intellivision and Odyssey². EJS sizes its canvas to
        #game, so #game sits in the screen hole (27.6%/13.1%/45.4%×51.6%) and EJS
        draws into it; .screen-bg (black, ~2% larger) hides the cutout's AA edge;
-       70s.png on top. */
-    html, body { background: #000 url('../_shared/textures/70s-bg.png') repeat; background-size: 220px; }
+       70s.webp on top. */
+    html, body { background: #000 url('../_shared/textures/70s-bg.webp') repeat; background-size: 220px; }
     .bezel-wrap { position: relative; width: min(100vw, calc((100dvh - 120px) * 1240 / 855)); aspect-ratio: 1240 / 855; }
     .screen-bg { position: absolute; left: 25.6%; top: 11.1%; width: 49.4%; height: 55.6%; background: #000; z-index: 1; }
     #game { position: absolute; left: 27.6%; top: 13.1%; width: 45.4%; height: 51.6%; overflow: hidden; z-index: 2; }
@@ -46,7 +46,7 @@
   <div class="bezel-wrap">
     <div class="screen-bg"></div>
     <div id="game"><div class="loading">Booting ColecoVision…</div></div>
-    <img class="bezel-img" src="../_shared/bezels/70s.png" alt="">
+    <img class="bezel-img" src="../_shared/bezels/70s.webp" alt="">
   </div>
   <script>
     // ColecoVision — gearcoleco core. BIOS bundle-local. Numpad-as-keypad

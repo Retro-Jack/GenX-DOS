@@ -8,7 +8,7 @@ The Atari 7800 runs on **EmulatorJS + ProSystem** (the `prosystem` libretro core
 
 - **It drives its own `requestAnimationFrame` loop and sizes its own canvas.** Pinned into a bezel's screen hole it stalled on the 7800 BIOS splash — the cart loaded (the headless console confirmed the cartridge header) but the render loop never advanced. Constrained to the hole, the picture wouldn't come up. Every other bundle lets *us* size the canvas, which is what makes the bezel possible.
 
-EmulatorJS solves it the same way it did for the 2600: we control the canvas (bezel-ready), and the console switches map to plain keys. The `80s.png` wood-cabinet TV bezel — shared with the Atari 800XL — went on at the same time.
+EmulatorJS solves it the same way it did for the 2600: we control the canvas (bezel-ready), and the console switches map to plain keys. The `80s.webp` wood-cabinet TV bezel — shared with the Atari 800XL — went on at the same time.
 
 ## The launch flow
 

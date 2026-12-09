@@ -14,14 +14,14 @@
   <link rel="stylesheet" href="../_shared/styles/genx-noscript.css">
   <link rel="stylesheet" href="../_shared/styles/genx-controls-link.css">
   <style>
-    /* CRT bezel — wood-cabinet console TV (70s.png, 1240x855), shared with the
+    /* CRT bezel — wood-cabinet console TV (70s.webp, 1240x855), shared with the
        Atari 2600 and ColecoVision. jzintv draws into #canvas which fills #stage,
        so #stage is pinned into the screen hole (27.6%/13.1%/45.4%×51.6%) and the
        canvas stretches to fill it; .screen-bg (black, ~2% larger) hides the
-       cutout's AA edge; 70s.png on top.
+       cutout's AA edge; 70s.webp on top.
        (Intellivision STIC framebuffer is 159x96 visible / ~5:3 raw; the console
        drove a 4:3 set with non-square pixels, so filling the ~4:3 hole is right.) */
-    html, body { background: #000 url('../_shared/textures/70s-bg.png') repeat; background-size: 220px; }
+    html, body { background: #000 url('../_shared/textures/70s-bg.webp') repeat; background-size: 220px; }
     .bezel-wrap { position: relative; width: min(100vw, calc((100dvh - 120px) * 1240 / 855)); aspect-ratio: 1240 / 855; }
     .screen-bg { position: absolute; left: 25.6%; top: 11.1%; width: 49.4%; height: 55.6%; background: #000; z-index: 1; }
     #stage { position: absolute; left: 27.6%; top: calc(13.1% - 1px); width: 45.4%; height: calc(51.6% + 2px); overflow: hidden; z-index: 2; }
@@ -47,7 +47,7 @@
       <canvas id="canvas" tabindex="0"></canvas>
       <div id="loading" class="loading">Booting Intellivision…</div>
     </div>
-    <img class="bezel-img" src="../_shared/bezels/70s.png" alt="">
+    <img class="bezel-img" src="../_shared/bezels/70s.webp" alt="">
   </div>
   
   <script>

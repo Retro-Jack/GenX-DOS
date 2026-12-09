@@ -34,15 +34,15 @@
      still queries these elements at boot, so they stay in the DOM. */
   #header, #exit-fullscreen, .inset, .modal { display: none !important; }
 
-  /* CRT bezel — front-on Apple Monitor /// (Apple-Monitor-III.png, 1583x1033, screen
+  /* CRT bezel — front-on Apple Monitor /// (Apple-Monitor-III.webp, 1583x1033, screen
      keyed to a transparent hole at left 13.3% top 16.7% width 55.3%
      height 66.7%). Shared with the Apple ][+ (apple1) bundle — same
      monitor, same hole. Layers (back to front): .screen-bg (black, ~2%
      larger than the hole, hides the cutout's soft edge) → #display (the
-     screen, in the hole) → Apple-Monitor-III.png on top. The set floats on the 70s
+     screen, in the hole) → Apple-Monitor-III.webp on top. The set floats on the 70s
      wallpaper. The 592x416 NTSC canvas fills the hole (visible 280x192
      image displays ~4:3; the hole is ~1.27:1 so it's a hair tall). */
-  html, body { background: #000 url('../_shared/textures/70s-bg.png') repeat; background-size: 220px; }
+  html, body { background: #000 url('../_shared/textures/70s-bg.webp') repeat; background-size: 220px; }
   body.apple2 { display: flex; align-items: center; justify-content: center; }
   .outer {
     position: relative;
@@ -85,7 +85,7 @@
     </div>
     <div id="header">
       <a href="https://github.com/whscullin/apple2js#readme" target="_blank">
-        <img src="img/badge.png" id="badge" alt="apple2js" />
+        <img src="img/badge.webp" id="badge" alt="apple2js" />
       </a>
       <div id="subtitle">An Apple ][ Emulator in JavaScript</div>
     </div>
@@ -95,7 +95,7 @@
         <canvas id="screen" width="592" height="416" tabindex="-1"></canvas>
       </div>
     </div>
-    <img class="bezel-img" src="../_shared/bezels/Apple-Monitor-III.png" alt="">
+    <img class="bezel-img" src="../_shared/bezels/Apple-Monitor-III.webp" alt="">
     <div class="inset">
       <div class="disk"
            ondragover="Apple2.handleDragOver(1, event)"

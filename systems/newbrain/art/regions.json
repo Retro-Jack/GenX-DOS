@@ -4,7 +4,7 @@
     "h": 1080
   },
   "cub": {
-    "src": "../_shared/bezels/Microvitec-CUB.png",
+    "src": "../_shared/bezels/Microvitec-CUB.webp",
     "w": 835,
     "h": 719,
     "place": {
@@ -27,7 +27,7 @@
     }
   },
   "machine": {
-    "src": "../_shared/bezels/NewBrain.png",
+    "src": "../_shared/bezels/NewBrain.webp",
     "w": 1060,
     "h": 634,
     "place": {

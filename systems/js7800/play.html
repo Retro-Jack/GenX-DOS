@@ -15,13 +15,13 @@
   <link rel="stylesheet" href="../_shared/styles/genx-controls-link.css">
   <link rel="stylesheet" href="../_shared/styles/genx-savestate.css">
   <style>
-    /* CRT bezel — early-'80s wood-cabinet CRT television (80s.png, 1680x1125),
+    /* CRT bezel — early-'80s wood-cabinet CRT television (80s.webp, 1680x1125),
        shared with the Atari 800XL. EmulatorJS (prosystem core) sizes its canvas
        to #game, so #game sits in the screen hole; .screen-bg (black, ~1% larger)
-       hides the cutout's AA edge; 80s.png on top. Screen hole (measured on
-       80s.png): left 15.4% top 21.3% width 46.4% height 52.8%. genx-frame.css is
+       hides the cutout's AA edge; 80s.webp on top. Screen hole (measured on
+       80s.webp): left 15.4% top 21.3% width 46.4% height 52.8%. genx-frame.css is
        linked BEFORE this <style>, so the wallpaper override wins without !important. */
-    html, body { background: #000 url('../_shared/textures/70s-bg.png') repeat; background-size: 220px; color: #fff; font-family: monospace; }
+    html, body { background: #000 url('../_shared/textures/70s-bg.webp') repeat; background-size: 220px; color: #fff; font-family: monospace; }
     .bezel-wrap { position: relative; width: min(100vw, calc((100dvh - 120px) * 1.25 * 1680 / 1125)); aspect-ratio: 1680 / 1125; }
     .screen-bg { position: absolute; left: 14.4%; top: 20.3%; width: 48.4%; height: 54.8%; background: #000; z-index: 1; }
     #game { position: absolute; left: 15.238%; top: 21.156%; width: 46.667%; height: 53.067%; overflow: hidden; z-index: 2; }
@@ -45,7 +45,7 @@
   <div class="bezel-wrap">
     <div class="screen-bg"></div>
     <div id="game"><div class="loading">Booting Atari 7800…</div></div>
-    <img class="bezel-img" src="../_shared/bezels/80s.png" alt="">
+    <img class="bezel-img" src="../_shared/bezels/80s.webp" alt="">
   </div>
 
   <script src="../_shared-ejs/genx-ejs-lang.js"></script>

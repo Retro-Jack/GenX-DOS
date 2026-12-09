@@ -33,7 +33,7 @@ Arriving from the launcher must not move the monitor, so the bundle copies the p
 .screen     { left: 15.1%; top: 17.3%; width: 60.1%; height: 61.3%; }
 ```
 
-Four things have to match or the seam shows: the same `IBM-5153.png` by the same path so it comes from cache; the same wrap expression (the Electron page reserves a 120px footer strip, the CPC multiplies by 1.05 — either would resize the monitor mid-transition); the prompt's *tuned* hole coordinates rather than the raw cutout at 13.5/15.7/63.25/64.5; and the same wallpaper painted before first paint. The aperture is 1.369:1 and CGA is 1.6:1, so the canvas is stretched to fill in both axes, exactly as the prompt stretches its 80x25 character grid.
+Four things have to match or the seam shows: the same `IBM-5153.webp` by the same path so it comes from cache; the same wrap expression (the Electron page reserves a 120px footer strip, the CPC multiplies by 1.05 — either would resize the monitor mid-transition); the prompt's *tuned* hole coordinates rather than the raw cutout at 13.5/15.7/63.25/64.5; and the same wallpaper painted before first paint. The aperture is 1.369:1 and CGA is 1.6:1, so the canvas is stretched to fill in both axes, exactly as the prompt stretches its 80x25 character grid.
 
 ## The start-up banner, and how it is hidden
 

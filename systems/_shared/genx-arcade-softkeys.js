@@ -95,7 +95,7 @@
       #genx-arcade-coin {
         height: 100%; aspect-ratio: 1; padding: 0; border-radius: 4px;
         border: 1px solid var(--gx-btn-line, rgba(255,176,0,0.35));
-        background: url('coin.png') center/cover no-repeat;
+        background: url('coin.webp') center/cover no-repeat;
         cursor: pointer; display: block;
         transition: border-color 0.15s ease, transform 0.08s ease;
       }
@@ -110,8 +110,8 @@
         filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6));
         transition: transform 0.08s ease, filter 0.15s ease;
       }
-      #genx-arcade-1p { background-image: url('start1p.png'); }
-      #genx-arcade-2p { background-image: url('start2p.png'); }
+      #genx-arcade-1p { background-image: url('start1p.webp'); }
+      #genx-arcade-2p { background-image: url('start2p.webp'); }
       .gx-arcade-start:hover { filter: drop-shadow(0 0 4px var(--gx-btn-hot, #ff8800)); }
       #genx-arcade-coin:active, .gx-arcade-start:active { transform: translateY(1px); }
       #genx-arcade-coin:focus-visible, .gx-arcade-start:focus-visible {

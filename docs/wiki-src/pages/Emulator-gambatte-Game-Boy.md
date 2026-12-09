@@ -7,11 +7,11 @@ The Game Boy line runs on **EmulatorJS + gambatte** (the accuracy-focused GB/GBC
 Every other bundle frames its display as a **CRT on the 70s wallpaper**. The handhelds flip that: the device is held up in the **foreground over a full-bleed photo**. The Game Boy Color sits bottom-anchored over a **classroom photo** — the look of sneaking a handheld under the desk in class.
 
 ```
-body { background: classroom.jpg cover; align-items: flex-end; }   /* held up from your lap */
-  .bezel-wrap                  (aspect of GBC.png, height-capped)
+body { background: classroom.webp cover; align-items: flex-end; }   /* held up from your lap */
+  .bezel-wrap                  (aspect of GBC.webp, height-capped)
     .screen-bg  (black backdrop, slightly larger than the hole)
     #game       (EJS player at the screen hole)
-    .bezel-img  (GBC.png — grape GBC, screen keyed to a transparent hole)
+    .bezel-img  (GBC.webp — grape GBC, screen keyed to a transparent hole)
 ```
 
 `#game canvas { height: 100% !important; transform: scale(0.95); }` seats the picture inside the screen. The device PNG is maintainer-keyed (re-cropped so the device bottom = image bottom, for the bottom-anchor). This is the template for the upcoming Lynx + Game Gear.

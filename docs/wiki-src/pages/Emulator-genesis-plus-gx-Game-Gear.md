@@ -8,7 +8,7 @@ Sega's colour, backlit answer to the Game Boy. It's the third and final platform
 
 ## Same bezel style — held up in class
 
-The Game Gear reuses the handheld bezel style: the device held up in the **foreground over the classroom photo**, bottom-anchored and sized to 75%. `GameGear.png` (1523×818, wide landscape, screen keyed transparent), EJS in the screen hole. See [[Emulator-gambatte-Game-Boy]] for the full layer recipe — only the device image and hole coordinates differ.
+The Game Gear reuses the handheld bezel style: the device held up in the **foreground over the classroom photo**, bottom-anchored and sized to 75%. `GameGear.webp` (1523×818, wide landscape, screen keyed transparent), EJS in the screen hole. See [[Emulator-gambatte-Game-Boy]] for the full layer recipe — only the device image and hole coordinates differ.
 
 ## The core: system `segaGG`
 
@@ -66,7 +66,7 @@ The gotcha: EJS's `segaMS` **system alias** resolves to `smsplus`, a core we don
 
 ### CRT bezel — it's a console, not a handheld
 
-Unlike the Game Gear's held-up-device bezel, the Master System wears the shared **`80s.png` wood-cabinet CRT television** (on the `70s-bg.png` wallpaper, screen keyed transparent) — the same TV bezel the Atari 400/800 bundles use. It sits under the **CONSOLE** parent menu.
+Unlike the Game Gear's held-up-device bezel, the Master System wears the shared **`80s.webp` wood-cabinet CRT television** (on the `70s-bg.webp` wallpaper, screen keyed transparent) — the same TV bezel the Atari 400/800 bundles use. It sits under the **CONSOLE** parent menu.
 
 ### Library
 

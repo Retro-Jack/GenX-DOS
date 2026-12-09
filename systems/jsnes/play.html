@@ -15,14 +15,14 @@
   <link rel="stylesheet" href="../_shared/styles/genx-controls-link.css">
   <link rel="stylesheet" href="../_shared/styles/genx-savestate.css">
   <style>
-    /* CRT bezel — Sony Trinitron XBR with the NES on the shelf (TV-Sony-Cabinet.png,
+    /* CRT bezel — Sony Trinitron XBR with the NES on the shelf (TV-Sony-Cabinet.webp,
        2888x2611, maintainer-keyed, the set floating on the wallpaper with a
        transparent screen hole at 17.71%/21.48%/60.83%×51.73%). EmulatorJS sizes
        its canvas to #game, so #game sits in the screen hole; .screen-bg (black,
-       ~2% larger) hides the cutout's AA edge; TV-Sony-Cabinet.png on top. The bottom shelf
+       ~2% larger) hides the cutout's AA edge; TV-Sony-Cabinet.webp on top. The bottom shelf
        cubbies are also keyed through (wallpaper shows behind — natural). NES
        native 256x240 (8:7 PAR), shown 4:3. */
-    html, body { background: #000 url('../_shared/textures/70s-bg.png') repeat; background-size: 220px; }
+    html, body { background: #000 url('../_shared/textures/70s-bg.webp') repeat; background-size: 220px; }
     body { align-items: flex-end; }
     .bezel-wrap { position: relative; width: min(100vw, calc(100dvh * 2888 / 2611)); aspect-ratio: 2888 / 2611; transform: translateY(1px); }
     .screen-bg { position: absolute; left: 16.71%; top: 20.48%; width: 62.83%; height: 53.73%; background: #000; z-index: 1; }
@@ -46,7 +46,7 @@
   <div class="bezel-wrap">
     <div class="screen-bg"></div>
     <div id="game"><div class="loading">Booting NES…</div></div>
-    <img class="bezel-img" src="../_shared/bezels/TV-Sony-Cabinet.png" alt="">
+    <img class="bezel-img" src="../_shared/bezels/TV-Sony-Cabinet.webp" alt="">
   </div>
   
   <script src="../_shared-ejs/genx-ejs-lang.js"></script>

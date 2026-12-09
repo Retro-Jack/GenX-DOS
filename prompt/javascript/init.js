@@ -98,7 +98,7 @@ function animateMemTest(digits, target, onComplete) {
 
 function renderAmiBiosPost(p, onComplete) {
   var logo = document.createElement('img');
-  logo.src = 'img/ami-logo.png';
+  logo.src = 'img/ami-logo.webp';
   logo.alt = 'American Megatrends';
   logo.style.display = 'block';
   logo.style.margin = '0 0 12px 0';

@@ -17,7 +17,7 @@
        here from the prompt must not move the monitor. The wrap expression and
        the four hole numbers are the prompt's own — note 100vh, not
        100dvh - 120px, because the prompt reserves no footer strip. */
-    html, body { background: #8c561c url('../_shared/textures/ibm-bg.jpg') repeat; background-size: 584px; }
+    html, body { background: #8c561c url('../_shared/textures/ibm-bg.webp') repeat; background-size: 584px; }
     .bezel-wrap {
       position: relative;
       width: min(100vw, calc(100vh * 1815 / 1300));
@@ -54,7 +54,7 @@
   <div class="bezel-wrap">
     <div class="screen-bg"></div>
     <div class="screen"><canvas id="screen" width="320" height="200"></canvas></div>
-    <img class="bezel-img" src="../_shared/bezels/IBM-5153.png" alt="">
+    <img class="bezel-img" src="../_shared/bezels/IBM-5153.webp" alt="">
     <!-- Empty on purpose: a real PC shows a dark screen until it has something
          to draw, and so does this one. The element is here for the failure
          message, which is the only thing that ever fills it. -->

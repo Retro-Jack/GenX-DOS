@@ -165,7 +165,7 @@ echo "  $(find "$STAGE_DIR" -type f | wc -l) files, $(du -sh "$STAGE_DIR" | cut 
 #                  and staging: uploaded there by hand, never in the repo or
 #                  the working tree, so every deploy would otherwise delete it
 # --chmod normalises permissions on the receiving side. Without it, -a
-# preserves whatever the local file happens to carry: prompt/img/ami-logo.png
+# preserves whatever the local file happens to carry: prompt/img/ami-logo.webp
 # sat at 600 locally, which git does not track and GitHub Pages ignores, so it
 # only surfaced here as a 403 on the AMIBIOS logo. Serving is not a place where
 # local modes should matter.
@@ -210,7 +210,7 @@ rsync "${RSYNC_OPTS[@]}" --info=stats2 -e "$SSH_CMD" \
 echo
 echo "Verifying..."
 fail=0
-for path in / /prompt/ /prompt/img/ami-logo.png /styles/genx.css /docs/wiki/ /systems/bbcmicro/dist/index.html; do
+for path in / /prompt/ /prompt/img/ami-logo.webp /styles/genx.css /docs/wiki/ /systems/bbcmicro/dist/index.html; do
     # curl exits non-zero AND prints 000 on a resolve failure, so a `|| echo 000`
     # fallback would concatenate into "000000". Capture, then default if empty.
     code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 25 "$URL$path" 2>/dev/null) || true

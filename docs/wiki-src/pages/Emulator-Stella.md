@@ -49,14 +49,14 @@ Like the other EJS bundles, Stella inherits the shared `.ejs_menu_bar, .ejs_cont
 
 ## CRT bezel — the first on an EJS bundle (12/06/2026)
 
-Bezeling Stella was the *whole point* of leaving Javatari, and it's the first time we've wrapped an EmulatorJS bundle in a CRT frame. The bezel is `70s.png` — a wood-cabinet console TV with legs, keyed out of its photo (background removed, screen alpha'd to a transparent hole) so the set floats on the 70s wallpaper. The trick is that EJS owns the canvas, so instead of sizing a `#canvas` ourselves (as the standalone-engine bezels do), we drop the EJS player div (`#game`) into the bezel's screen hole and let EJS draw into it:
+Bezeling Stella was the *whole point* of leaving Javatari, and it's the first time we've wrapped an EmulatorJS bundle in a CRT frame. The bezel is `70s.webp` — a wood-cabinet console TV with legs, keyed out of its photo (background removed, screen alpha'd to a transparent hole) so the set floats on the 70s wallpaper. The trick is that EJS owns the canvas, so instead of sizing a `#canvas` ourselves (as the standalone-engine bezels do), we drop the EJS player div (`#game`) into the bezel's screen hole and let EJS draw into it:
 
 ```
-.bezel-wrap  (1240x855, aspect of 70s.png)
+.bezel-wrap  (1240x855, aspect of 70s.webp)
   .screen-bg (black backdrop, slightly LARGER than the hole — stops the
               wallpaper bleeding through the cutout's soft edge)
   #game      (the EJS player at the measured hole: 27.6% / 13.1% / 45.4% × 51.6%)
-  .bezel-img (70s.png on top, transparent screen hole)
+  .bezel-img (70s.webp on top, transparent screen hole)
 ```
 
 EJS fits the canvas to `#game` preserving aspect, which leaves a top/bottom letterbox inside the hole. One CSS line on the canvas closes and sizes it:

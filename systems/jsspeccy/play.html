@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="../_shared/styles/genx-noscript.css">
   <link rel="stylesheet" href="../_shared/styles/genx-controls-link.css">
   <style>
-    /* CRT bezel — vintage TV (TV-Vintage.png, 1362x914, screen keyed to a
+    /* CRT bezel — vintage TV (TV-Vintage.webp, 1362x914, screen keyed to a
        4:3 hole, the hole measured at its OUTER bound (alpha < 250, so the feathered
        edge falls inside it): left 6.975% top 10.503% width 67.621%
        height 77.352%. Measuring to the inner bound (alpha < 32) instead
@@ -23,7 +23,7 @@
        on a TV; the set floats on the 70s wallpaper. JSSpeccy (uiEnabled:false)
        renders a fixed-zoom canvas into #jsspeccy; we put #jsspeccy in the hole
        and stretch its canvas to fill. */
-    html, body { background: #000 url('../_shared/textures/70s-bg.png') repeat; background-size: 220px; color: #fff; font-family: monospace; }
+    html, body { background: #000 url('../_shared/textures/70s-bg.webp') repeat; background-size: 220px; color: #fff; font-family: monospace; }
     .bezel-wrap { position: relative; width: min(100vw, calc((100dvh - 120px) * 1362 / 914)); aspect-ratio: 1362 / 914; }
     .screen-bg { position: absolute; left: 6.6%; top: 10.6%; width: 68.4%; height: 77.0%; background: #000; z-index: 1; }
     #jsspeccy { position: absolute; left: 6.975%; top: 10.503%; width: 67.621%; height: 77.352%; overflow: visible; z-index: 2; }
@@ -76,7 +76,7 @@
   <div class="bezel-wrap">
     <div class="screen-bg"></div>
     <div id="jsspeccy"></div>
-    <img class="bezel-img" src="../_shared/bezels/TV-Vintage.png" alt="">
+    <img class="bezel-img" src="../_shared/bezels/TV-Vintage.webp" alt="">
   </div>
   <script>
     (async function () {
