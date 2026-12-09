@@ -138,8 +138,6 @@ fork rather than the bundle.
 | `systems/odyssey2/` | libretro-o2em, custom SDL2/emscripten frontend | original o2em by Daniel Boris + Andre de la Rocha; libretro fork by libretro authors; frontend by Retro-Jack | Artistic-2.0 (libretro-o2em, verified against upstream); frontend bundled under repo terms |
 | `systems/cpc/` | floooh's tiny8bit CPC WASM — locally rebuilt from `floooh/chips-test` (status bar + muted-speaker icon patched out, plus `gx_state_*` save-state wrappers; see `systems/cpc/BUILDING-WASM.md`) | Andre Weissflog | MIT |
 | `systems/pet/pet2001/` | pet2001 (vanilla-JS PET 2001 emulator), from the [`Retro-Jack/pet2001`](https://github.com/Retro-Jack/pet2001) fork (local changes in the fork's `GENX-CHANGES.md`) | Thomas Skibo | BSD-2-Clause |
-| `systems/alto/` | ContrAltoJS — Xerox Alto, from the [`Retro-Jack/ContrAltoJS`](https://github.com/Retro-Jack/ContrAltoJS) fork (local changes in the fork's `GENX-CHANGES.md`) | Seth Morabito (sethm) and Vanessa Freudenberg (codefrau); ported from Living Computers' ContrAlto | AGPL-3.0-or-later |
-| `systems/alto/disks/*.dsk` | Xerox Alto Diablo-31 disk packs (Alto OS, Smalltalk-76, and Alto programs) | Xerox PARC; preserved by the Computer History Museum | Served live for non-commercial use only (CHM's terms); kept out of the repo and the release zip — provenance in `systems/alto/disks/disks.txt` |
 | `systems/_shared-ejs/` | EmulatorJS framework | EmulatorJS team | GPL-3.0 |
 | `systems/_shared-ejs/ejs/data/cores/` | VICE libretro cores (`x64`, `xvic`, `xplus4`) | vice-emu.sourceforge.net | GPL-2.0 |
 | `systems/_shared-ejs/ejs/data/cores/` | gearcoleco libretro core (ColecoVision) | Drhelius | GPL-3.0 |
@@ -179,7 +177,6 @@ rebuild or inspect what we ship.
 | `psion5mx/` — WindEmu (MPL-2.0) | our fork, build inputs as one commit on `master`, changes in `systems/psion5mx/PROVENANCE.md`: https://github.com/Retro-Jack/WindEmu |
 | `m100/` — VirtualT (BSD) | `systems/m100/src/` in this repo |
 | `trs80/` — sdltrs (BSD-2-Clause) | https://gitlab.com/jengun/sdltrs |
-| `alto/js/` — ContrAltoJS (AGPL-3.0) | our fork, changes in `GENX-CHANGES.md`: https://github.com/Retro-Jack/ContrAltoJS |
 
 **o2em is Artistic-2.0, not GPL** (checked upstream 17/08/2026). This entry used
 to read GPL-2.0+, which looks to have been an assumption from most libretro

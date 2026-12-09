@@ -2,18 +2,6 @@
 
 ### Added
 
-- **The Xerox Alto.** The 1973 Xerox PARC workstation — the machine that gave us
-  the GUI, the mouse and the bitmap display — under Personal computers, running
-  ContrAltoJS (a pure-JavaScript port, AGPL-3.0) built from our fork. It boots a
-  tall black-on-white portrait screen framed by a photographed Alto monitor, with
-  the mouse captured pointer-lock so the Alto's own cursor tracks one-to-one. A
-  date-ordered menu runs three games off the disk — Trek '79, Polish Pong and
-  MasterMind — with Smalltalk-76, the original desktop GUI, and the Executive
-  command prompt alongside; the two environments are documented on the system
-  page rather than as games. The Diablo-31 disk packs are served live (Xerox PARC
-  via the Computer History Museum, non-commercial), kept out of the repository
-  like every other grey image here.
-
 - **`/?` help for the prompt's commands.** Following a command with `/?`
   (e.g. `dir /?`, `tree /?`, `cd /?`) prints a short DOS-style usage summary and
   runs nothing. `dir`, `tree`, `cd`, `cls`, `type`, `find`, `echo`, `setcol` and
@@ -51,13 +39,11 @@
 
 ### Changed
 
-- **The feature article now covers the Psion, the NewBrain and the Xerox Alto.**
+- **The feature article now covers the Psion and the NewBrain.**
   Spotlights added after the IBM PC passage — the Psion Series 5mx (a 1999
-  clamshell that boots to a stylus desktop, not a game), the Grundy NewBrain
-  (whose browser emulator the project wrote from scratch, a browser-first) and
-  the Xerox Alto (the 1973 machine that invented the GUI, the mouse and the
-  bitmap display) — the notable recent machines the article had been silent on.
-  The Alto also has its own engine page in the wiki, like every other engine.
+  clamshell that boots to a stylus desktop, not a game) and the Grundy NewBrain
+  (whose browser emulator the project wrote from scratch, a browser-first) —
+  the notable recent machines the article had been silent on.
 
 - **The scope rule is now "machines that changed history", not "8-bit feel".**
   A reframing of the same collection, not a change to it: every machine here --

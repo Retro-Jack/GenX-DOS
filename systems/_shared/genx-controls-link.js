@@ -51,8 +51,6 @@
 // Keep this array to quoted strings alone -- check-doc-counts.sh reads it
 // literally, and a comment between the brackets comes back as a bogus entry.
 var NO_GAMEDOC = [
-  'alto/executive',
-  'alto/smalltalk',
   'newbrain/alpine',
   'newbrain/breakout',
   'newbrain/landar',
