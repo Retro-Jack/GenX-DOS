@@ -64,12 +64,12 @@
 <h2 id="ejs-chrome">EJS chrome</h2>
 <p>Like the other EJS bundles, Stella inherits the shared <code>.ejs_menu_bar, .ejs_context_menu { display: none }</code> rule in <code>genx-frame.css</code>, so EmulatorJS's control bar doesn't pop up on mouse-move — only the screen shows.</p>
 <h2 id="crt-bezel--the-first-on-an-ejs-bundle-12062026">CRT bezel — the first on an EJS bundle (12/06/2026)</h2>
-<p>Bezeling Stella was the <em>whole point</em> of leaving Javatari, and it's the first time we've wrapped an EmulatorJS bundle in a CRT frame. The bezel is <code>70s.png</code> — a wood-cabinet console TV with legs, keyed out of its photo (background removed, screen alpha'd to a transparent hole) so the set floats on the 70s wallpaper. The trick is that EJS owns the canvas, so instead of sizing a <code>#canvas</code> ourselves (as the standalone-engine bezels do), we drop the EJS player div (<code>#game</code>) into the bezel's screen hole and let EJS draw into it:</p>
-<pre><code>.bezel-wrap  (1240x855, aspect of 70s.png)
+<p>Bezeling Stella was the <em>whole point</em> of leaving Javatari, and it's the first time we've wrapped an EmulatorJS bundle in a CRT frame. The bezel is <code>70s.webp</code> — a wood-cabinet console TV with legs, keyed out of its photo (background removed, screen alpha'd to a transparent hole) so the set floats on the 70s wallpaper. The trick is that EJS owns the canvas, so instead of sizing a <code>#canvas</code> ourselves (as the standalone-engine bezels do), we drop the EJS player div (<code>#game</code>) into the bezel's screen hole and let EJS draw into it:</p>
+<pre><code>.bezel-wrap  (1240x855, aspect of 70s.webp)
   .screen-bg (black backdrop, slightly LARGER than the hole — stops the
               wallpaper bleeding through the cutout's soft edge)
   #game      (the EJS player at the measured hole: 27.6% / 13.1% / 45.4% × 51.6%)
-  .bezel-img (70s.png on top, transparent screen hole)
+  .bezel-img (70s.webp on top, transparent screen hole)
 </code></pre>
 <p>EJS fits the canvas to <code>#game</code> preserving aspect, which leaves a top/bottom letterbox inside the hole. One CSS line on the canvas closes and sizes it:</p>
 <pre><code class="language-css">#game canvas { height: 100% !important; transform: translateX(-18px) scale(0.85); }
