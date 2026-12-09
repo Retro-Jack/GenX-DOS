@@ -18,16 +18,16 @@
 <link rel="stylesheet" href="../_shared/styles/genx-controls-link.css">
 <style>
   html, body {
-    background: #000 url('../_shared/textures/70s-bg.png') repeat;
+    background: #000 url('../_shared/textures/70s-bg.webp') repeat;
     background-size: 220px;
   }
 
   /* Three-layer bezel order (back -> front):
      1. .screen-bg  — solid black backdrop slightly bigger than the picture
      2. #vecscr / #overlay — the vector canvas and the game's screen overlay
-     3. .bezel-img  — Vectrex.png console photo on top, its cutout reveals both
+     3. .bezel-img  — Vectrex.webp console photo on top, its cutout reveals both
 
-     Vectrex.png is 1099x1399 and portrait — the machine is a console with the
+     Vectrex.webp is 1099x1399 and portrait — the machine is a console with the
      tube built in, so unlike the shared monitor bezels it is a photo of the
      whole unit floating on the wallpaper.
 
@@ -103,7 +103,7 @@
     <div class="screen-bg"></div>
     <canvas id="vecscr" width="660" height="820"></canvas>
     <img id="overlay" alt="">
-    <img class="bezel-img" src="../_shared/bezels/Vectrex.png" alt="">
+    <img class="bezel-img" src="../_shared/bezels/Vectrex.webp" alt="">
   </div>
 
   <!-- Required by the engine but not shown: it writes to these without
@@ -169,6 +169,6 @@
   })();
   </script>
 
-  <!-- Bezel credit (Vectrex.png — GCE Vectrex console): see ATTRIBUTION.md. -->
+  <!-- Bezel credit (Vectrex.webp — GCE Vectrex console): see ATTRIBUTION.md. -->
 </body>
 </html>

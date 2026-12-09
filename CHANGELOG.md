@@ -39,6 +39,12 @@
 
 ### Changed
 
+- **Image assets are now WebP.** Every authored bezel, texture, backdrop, arcade
+  marquee, badge and the social card re-encoded from PNG/JPG to WebP — 36.4 MB down
+  to 5.0 MB, and the checked-out tree with it. Lossless for the flat UI art, quality
+  82 (with lossless alpha) for the photographic frames. The DOS font sprite sheets,
+  the favicons and the vendored emulator builds keep their original formats.
+
 - **The feature article now covers the Psion and the NewBrain.**
   Spotlights added after the IBM PC passage — the Psion Series 5mx (a 1999
   clamshell that boots to a stylus desktop, not a game) and the Grundy NewBrain
