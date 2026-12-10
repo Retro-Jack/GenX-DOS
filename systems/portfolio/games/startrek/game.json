@@ -1,0 +1,13 @@
+{
+  "title": "An Old Classic, Beam Me Up Scotty",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "STARTREK"
+  ],
+  "card": "cardA.bin"
+}

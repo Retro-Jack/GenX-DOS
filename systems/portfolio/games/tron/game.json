@@ -1,0 +1,13 @@
+{
+  "title": "Light Cycles Game (From The Film)",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "TRON"
+  ],
+  "card": "cardA.bin"
+}

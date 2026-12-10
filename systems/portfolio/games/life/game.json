@@ -1,0 +1,13 @@
+{
+  "title": "The Game Of Life, Create Your Own",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "LIFE"
+  ],
+  "card": "cardA.bin"
+}

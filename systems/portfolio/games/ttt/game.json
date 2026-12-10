@@ -1,0 +1,13 @@
+{
+  "title": "Tic Tac Toe, By BJ Gleason",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "TTT"
+  ],
+  "card": "cardA.bin"
+}

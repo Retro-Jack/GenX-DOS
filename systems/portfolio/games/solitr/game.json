@@ -1,0 +1,13 @@
+{
+  "title": "Casino Style Klondike",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "SOLITR"
+  ],
+  "card": "cardA.bin"
+}

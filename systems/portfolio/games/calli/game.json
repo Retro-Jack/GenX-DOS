@@ -1,0 +1,13 @@
+{
+  "title": "Callisto, Space Mining Game On Jupitor",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "CALLI"
+  ],
+  "card": "cardA.bin"
+}

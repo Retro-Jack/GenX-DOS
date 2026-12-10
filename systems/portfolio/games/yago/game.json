@@ -1,0 +1,13 @@
+{
+  "title": "Pocket Othello",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "YAGO"
+  ],
+  "card": "cardA.bin"
+}

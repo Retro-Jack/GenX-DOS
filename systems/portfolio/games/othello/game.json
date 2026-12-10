@@ -1,0 +1,13 @@
+{
+  "title": "The Game Of Othello",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "OTHELLO"
+  ],
+  "card": "cardA.bin"
+}

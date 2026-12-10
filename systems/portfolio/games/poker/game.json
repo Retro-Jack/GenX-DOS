@@ -1,0 +1,13 @@
+{
+  "title": "Poker Game",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "POKER"
+  ],
+  "card": "cardA.bin"
+}

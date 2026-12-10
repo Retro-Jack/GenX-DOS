@@ -1,0 +1,13 @@
+{
+  "title": "Game Of Logic Of 3x3 Grid",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "PBRUN"
+  ],
+  "card": "cardA.bin"
+}

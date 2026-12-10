@@ -1,0 +1,13 @@
+{
+  "title": "Arcade Game, Ver 2, Similar To Galaxians (Very Good)",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "PHOENIX"
+  ],
+  "card": "cardA.bin"
+}

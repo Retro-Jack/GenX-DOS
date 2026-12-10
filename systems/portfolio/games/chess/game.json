@@ -1,0 +1,13 @@
+{
+  "title": "The Games Of Chess",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "CH"
+  ],
+  "card": "cardA.bin"
+}

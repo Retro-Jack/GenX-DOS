@@ -1,0 +1,13 @@
+{
+  "title": "Tetris Style Game",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "Q"
+  ],
+  "card": "cardA.bin"
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Starglider Game For Portfolio",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "SGP"
+  ],
+  "card": "cardA.bin"
+}

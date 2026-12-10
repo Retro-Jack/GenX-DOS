@@ -1,0 +1,13 @@
+{
+  "title": "The Towers Of Hanoi",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "HANOI"
+  ],
+  "card": "cardA.bin"
+}

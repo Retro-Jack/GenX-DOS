@@ -1,0 +1,13 @@
+{
+  "title": "The Hacker Test Version 1.0",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "HQUIZ"
+  ],
+  "card": "cardA.bin"
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Hunt The Wumpus Game",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "WUMPUS"
+  ],
+  "card": "cardA.bin"
+}

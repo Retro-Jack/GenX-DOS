@@ -1,0 +1,13 @@
+{
+  "title": "Eat The Apples, Very Good",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "HADG"
+  ],
+  "card": "cardA.bin"
+}

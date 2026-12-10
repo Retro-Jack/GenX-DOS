@@ -1,0 +1,13 @@
+{
+  "title": "Portfolio Empire Game (Language Unknown)",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "SPACEMEN"
+  ],
+  "card": "cardA.bin"
+}

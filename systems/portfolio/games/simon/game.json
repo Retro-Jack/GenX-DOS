@@ -1,0 +1,13 @@
+{
+  "title": "Simple Simon Game",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "SIMON"
+  ],
+  "card": "cardA.bin"
+}

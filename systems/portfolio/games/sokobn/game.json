@@ -1,0 +1,13 @@
+{
+  "title": "Sokoban Maze Game",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "SOKOBAN"
+  ],
+  "card": "cardA.bin"
+}

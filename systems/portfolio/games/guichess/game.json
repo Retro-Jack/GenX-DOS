@@ -1,0 +1,13 @@
+{
+  "title": "Advanced Chess Game Including Graphics",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "GUICHESS"
+  ],
+  "card": "cardA.bin"
+}

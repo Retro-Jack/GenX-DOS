@@ -1,0 +1,13 @@
+{
+  "title": "Horizontal Tetris",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "TETRAD"
+  ],
+  "card": "cardA.bin"
+}

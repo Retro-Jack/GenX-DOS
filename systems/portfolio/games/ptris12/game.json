@@ -1,0 +1,13 @@
+{
+  "title": "Portfolio Tetris Version 1.2",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "PORTRIS"
+  ],
+  "card": "cardA.bin"
+}

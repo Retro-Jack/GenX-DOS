@@ -1,0 +1,13 @@
+{
+  "title": "Pontoon, 21 or Blackjack",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "CASINO"
+  ],
+  "card": "cardA.bin"
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Rebounding Fence Game",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "FEN"
+  ],
+  "card": "cardA.bin"
+}

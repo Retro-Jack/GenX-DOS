@@ -1,0 +1,13 @@
+{
+  "title": "Cave Adventure (Text Only)",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "CAVE"
+  ],
+  "card": "cardA.bin"
+}

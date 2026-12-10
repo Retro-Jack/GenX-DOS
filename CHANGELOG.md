@@ -2,6 +2,15 @@
 
 ### Added
 
+- **The Atari Portfolio.** The 1989 palmtop from *Terminator 2* — an 80C88
+  running DIP-DOS 2.11 — now runs in the browser on the Portfoliator core (pure
+  ES modules and a Web Worker, no build step), seated in a photographed Portfolio
+  on a walnut tabletop. A `?game=` loader seeds a catalogued program onto a fresh
+  credit-card RAM disk and boots it, each game kept in its own battery-backed save
+  namespace so one never touches another's state or the user's own machine. The
+  PCD3311 piezo is wired through the usual audio unlock. The other portables —
+  Model 100 and Psion 5mx — now share the Portfolio's walnut backdrop.
+
 - **`/?` help for the prompt's commands.** Following a command with `/?`
   (e.g. `dir /?`, `tree /?`, `cd /?`) prints a short DOS-style usage summary and
   runs nothing. `dir`, `tree`, `cd`, `cls`, `type`, `find`, `echo`, `setcol` and

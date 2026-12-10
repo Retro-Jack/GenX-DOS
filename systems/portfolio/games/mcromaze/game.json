@@ -1,0 +1,13 @@
+{
+  "title": "Similar To Maze.zip But Has Baddies",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "MCROMAZE"
+  ],
+  "card": "cardA.bin"
+}

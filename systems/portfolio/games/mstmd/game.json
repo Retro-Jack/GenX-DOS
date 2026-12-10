@@ -1,0 +1,13 @@
+{
+  "title": "Mastermind Game (Guess The Four Numbers)",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "MSTRMD"
+  ],
+  "card": "cardA.bin"
+}

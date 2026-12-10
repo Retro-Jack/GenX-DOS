@@ -1,0 +1,13 @@
+{
+  "title": "Cribbage For The Portfolio",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "CRIB"
+  ],
+  "card": "cardA.bin"
+}

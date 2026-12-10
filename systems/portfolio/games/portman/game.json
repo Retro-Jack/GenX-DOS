@@ -1,0 +1,13 @@
+{
+  "title": "Pac man for the Portfolio (Full Graphics)",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "PORTMAN"
+  ],
+  "card": "cardA.bin"
+}

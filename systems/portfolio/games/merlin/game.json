@@ -1,0 +1,13 @@
+{
+  "title": "Logic Puzzle Version 1.0",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "MERLIN"
+  ],
+  "card": "cardA.bin"
+}

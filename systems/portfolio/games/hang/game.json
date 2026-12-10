@@ -1,0 +1,13 @@
+{
+  "title": "Hangman Game By Karl Wridgway",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "HANGMAN"
+  ],
+  "card": "cardA.bin"
+}

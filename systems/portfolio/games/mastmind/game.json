@@ -1,0 +1,13 @@
+{
+  "title": "Mastermind Game",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "MASTMD"
+  ],
+  "card": "cardA.bin"
+}

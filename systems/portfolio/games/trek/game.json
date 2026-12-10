@@ -1,0 +1,13 @@
+{
+  "title": "The Old Classic, Star Trek",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "TREK"
+  ],
+  "card": "cardA.bin"
+}

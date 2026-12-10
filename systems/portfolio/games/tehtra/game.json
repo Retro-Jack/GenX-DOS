@@ -1,0 +1,13 @@
+{
+  "title": "Another Tetris Clone",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "TET_DEMO"
+  ],
+  "card": "cardA.bin"
+}

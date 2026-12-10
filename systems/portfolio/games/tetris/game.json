@@ -1,0 +1,13 @@
+{
+  "title": "Tetris With Sound And Graphics",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "TETRIS"
+  ],
+  "card": "cardA.bin"
+}

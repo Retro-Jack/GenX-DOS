@@ -1,0 +1,13 @@
+{
+  "title": "Hangman For The Portfolio",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "HANGEM"
+  ],
+  "card": "cardA.bin"
+}

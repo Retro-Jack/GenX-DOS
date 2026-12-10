@@ -1,0 +1,13 @@
+{
+  "title": "Poker Game For Handhelds",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "TAHOE5"
+  ],
+  "card": "cardA.bin"
+}

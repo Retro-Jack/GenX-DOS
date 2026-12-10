@@ -1,0 +1,13 @@
+{
+  "title": "Marshall Arts Style Swift Basic Game",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "DO"
+  ],
+  "card": "cardA.bin"
+}

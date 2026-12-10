@@ -1,0 +1,13 @@
+{
+  "title": "Landmine Game",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "LMINE"
+  ],
+  "card": "cardA.bin"
+}

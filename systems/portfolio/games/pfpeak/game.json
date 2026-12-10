@@ -1,0 +1,13 @@
+{
+  "title": "PF PEAKS Solitaire Card Game",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "PFPEAKS"
+  ],
+  "card": "cardA.bin"
+}

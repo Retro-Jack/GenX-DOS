@@ -1,0 +1,13 @@
+{
+  "title": "Pontoon/21's Game",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "TWIST2"
+  ],
+  "card": "cardA.bin"
+}

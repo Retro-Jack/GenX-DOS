@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8"><link rel="shortcut icon" href="../_shared/favicon.ico"><link rel="icon" type="image/gif" href="../_shared/animated_favicon1.gif">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atari Portfolio Help — GenX-DOS</title>
+  <link rel="stylesheet" href="../../styles/genx-doc.css">
+</head>
+<body>
+  <a class="gx-home" href="../../">&#8617;&nbsp;<b>GenX&#8209;DOS</b></a>
+  <div class="wrap">
+    <div class="head">
+      <div class="system">Atari &middot; Portfolio</div>
+      <h1>Atari Portfolio — Help</h1>
+    </div>
+
+    <p class="intro">The Atari Portfolio (1989) was the first palmtop PC — a pocket-sized, MS-DOS-compatible machine with an 80C88 behind eight lines of forty characters on a small monochrome screen. Unusually, it carried its software in ROM: a diary, an address book, a calculator, a text editor and a spreadsheet, all built in and ready the moment it switches on. This page is how to drive it.</p>
+
+    <h2>Trivia</h2>
+    <p>If the machine looks familiar, that will be <em>Terminator 2: Judgment Day</em> (1991). Early on, the young John Connor jacks a cable from an Atari Portfolio into a cash machine, cracks the PIN and helps himself to a thick wad of notes — the palmtop clipped to the ATM is this very model. The same Portfolio turns up again later, used to get past a keypad-locked door at Cyberdyne. The machine was barely two years old when the film came out, which made it just the thing to stand in for a spot of effortless teenage hacking.</p>
+
+    <h2>Getting started</h2>
+    <p>Click the screen first, so your keys reach the machine rather than the page. The machine comes up at the <code>C:\&gt;</code> prompt — that is DOS, waiting for a command or for you to open one of the built-in programs. A brand-new machine asks you once for the keyboard language, then the date and the time; after that it goes straight to the prompt each time.</p>
+
+    <h2>The built-in applications</h2>
+    <p>Six programs live in the ROM and are always there — nothing to load, nothing to install. Hold the <b>Atari key</b> (see below) and press a letter to open one:</p>
+    <table>
+      <tr><th>Hold <kbd>`</kbd> and press</th><th>Program</th><th>What it is for</th></tr>
+      <tr><td><kbd>D</kbd></td><td>Diary</td><td>A calendar and an appointment book, with alarms that can repeat daily, weekly, monthly or yearly.</td></tr>
+      <tr><td><kbd>A</kbd></td><td>Address Book</td><td>Names, numbers and notes, searchable.</td></tr>
+      <tr><td><kbd>E</kbd></td><td>Editor</td><td>A plain-text editor with search, replace and word wrap.</td></tr>
+      <tr><td><kbd>W</kbd></td><td>Worksheet</td><td>A spreadsheet that reads and writes Lotus 1-2-3 <code>.WKS</code> files.</td></tr>
+      <tr><td><kbd>C</kbd></td><td>Calculator</td><td>Five memories, scientific and engineering modes, and an editable "tape" of your working.</td></tr>
+      <tr><td><kbd>S</kbd></td><td>Setup</td><td>Display, sounds, language, keyboard and port settings.</td></tr>
+    </table>
+    <p>Inside a program, tap the Atari key on its own — pressed and released, no letter — to drop the <b>menu bar</b>; its File menu is where New, Load, Save and Print live. Press <kbd>Esc</kbd> to back out of a menu, and <kbd>Esc</kbd> again to leave the program, which returns you to wherever you called it from. If you have unsaved changes it asks <em>Save? Y / N</em> first.</p>
+
+    <h2>The Atari key — your way into everything</h2>
+    <p>The Portfolio has three keys an ordinary PC does not: the <b>Atari key</b> (marked with the Atari "fuji" symbol), the <b>Fn</b> key and the <b>Lock</b> key. The Atari key is the one to know, and on your keyboard it is the <kbd>`</kbd> key — top-left, just left of the <kbd>1</kbd>.</p>
+    <p>On its own at the prompt it does nothing: it is a modifier, like <kbd>Ctrl</kbd> or <kbd>Alt</kbd>. Its three jobs are all done by holding it:</p>
+    <ul>
+      <li><b>Open a program</b> — hold <kbd>`</kbd> and press the program's letter, from the table above.</li>
+      <li><b>Set the contrast</b> — hold <kbd>`</kbd> and press <kbd>&uarr;</kbd> to lighten or <kbd>&darr;</kbd> to darken.</li>
+      <li><b>Reach the number pad</b> — the Portfolio has no separate keypad, so its digits and arithmetic keys are an overlay held under the Atari key: <kbd>`</kbd>+<kbd>M</kbd> gives <code>0</code>, and so on across the keys.</li>
+    </ul>
+
+    <h2>The keyboard</h2>
+    <p>Otherwise your keyboard is the Portfolio's keyboard: letters, digits, punctuation, <kbd>Enter</kbd>, <kbd>Esc</kbd>, <kbd>Tab</kbd> and the arrows all pass straight through. The two remaining special keys sit where these do:</p>
+    <table>
+      <tr><th>Portfolio key</th><th>Press</th><th>What it is</th></tr>
+      <tr><td>Atari</td><td><kbd>`</kbd></td><td>The applications, contrast and keypad key, above.</td></tr>
+      <tr><td>Fn</td><td><kbd>F1</kbd></td><td>The function-key modifier (below).</td></tr>
+      <tr><td>Lock</td><td><kbd>Caps&nbsp;Lock</kbd></td><td>Caps / Num / Scroll lock. Pressed alone it shows the date, time and which locks are on.</td></tr>
+    </table>
+    <p>The Portfolio folds its function keys, and the movement keys a bigger keyboard has room for, onto the <b>Fn</b> key. Hold <kbd>F1</kbd> and press a number for a function key (<kbd>F1</kbd>+<kbd>0</kbd> is F10), and reach the rest like this:</p>
+    <table>
+      <tr><th>You want</th><th>Hold <kbd>F1</kbd> and press</th></tr>
+      <tr><td>Home</td><td><kbd>&larr;</kbd></td></tr>
+      <tr><td>Page Up</td><td><kbd>&uarr;</kbd></td></tr>
+      <tr><td>Page Down</td><td><kbd>&darr;</kbd></td></tr>
+      <tr><td>End</td><td><kbd>&rarr;</kbd></td></tr>
+      <tr><td>Insert / Overwrite</td><td><kbd>Delete</kbd></td></tr>
+      <tr><td>Print</td><td><kbd>P</kbd></td></tr>
+    </table>
+    <p class="note">There is no mouse and no gamepad — the Portfolio never had either. Everything is done from the keyboard.</p>
+
+    <h2>Files, drives and memory cards</h2>
+    <p>DOS names its drives by letter. The Portfolio's own storage is drive <code>C:</code>, a small RAM disk that holds whatever you save. A real machine took removable <b>memory cards</b> in slots <code>A:</code> and <code>B:</code> to carry files about or make room, and this page can do the same — make a card, format it, and it appears as drive <code>A:</code>. File names follow the old DOS rule: up to eight characters, a dot, and a three-letter type. Each program has its own type — <code>.DRY</code> for the Diary, <code>.ADR</code> for the Address Book, <code>.TXT</code> for the Editor, <code>.WKS</code> for the Worksheet.</p>
+
+    <h2>Switching on and off</h2>
+    <p>This machine does not blank or sleep while you read. A real Portfolio dims itself after a couple of idle minutes to spare its batteries; that has been switched off here, so a screen you leave stays up. If you do switch it off — hold <kbd>F1</kbd> and press <kbd>O</kbd>, or type <code>OFF</code> — press any key to switch it back on, and it comes up exactly where it was, nothing lost.</p>
+
+    <h2>Your files are kept</h2>
+    <p class="note-plain">The real Portfolio held everything in battery-backed memory, and so does this one: drive <code>C:</code> and any card you make stay in <b>this browser</b> between visits, and nowhere else — nothing is sent anywhere. Clearing this site's data is the equivalent of pulling the batteries: the machine comes back new in box, and asks you for the keyboard language, date and time once more.</p>
+
+    <div class="footer">
+      part of <a href="https://genx-dos.fun/" target="_blank" rel="noopener">GenX-DOS</a> &middot;
+      <a href="../../docs/wiki/Your-Data.html" target="_blank" rel="noopener">your data</a> &middot;
+      <a href="../../docs/wiki/ATTRIBUTION.html#removal-upon-request" target="_blank" rel="noopener">removal upon request</a>
+    </div>
+  </div>
+</body>
+</html>

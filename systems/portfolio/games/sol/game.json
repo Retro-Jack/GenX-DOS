@@ -1,0 +1,13 @@
+{
+  "title": "The Peg Game Of Solitaire",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "SOL"
+  ],
+  "card": "cardA.bin"
+}

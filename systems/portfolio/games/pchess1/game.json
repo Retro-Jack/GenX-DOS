@@ -1,0 +1,13 @@
+{
+  "title": "Chess By Mike Weiblen",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "PCHESS"
+  ],
+  "card": "cardA.bin"
+}

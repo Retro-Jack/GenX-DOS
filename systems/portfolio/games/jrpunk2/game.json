@@ -1,0 +1,13 @@
+{
+  "title": "Punkman Junior 2 (Pac Man)",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "P2"
+  ],
+  "card": "cardA.bin"
+}

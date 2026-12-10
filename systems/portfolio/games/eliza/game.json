@@ -1,0 +1,13 @@
+{
+  "title": "Inteligent 'Doctor' Program",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "ELIZA"
+  ],
+  "card": "cardA.bin"
+}

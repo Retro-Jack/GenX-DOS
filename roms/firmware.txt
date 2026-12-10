@@ -87,3 +87,9 @@ Magnavox Odyssey II
 
 Psion Series 5mx
   systems/psion5mx/roms/5mx.rom                  Series 5mx ROM (10 MB)
+
+Atari Portfolio
+  systems/portfolio/rom/c101781-007.u3           System ROM
+  systems/portfolio/rom/c101782-007.u4           System ROM
+  systems/portfolio/rom/c101783-001a-01.u3       System ROM
+  systems/portfolio/rom/hd61830.bin              HD61830 LCD controller character ROM

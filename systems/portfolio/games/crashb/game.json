@@ -1,0 +1,13 @@
+{
+  "title": "Breakout With Graphics (Inc Pascal Src)",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "CRASHBAL"
+  ],
+  "card": "cardA.bin"
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Mathematical Board Game Based On A 5 x 5 Grid",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "12"
+  ],
+  "card": "cardA.bin"
+}

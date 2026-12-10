@@ -1,0 +1,13 @@
+{
+  "title": "Text Based Adventure Game (Include Source)",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "ADVENT"
+  ],
+  "card": "cardA.bin"
+}

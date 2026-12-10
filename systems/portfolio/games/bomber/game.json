@@ -1,0 +1,13 @@
+{
+  "title": "Destroy The Sky Scrapers To Land Your Plane",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "BOMBER"
+  ],
+  "card": "cardA.bin"
+}

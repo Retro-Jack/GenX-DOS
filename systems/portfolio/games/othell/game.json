@@ -1,0 +1,13 @@
+{
+  "title": "Othello Game By BJ Gleason",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "OTHELL"
+  ],
+  "card": "cardA.bin"
+}

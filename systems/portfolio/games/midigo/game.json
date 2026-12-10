@@ -1,0 +1,13 @@
+{
+  "title": "Mini Golf Swift Basic Game (V Good)",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "DO"
+  ],
+  "card": "cardA.bin"
+}

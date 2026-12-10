@@ -1,0 +1,13 @@
+{
+  "title": "Various Small Games, Including Missile Command",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "SWAR"
+  ],
+  "card": "cardA.bin"
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Text Adventure Game",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "STORY"
+  ],
+  "card": "cardA.bin"
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Sliding Tiles Game",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "PPUZZL"
+  ],
+  "card": "cardA.bin"
+}

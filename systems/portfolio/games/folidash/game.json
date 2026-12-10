@@ -1,0 +1,13 @@
+{
+  "title": "Brilliant Baulderdash Clone",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "MAKECAVE"
+  ],
+  "card": "cardA.bin"
+}

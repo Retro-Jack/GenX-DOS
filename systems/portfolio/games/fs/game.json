@@ -1,0 +1,13 @@
+{
+  "title": "Small Flight Simulator",
+  "config": [
+    "FILES=20",
+    "BUFFERS=10"
+  ],
+  "autoexec": [
+    "@ECHO OFF",
+    "A:",
+    "FS"
+  ],
+  "card": "cardA.bin"
+}
