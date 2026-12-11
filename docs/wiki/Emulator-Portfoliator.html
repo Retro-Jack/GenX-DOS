@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfoliator — Atari Portfolio — GenX-DOS Wiki</title>
+<link rel="shortcut icon" href="../../systems/_shared/favicon.ico">
+<link rel="icon" type="image/gif" href="../../systems/_shared/animated_favicon1.gif">
+<link rel="stylesheet" href="../../styles/genx-doc.css">
+<link rel="stylesheet" href="../../styles/wiki.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">GenX&#8209;DOS<span class="w">WIKI</span></a>
+  <span class="out"><a href="Search.html">Search</a><a href="../../prompt/">Prompt</a><a href="../article/">Article</a><a href="../../">&#8617;&nbsp;Site</a></span>
+</header>
+<div class="layout">
+  <nav class="side">
+<div class="grp">GenX-DOS</div>
+<ul><li><a href="index.html">Home</a></li><li><a href="Project-Overview.html">Project Overview</a></li><li><a href="Roadmap.html">Roadmap</a></li><li><a href="README.html">Readme</a></li><li><a href="ATTRIBUTION.html">Attribution</a></li><li><a href="Legal.html">Legal position</a></li><li><a href="REMOVAL.html">Removal</a></li><li><a href="CHANGELOG.html">Changelog</a></li><li><a href="CONTRIBUTING.html">Contributing</a></li><li><a href="SECURITY.html">Security</a></li><li><a href="CODE_OF_CONDUCT.html">Code of Conduct</a></li><li><a href="AI-DISCLAIMER.html">On the use of AI</a></li><li><a href="LICENSE.html">License</a></li></ul>
+<div class="grp">Internals</div>
+<ul><li><a href="Virtual-Filesystem.html">Virtual Filesystem</a></li><li><a href="Commands.html">Commands</a></li><li><a href="Font-System.html">Font System</a></li><li><a href="File-Structure.html">File Structure</a></li><li><a href="Your-Data.html">Your Data</a></li><li><a href="Customising-the-Filesystem.html">Customising the Filesystem</a></li><li><a href="Weird-Exceptions.html">Weird exceptions</a></li></ul>
+<div class="grp">Emulators</div>
+<ul><li><a href="Emulators.html">Emulators index</a></li></ul>
+<div class="grp">Read more</div>
+<ul><li><a href="../../docs/article/">Feature article: Booting a Museum in a Browser Tab</a></li></ul>
+  </nav>
+  <main class="content">
+<h1 id="portfoliator--atari-portfolio">Portfoliator — Atari Portfolio</h1>
+<p>The Atari Portfolio (1989) was the first palmtop PC — a pocket MS-DOS machine with a 40×8 LCD, famous as the computer John Connor uses to rob an ATM in <em>Terminator 2</em>. It runs on <strong>Portfoliator</strong>, dely/bjb/ng's browser Atari Portfolio emulator, <strong>BSD-3-Clause</strong>. Unlike most engines here it needs no build step: it is <strong>pure JavaScript</strong> — ES modules driving an 80C88 and a Web Worker — so the bundle is the source. See <a href="Roadmap.html">Roadmap</a> for how a 1989 palmtop fits a collection of the machines that changed history.</p>
+<p>The hardware model was reconstructed from <strong>MAME</strong> (BSD-3-Clause; the HD61830 LCD, the PCD3311 tone generator, the expansion bus) and the 8088 core is a port of <strong>MartyPC</strong> (MIT). Both are credited in <a href="ATTRIBUTION.html">ATTRIBUTION</a> and in the bundle's own <code>LICENSE</code>, whose notices travel with it.</p>
+<h2 id="an-acknowledgement-not-a-fork">An acknowledgement, not a fork</h2>
+<p>Portfoliator is small and self-contained, and the engine itself is kept intact. What GenX-DOS adds sits <em>around</em> it: a bezel'd <code>play.html</code> that frames the LCD and hides the upstream chrome, the grey-ROM boot posture, a <code>?game=</code> loader that seeds a game onto its own RAM disk, and a one-tab-per-game guard. No engine source was patched.</p>
+<h2 id="the-rom-is-a-file-fetched-at-runtime">The ROM is a file, fetched at runtime</h2>
+<p>The Portfolio's ROM and DIP-DOS 2.11 are the property of Atari Corp. and DIP Ltd., so — as with every grey ROM here — the repository keeps none. The bundle fetches the four firmware files (the system ROM plus the HD61830 character generator) at boot and keeps them in the browser's local storage; on a clone with no ROM a drop/pick gate appears so a player with their own dump can boot. The dump is read on your machine and never uploaded. The firmware is listed in <a href="../../roms/firmware.txt">roms/firmware.txt</a>.</p>
+<h2 id="games-live-on-a-credit-card-ram-disk">Games live on a credit-card RAM disk</h2>
+<p><code>play.html?game=&lt;key&gt;</code> seeds the game once, from a shared bare base image, onto a 128 KB FAT12 card the way a real Portfolio carried software — then keeps that machine's battery RAM between visits, so saves and progress persist exactly as the hardware would. Each game runs in its own storage namespace (<code>g:&lt;key&gt;:</code>), so one never touches another's drive C: or the user's own machine. An eleventh menu entry is a <strong>factory machine</strong>: it seeds nothing and cold-boots a new-in-box Portfolio — the DIP copyright screen, the keyboard-layout choice, then date and time onto a blank drive C: — exactly as one does out of the box.</p>
+<h2 id="one-tab-per-game">One tab per game</h2>
+<p>A game is a fixed namespace, so two tabs of the <em>same</em> game would both flush its NVRAM and corrupt drive C:. The loader claims the namespace for one tab — via Web Locks where the browser has them, with a BroadcastChannel handshake as a fallback on plain HTTP — and a second tab of the same game shows "already open" instead of booting. Different games, and the user's own machine, open freely.</p>
+<h2 id="the-screen-and-the-sound">The screen and the sound</h2>
+<p>Portfoliator draws the <strong>240×64</strong> LCD, which the bezel — a photograph of an open Portfolio with the screen cut to transparent — frames in its glass. Audio is the Portfolio's single PCD3311 piezo, wired through the usual gesture-driven audio unlock; the key-click is deliberately silenced, game tones are kept.</p>
+<h2 id="bundle-layout">Bundle layout</h2>
+<pre><code>systems/portfolio/
+├── play.html              ← boot glue + bezel + per-game loader
+├── controls.html          ← the Atari / Fn / Lock keys, cards, on/off
+├── index.html             ← the full emulator (card manager, EPROM tools)
+├── js/                    ← the engine (emu/ worker + ui/)
+├── fonts/  gfx/  css/
+├── games/                 ← per-game manifests (assets are grey, served not committed)
+├── rom/                   ← .gitignore'd; the firmware is user-supplied
+└── LICENSE                ← Portfoliator BSD-3 + third-party notices
+</code></pre>
+  </main>
+</div>
+<footer class="foot">
+  <p>GenX&#8209;DOS Wiki &middot; part of the <a href="../../">GenX&#8209;DOS</a> project &middot; regenerated from markdown.</p>
+</footer>
+</body>
+</html>

@@ -1,4 +1,4 @@
-## [Unreleased]
+## [1.14.0] - 2026-12-12
 
 ### Added
 
@@ -10,6 +10,24 @@
   namespace so one never touches another's state or the user's own machine. The
   PCD3311 piezo is wired through the usual audio unlock. The other portables —
   Model 100 and Psion 5mx — now share the Portfolio's walnut backdrop.
+
+- **One tab per game.** Two tabs on the same `?game=` share one saved NVRAM and
+  would flush over each other and corrupt that game's drive C:. Opening a game
+  already running in another tab now shows "already open" instead of booting.
+  Arbitrated by Web Locks, with a BroadcastChannel fallback where it is missing
+  (plain HTTP).
+
+- **Ten Portfolio games in the launcher.** Eliza, Cave Adventure, Quarto,
+  Blackjack, CrashBall, Punkman Junior 2, Phoenix, Hangman, GUIChess and
+  Star Trek join Portable Computers ▸ Atari Portfolio, each booting from its own clean
+  credit-card RAM disk. An eleventh entry cold-boots a factory machine — the DIP
+  copyright screen, the keyboard-layout choice, then date and time, onto a blank
+  drive C: — exactly as a Portfolio does new in the box.
+
+- **Program-controls pages for the Portfolio.** Each of the ten games, and the
+  factory DIP-DOS prompt, now has its own instruction page behind the in-emulator
+  "Program controls" link — how to start it, the keys, and a little history,
+  drawn from each program's own instructions and confirmed in the machine.
 
 - **`/?` help for the prompt's commands.** Following a command with `/?`
   (e.g. `dir /?`, `tree /?`, `cd /?`) prints a short DOS-style usage summary and
@@ -108,6 +126,16 @@
   both arms, and quotes the engine-list expansion; `deploy.sh` notes that the
   comma in `--chmod=D755,F644` is rsync's own syntax, not an array separator.
   Robustness and readability only -- no change to what any script does.
+
+- **Doc sync + orphan audit (12/12/2026).** The Atari Portfolio now lands
+  everywhere the docs count it -- **21 engines / 36 sub-systems / 449 games** --
+  across the README, the landing page, the feature article and the wiki, with a
+  new [[Emulator-Portfoliator]] story page, a Portfolio paragraph in the article,
+  and an ATTRIBUTION block (Portfoliator BSD-3, plus the MAME, MartyPC and TeX
+  Gyre Schola notices its own `LICENSE` carries). The social card re-renders to
+  `449 games · 36 systems`. Orphan scan clean bar two unused backdrop textures
+  (`70s-computer-room.webp`, `woodblock.webp`), now removed; every other
+  zero-reference flag is the known dynamic/vendored taxonomy.
 
 ## [1.13.0] - 2026-12-05
 

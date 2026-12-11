@@ -85,7 +85,7 @@ genx-dos/
 │       └── ami-logo.webp      AMIBIOS POST logo   (f12.* sheets now live in systems/_shared/styles/VGA_font/)
 │
 └── systems/
-    ├── _shared/             shared JS + CSS + assets for every gamedoc + controls.html (499 pages) + play.html
+    ├── _shared/             shared JS + CSS + assets for every gamedoc + controls.html (511 pages) + play.html
     │   ├── genx-*.js        controls-link, game-loader, numlock-warn, vice-softkeys,
     │   │                    apple2-flipdisk (two-sided disks),
     │   │                    atari-console (OPTION/SELECT/START buttons),
@@ -126,6 +126,7 @@ genx-dos/
     ├── trs80/               Tandy TRS-80 Model III (sdltrs, built from source to WASM)
     ├── m100/                Tandy TRS-80 Model 100 (VirtualT core-only build → WASM)
     ├── newbrain/            Grundy NewBrain    (our own newbrain-js — the first browser NewBrain)
+    ├── portfolio/           Atari Portfolio    (Portfoliator — dely/bjb/ng; pure-JS 80C88 / DIP-DOS 2.11)
     ├── psion5mx/            Psion Series 5mx   (WindEmu — Ash Wolf — to WASM; EPOC R5, no games)
     ├── js99er/              TI-99/4A           (copied from Rasmus-M/js99er — vanilla-JS build)
     ├── atari400/            Atari 400          (atari800 WASM, boots OS-B)

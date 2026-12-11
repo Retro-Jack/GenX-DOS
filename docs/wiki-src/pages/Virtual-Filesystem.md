@@ -25,7 +25,7 @@ C:\
 
 ## Which menus map to which emulators
 
-All 35 bundled sub-systems run their games locally — every byte of game data is on the same origin.
+All 36 bundled sub-systems run their games locally — every byte of game data is on the same origin.
 
 | Menu path | Backing emulator | Notes |
 |---|---|---|

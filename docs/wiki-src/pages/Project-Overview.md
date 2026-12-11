@@ -40,7 +40,7 @@ DOS is the prompt host. See [[Roadmap]] for the full in/out list and what's stil
 
 ## The lineup
 
-20 emulator engines ship under `systems/`, driving 35 sub-systems:
+21 emulator engines ship under `systems/`, driving 36 sub-systems:
 
 - Consoles: Atari 2600, Atari 7800, ColecoVision, Intellivision, NES, Magnavox Odyssey², Sega Master System, GCE Vectrex
 - Arcade: 100 cabinets from ten makers — Atari, Capcom, Irem, Konami, Midway, Namco, Nintendo, Sega, Taito, Williams — ten each
@@ -48,6 +48,7 @@ DOS is the prompt host. See [[Roadmap]] for the full in/out list and what's stil
 - Apple: Apple I, Apple ][+
 - Acorn: BBC Micro, BBC Master 128 (same jsbeeb engine, shipped as two bundles — `bbcmicro/` boots Model B, `bbcmaster/` boots `?model=Master`), Electron
 - Atari home: Atari 400, Atari 800XL (same atari800 engine, shipped as two bundles — `atari400/` boots OS-B, `atari800/` boots OS-XL)
+- Atari portable: Atari Portfolio (Portfoliator — pure-JS 80C88 running DIP-DOS 2.11, grey-ROM)
 - Commodore: VIC-20, MAX, C64, C16, Plus/4 (five sub-systems off three VICE libretro cores); PET on its own (Thomas Skibo's pet2001, vanilla JS)
 - Sinclair: ZX81, ZX Spectrum
 - Amstrad: CPC

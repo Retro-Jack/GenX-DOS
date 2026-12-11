@@ -11,7 +11,7 @@ Live at **[genx-dos.fun](https://genx-dos.fun/)**.
 
 **This repository carries the emulators, not the games we added.** The live site has everything; the repo and the release zip carry every emulator, along with whatever firmware or software its own maintainer shipped with it. The system firmware a few machines need before they will start is yours to provide: **[roms/firmware.txt](roms/firmware.txt)** lists it and where each file goes. The games are served only on the live site — they are not in this repository and are not listed here. Sourcing is up to you, and for legal reasons we won't answer questions about it.
 
-We bundle 20 emulator engines covering 35 sub-systems between them, from the Apple I to a hundred arcade cabinets.
+We bundle 21 emulator engines covering 36 sub-systems between them, from the Apple I to a hundred arcade cabinets.
 
 **Scope:** machines that changed history — the ones that made computing *personal*: the home computers that put it in the house, the consoles that did the same for play, the IBM PC, and the portables and outliers that pushed things on. The focus is that formative era; the 16-bit and 32-bit generations that followed (Genesis, SNES, Amiga, ST, …) changed history too but are a different museum. Within a machine the games are still picked for the era's feel — sprite-based, chiptune, low-res. See the [Roadmap](https://genx-dos.fun/docs/wiki/Roadmap.html) for what's shipped, planned, and ruled out.
 
@@ -114,6 +114,7 @@ systems/                  game counts below describe the live site; the repo car
                           games and two bootable system disks (TRSDOS 1.3, LDOS 5.3.1)
   m100/                   Tandy Model 100     — VirtualT core extracted to WASM + 10 .ba games (portable)
   newbrain/               Grundy NewBrain     — our own newbrain-js (the first browser NewBrain) + 6 tapes (portable)
+  portfolio/              Atari Portfolio     — Portfoliator (dely/bjb/ng), pure-JS 80C88 / DIP-DOS 2.11 + 10 games (portable)
   psion5mx/               Psion Series 5mx    — WindEmu (Ash Wolf) to WASM, EPOC R5 desktop, no games (portable)
   js99er/                 TI-99/4A            — vanilla-JS js99er + 10 .rpk carts
   atari400/               Atari 400           — atari800 WASM, boots OS-B
@@ -159,6 +160,7 @@ Each engine has its own story page on the wiki — the gotchas we hit, the worka
 | TRS-80 Model III | jengun/sdltrs (our own WASM build) | `play.html?game=<key>`              |
 | Model 100 | Hurd & Pettit/VirtualT (our own core-only WASM build) | `play.html?game=<key>`     |
 | Grundy NewBrain | Retro-Jack/newbrain-js (our own — the first browser NewBrain) | `play.html?game=<key>` |
+| Atari Portfolio | dely/bjb/ng/Portfoliator (pure JS, grey-ROM) | `play.html?game=<key>` |
 | Psion Series 5mx | Ash Wolf (Treeki)/WindEmu, our own WASM build | `play.html` (boots to the desktop) |
 | TI-99/4A  | Rasmus-M/js99er (vanilla-JS build)   | `play.html?game=<key>`                   |
 | Atari 400 / 800XL | atari800/atari800 (our own WASM build; split into `atari400/` + `atari800/` bundles) | `play.html?game=<key>` |

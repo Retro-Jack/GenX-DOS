@@ -125,6 +125,10 @@ fork rather than the bundle.
 | `systems/jtyone/` | JtyOne (port of Mike Wynne's EightyOne) | Simon Holdsworth | GPL-2.0 |
 | `systems/xroar/` | XRoar (WASM) | Ciaran Anscomb | GPL-3.0-or-later |
 | `systems/psion5mx/` | WindEmu — Psion Series 5mx (EPOC R5), built to WASM with Emscripten (see `systems/psion5mx/PROVENANCE.md`) | Ash Wolf (Treeki); ARM disassembly modified from mGBA by endrift | MPL-2.0 |
+| `systems/portfolio/` | Portfoliator — Atari Portfolio emulator (80C88 + DIP-DOS 2.11), pure JavaScript, kept intact. Its own `LICENSE` carries the third-party notices below, which travel with it | dely / bjb / ng | BSD-3-Clause |
+| `systems/portfolio/` (hardware model) | The Portfolio hardware was reimplemented in JS from MAME source marked `license:BSD-3-Clause` — `pofo.cpp`, `hd61830`, `pcd3311`, `ins8250`, the expansion bus (some constant tables, e.g. the PCD3311 tone frequencies, copied directly) | Curt Coder; Jaen Saul; smf; Carl / MAMEDev | BSD-3-Clause |
+| `systems/portfolio/js/emu/cpu8088.js`, `cpu8088-decode.js` | The 808x CPU core and its decode table are a JS port of MartyPC's `cpu_808x`, function for function | Daniel Balsom (2022-2026) | MIT |
+| `systems/portfolio/fonts/century-schoolbook-italic.*` | TeX Gyre Schola (the page-header typeface), a free clone of Century Schoolbook | GUST e-foundry | GUST Font Licence (legally identical to LPPL 1.3c) |
 | `systems/trs80/` | sdltrs (SDL2 TRS-80 emulator), built from source to WASM | Mark Grebe / Jens Guenther (gitlab.com/jengun/sdltrs) | BSD-2-Clause |
 | `systems/trs80/model3.rom` | TRS-80 Model III ROM (14 KB) | © Tandy / Microsoft | Bundled for emulator-only use; fetched by the page and written into the emulator's in-memory filesystem at boot |
 | `systems/js99er/` | Js99'er (vanilla-JS build) | Rasmus Moustgaard | GPL-2.0 |
