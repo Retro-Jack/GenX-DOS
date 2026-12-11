@@ -3053,6 +3053,25 @@ function wireControls() {
 
 // ---- boot -----------------------------------------------------------------
 
+// Shown when claimTab() finds another tab already holds this game's namespace.
+// play.html hides the status bar, so this is a plain overlay over the bezel; the
+// emulator is never started, so this tab writes nothing to the shared NVRAM.
+function showTabBusy() {
+  sayStatus(() => t('Ten Portfolio jest już otwarty w innej karcie.'), 'err');
+  if (document.getElementById('tab-busy')) return;
+  const d = document.createElement('div');
+  d.id = 'tab-busy';
+  d.textContent = t('Ten Portfolio jest już otwarty w innej karcie przeglądarki. Zamknij tę kartę, albo zamknij tamtą i odśwież.');
+  Object.assign(d.style, {
+    position: 'fixed', inset: '0', zIndex: '1000', boxSizing: 'border-box',
+    display: 'flex', alignItems: 'center', justifyContent: 'center',
+    textAlign: 'center', padding: '8vmin',
+    background: 'rgba(13, 11, 9, 0.92)', color: '#e9e3d2',
+    font: '600 clamp(15px, 3.2vw, 22px)/1.5 ui-sans-serif, system-ui, sans-serif',
+  });
+  document.body.appendChild(d);
+}
+
 async function boot() {
   applyGrid();
   applyScale();
@@ -3079,6 +3098,12 @@ async function boot() {
   const game = gameKey();
   if (game) {
     storage.useGameNamespace(game);
+    // One tab per game: two tabs sharing a game's g:<key>: NVRAM flush over each
+    // other and corrupt its C: drive. A later tab stops here rather than booting.
+    if (!(await storage.claimTab(`g:${game}`))) {
+      showTabBusy();
+      return;
+    }
     try {
       sayStatus(() => t('ładowanie gry…'));
       await seedGame(game);

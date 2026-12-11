@@ -69,6 +69,20 @@ async function buildNvram(key, manifest) {
 export async function seedGame(key) {
   const manifest = await fetchJSON(`games/${key}/game.json`);
 
+  // A "factory" machine is new in the box: nothing is seeded onto it and it keeps
+  // nothing between visits, so every launch is a true cold start. With no saved
+  // NVRAM the worker boots on uninitialised RAM, and the BIOS runs the Portfolio's
+  // own power-on sequence - the DIP copyright screen, the keyboard-layout choice,
+  // then date and time - and formats a blank drive C:. Clearing any card too keeps
+  // it pristine. (Seeding the shared base instead would be a warm boot: it already
+  // holds a formatted C: with the system files, so the BIOS skips straight past the
+  // copyright screen to the date prompt - which is not what new-in-box looks like.)
+  if (manifest.factory) {
+    await storage.remove('nvram').catch(() => {});
+    await storage.remove('cardA').catch(() => {});
+    return { title: manifest.title || key };
+  }
+
   // Already seeded once? Keep what the player has - that is their saved game.
   if (!(await storage.get('nvram').catch(() => null))) {
     await storage.put('nvram', await buildNvram(key, manifest));

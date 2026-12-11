@@ -3874,15 +3874,96 @@ var fs = [
                   },
                 ],
               },
+              {
+                name: 'PORTFOLIO',
+                directories: [
+                  {
+                    name: 'GAMES',
+                    directories: [],
+                    files: [
+                      {
+                        name: 'menu.bat',
+                        data: '@echo off\ncls\necho                 ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»\necho                 º           ATARI  PORTFOLIO  GAMES           º\necho                 ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho                 º                                             º\necho                 º   1.  Eliza                          (1981) º\necho                 º   2.  Cave Adventure                 (1988) º\necho                 º   3.  Quarto                         (1989) º\necho                 º   4.  Blackjack                      (1990) º\necho                 º   5.  CrashBall                      (1994) º\necho                 º   6.  Punkman Junior 2               (1994) º\necho                 º   7.  Phoenix                        (1995) º\necho                 º   8.  Hangman                        (1996) º\necho                 º   9.  GUIChess                       (19??) º\necho                 º  10.  Star Trek                      (19??) º\necho                 º                                             º\necho                 º  11.  Atari Portfolio DOS prompt            º\necho                 º                                             º\necho                 º   0.  Back                                  º\necho                 º                                             º\necho                 ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho                 º        Type a number and press ENTER        º\necho                 ÈÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¼\necho.\n',
+                      },
+                      {
+                        name: '0.bat',
+                        data: '@echo off\ncd ..\ncd ..\nmenu\n',
+                      },
+                      { name: '1.bat', data: 'eliza\n' },
+                      { name: '2.bat', data: 'cave\n' },
+                      { name: '3.bat', data: 'quarto\n' },
+                      { name: '4.bat', data: 'casino\n' },
+                      { name: '5.bat', data: 'crashb\n' },
+                      { name: '6.bat', data: 'jrpunk2\n' },
+                      { name: '7.bat', data: 'phoenix2\n' },
+                      { name: '8.bat', data: 'hang\n' },
+                      { name: '9.bat', data: 'guichess\n' },
+                      { name: '10.bat', data: 'startrek\n' },
+                      { name: '11.bat', data: 'dipdos\n' },
+                      {
+                        name: 'casino.exe',
+                        link: '../systems/portfolio/play.html?game=casino',
+                      },
+                      {
+                        name: 'eliza.exe',
+                        link: '../systems/portfolio/play.html?game=eliza',
+                      },
+                      {
+                        name: 'guichess.exe',
+                        link: '../systems/portfolio/play.html?game=guichess',
+                      },
+                      {
+                        name: 'quarto.exe',
+                        link: '../systems/portfolio/play.html?game=quarto',
+                      },
+                      {
+                        name: 'startrek.exe',
+                        link: '../systems/portfolio/play.html?game=startrek',
+                      },
+                      {
+                        name: 'cave.exe',
+                        link: '../systems/portfolio/play.html?game=cave',
+                      },
+                      {
+                        name: 'crashb.exe',
+                        link: '../systems/portfolio/play.html?game=crashb',
+                      },
+                      {
+                        name: 'jrpunk2.exe',
+                        link: '../systems/portfolio/play.html?game=jrpunk2',
+                      },
+                      {
+                        name: 'phoenix2.exe',
+                        link: '../systems/portfolio/play.html?game=phoenix2',
+                      },
+                      {
+                        name: 'hang.exe',
+                        link: '../systems/portfolio/play.html?game=hang',
+                      },
+                      {
+                        name: 'dipdos.exe',
+                        link: '../systems/portfolio/play.html?game=_bare',
+                      },
+                    ],
+                  },
+                ],
+                files: [
+                  {
+                    name: 'menu.bat',
+                    data: '@echo off\ncd games\nmenu\necho.\n',
+                  },
+                ],
+              },
             ],
             files: [
               {
                 name: 'menu.bat',
-                data: '@echo off\ncls\necho                 ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»\necho                 º             PORTABLE  COMPUTERS             º\necho                 ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho                 º                                             º\necho                 º   1.  Tandy Model 100                (1983) º\necho                 º                                             º\necho                 º   2.  Grundy NewBrain                (1982) º\necho                 º                                             º\necho                 º   3.  Psion Series 5mx               (1999) º\necho                 º                                             º\necho                 º   0.  Back                                  º\necho                 º                                             º\necho                 ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho                 º        Type a number and press ENTER        º\necho                 ÈÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¼\necho.\n',
+                data: '@echo off\ncls\necho                 ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»\necho                 º             PORTABLE  COMPUTERS             º\necho                 ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho                 º                                             º\necho                 º   1.  Tandy Model 100                (1983) º\necho                 º                                             º\necho                 º   2.  Grundy NewBrain                (1982) º\necho                 º                                             º\necho                 º   3.  Atari Portfolio                (1989) º\necho                 º                                             º\necho                 º   4.  Psion Series 5mx               (1999) º\necho                 º                                             º\necho                 º   0.  Back                                  º\necho                 º                                             º\necho                 ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho                 º        Type a number and press ENTER        º\necho                 ÈÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¼\necho.\n',
               },
               { name: '1.bat', data: 'cd m100\ncd games\nmenu\n' },
               { name: '2.bat', data: 'cd newbrain\ncd games\nmenu\n' },
-              { name: '3.bat', data: 'psion5mx\n' },
+              { name: '3.bat', data: 'cd portfolio\ncd games\nmenu\n' },
+              { name: '4.bat', data: 'psion5mx\n' },
               { name: '0.bat', data: 'cd ..\nmenu\n' },
               {
                 name: 'psion5mx.exe',

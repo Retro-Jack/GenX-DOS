@@ -60,6 +60,63 @@ export function useGameNamespace(key) {
   prefix = `g:${key}:`;
 }
 
+/**
+ * Single-tab guard for a fixed namespace. The default machine wants each tab in
+ * its OWN slot (claimInstance), but a game loaded by URL is one fixed namespace
+ * (`g:<key>:`); a second tab of the same game would share and clobber its NVRAM
+ * and card. This grants the namespace to one tab only, so a later tab can show
+ * "already open" instead of booting and corrupting the first tab's C: drive.
+ *
+ * Web Locks arbitrates without a race where it exists (a secure context). On
+ * plain HTTP, where it is missing, a BroadcastChannel handshake stands in: a
+ * running tab vetoes a newcomer outright, and two tabs opened together break the
+ * tie by a random id so they cannot both end up holders. On any error, or with
+ * neither API, it allows the tab - a guard must never lock someone out of a
+ * machine that is actually free.
+ *
+ * @returns {Promise<boolean>} true if this tab may run the namespace.
+ */
+export function claimTab(nsId) {
+  const lockName = `portfoliator-tab:${nsId}`;
+
+  if (typeof navigator !== 'undefined' && navigator.locks) {
+    return new Promise((resolve) => {
+      navigator.locks.request(lockName, { ifAvailable: true }, (lock) => {
+        if (!lock) { resolve(false); return; }     // another tab holds it
+        resolve(true);
+        return new Promise(() => {});              // hold for the page's life
+      }).catch(() => resolve(true));
+    });
+  }
+
+  if (typeof BroadcastChannel === 'undefined') return Promise.resolve(true);
+
+  const ch = new BroadcastChannel(lockName);
+  const myId = Math.random();
+  let blocked = false;
+  let holder = false;
+  ch.onmessage = (e) => {
+    const m = e.data || {};
+    if (m.type === 'held') { blocked = true; return; }   // a running tab vetoes us
+    if (m.type === 'probe') {
+      if (holder) ch.postMessage({ type: 'held' });      // we are running: veto it
+      else if (m.id < myId) blocked = true;              // a peer opened with priority
+    }
+  };
+  ch.postMessage({ type: 'probe', id: myId });
+
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      if (blocked) { ch.close(); resolve(false); return; }
+      holder = true;
+      if (typeof window !== 'undefined') {
+        window.addEventListener('pagehide', () => ch.close(), { once: true });
+      }
+      resolve(true);
+    }, 300);
+  });
+}
+
 function openDB() {
   if (dbPromise) return dbPromise;
 

@@ -538,6 +538,9 @@ export const EN_DICT = {
   'Zapamiętane pliki ROM nie dają się złożyć — wskaż je ponownie.':
     'The stored ROM files will not assemble — supply them again.',
   'ładowanie ROM…': 'loading the ROM…',
+  'Ten Portfolio jest już otwarty w innej karcie.': 'This Portfolio is already open in another tab.',
+  'Ten Portfolio jest już otwarty w innej karcie przeglądarki. Zamknij tę kartę, albo zamknij tamtą i odśwież.':
+    'This Portfolio is already open in another browser tab. Close this tab, or close that one and reload.',
   'błąd ROM: {0}': 'ROM error: {0}',
   'ROM aplikacji': 'Application ROM',
   'wbudowane aplikacje, bankowane w C0000h–DFFFFh':
